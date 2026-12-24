@@ -1,23 +1,35 @@
-bool menu_question(const string&in prompt, form_menu@ m = null)
+// The exit confirmation menu. Built on the shared form_menu "m" via setupmenu() instead of form_menu's built-in
+// yes_no helper. Called from the main loop (music.nvgt) when escape is pressed. On yes it fades any playing music
+// and quits; on no or escape it just returns to the caller.
+void exitmenu()
 {
-if (@m == null) @m = form_menu();
-m.click_sound="sounds/main/ui/menu/click.ogg";
-m.close_sound="sounds/main/ui/menu/enter.ogg";
-m.edge_sound="sounds/main/ui/menu/click.ogg";
-m.enter_sound="sounds/main/ui/menu/enter.ogg";
-m.focus_first_item = true;
-m.add_item(prompt);
-m.add_item("yes");
-m.add_item("no");
-m.automatic_intro = false;
-spool.play_stationary("sounds/main/ui/menu/open.ogg", false);
-speak(prompt);
-while (m.selected_item < 1)
-{
-wait(5);
-if (m.monitor()) continue;
-if (m.selected_item == 0) speak(prompt);
-else break;
-}
-return m.selected_item == 1;
+	setupmenu();
+	m.focus_first_item = true;
+	m.automatic_intro = false; // we play the open sound and speak the prompt ourselves below
+	m.add_item("Are you sure you want to exit?"); // item 0: the prompt, re-spoken if chosen
+	m.add_item("yes"); // item 1
+	m.add_item("no");  // item 2
+	spool.play_stationary("sounds/main/ui/menu/open.ogg", false);
+	speak("Are you sure you want to exit?");
+	// Run the menu: monitor() returns true while still waiting; on an activation it returns false and
+	// selected_item holds the chosen index (0 = the prompt, re-speak it; anything else ends the menu).
+	while (m.selected_item < 1)
+	{
+		wait(5);
+		if (m.monitor()) continue;
+		if (m.selected_item == 0) speak("Are you sure you want to exit?");
+		else break;
+	}
+	if (m.selected_item == 1) // yes
+	{
+		pool.play_stationary("sounds/main/misc/exit.wav", false);
+		speak("exiting");
+		if (musicpool.sound_is_playing(musicslot)) fade_volume_pool({@musicpool}); // fade the music out first
+		else wait(1000); // no music playing: let the exit sound be heard before quitting
+		exit();
+	}
+	else // no, or escape
+	{
+		speak("canceled");
+	}
 }

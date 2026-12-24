@@ -14,3 +14,4 @@ string token_sims="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ123456789
 instance appstence("mpl");
 sound_pool musicpool, pool, spool;
 timer effectstimer;
+form_menu m; // the shared menu, configured by setupmenu() before each use (menus/setupmenu is in deps/setupmenu.nvgt)

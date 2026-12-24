@@ -1,0 +1,15 @@
+// Configure the shared form_menu "m" (declared in dec.nvgt) before building a menu with it. Call this at the
+// start of any menu function, then add items and run it. Adapted from StrideRush's setupmenu: MusicPlayer has
+// no menu themes, no sound_matches and no separate menu-option globals, so this just resets m and points its
+// sounds at the flat menu sounds under sounds/main/ui/menu. MusicPlayer ships click, enter and open only, so
+// edge reuses click and close reuses enter; there is no wrap sound.
+void setupmenu()
+{
+	m.reset(true); // true also clears the previous sounds/settings, so set them again below
+	m.wrap = true;
+	m.click_sound = "sounds/main/ui/menu/click.ogg";
+	m.edge_sound  = "sounds/main/ui/menu/click.ogg";
+	m.enter_sound = "sounds/main/ui/menu/enter.ogg";
+	m.close_sound = "sounds/main/ui/menu/enter.ogg";
+	m.open_sound  = "sounds/main/ui/menu/open.ogg";
+}

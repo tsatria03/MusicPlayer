@@ -88,8 +88,8 @@ class form_menu {
 			tab_caption = "Tabs";
 			focus_first_item = false;
 			side_scrolling = false;
-			first_letter_navigation = true;
-			speak_position_information = true;
+			first_letter_navigation = false;
+			speak_position_information = false;
 			@pack_file = null;
 		}
 	}
@@ -636,6 +636,7 @@ void learn_game_sounds_menu(dictionary@ sfx, const string&in audio_prefix = "", 
 		else speak("Unable to play " + sfx_names[m.selected_item]);
 	}
 }
+
 // yes_no: A simple yes no menu that returns true if the user clicked yes, false if they clicked no or pressed escape. The prompt is inserted as the first item so users can repeat it.
 bool yes_no(const string&in prompt, form_menu@ m = null) {
 	if (@m == null) @m = form_menu();
