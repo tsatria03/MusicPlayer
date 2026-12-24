@@ -26,6 +26,9 @@ VERSION_NVGT = os.path.join(SRC_DIR, "includes", "version.nvgt")  # generated mi
 # MusicPlayer ships its assets loose (no encrypted sound packs): the whole of each of these folders goes into
 # the release as-is. lib holds the runtime DLLs and merges with whatever nvgt -c already placed there.
 ASSET_FOLDERS = ["docks", "lib", "sounds"]
+# The album folders under sounds/app/music are the user's music library and are NOT shipped in the release
+# (they are gitignored too). When bundling the sounds tree we leave sounds/app/music present but empty.
+MUSIC_DIR = os.path.join(ASSETS_DIR, "sounds", "app", "music")
 
 SITE_HTML    = _cfg["site"]["html"]
 SITE_REPO    = _cfg["site"]["repo"]
@@ -46,6 +49,14 @@ RELEASE_DIR  = os.path.join(REPO_DIR, "releases", "windows", f"{APP}_windows_por
 SKIP = 0
 DO = 1
 SILENT_SKIP = 2
+
+
+def skip_music(folder, names):
+    # copytree ignore callback: when it reaches sounds/app/music, skip every album folder inside it, so the
+    # release bundles an empty sounds/app/music rather than the whole music library.
+    if os.path.normcase(os.path.abspath(folder)) == os.path.normcase(os.path.abspath(MUSIC_DIR)):
+        return list(names)
+    return []
 
 def ask(prompt, enter_yes=False):
     # With enter_yes, a bare Enter counts as Y, and the prompt says so in words, since a screen reader doesn't voice capitals.
@@ -436,7 +447,8 @@ def run_release(skip_compile, skip_package, skip_release, skip_website, skip_emp
             if not os.path.isdir(asset_src):
                 print(f"ERROR: missing asset folder: {asset_src}")
                 return
-            shutil.copytree(asset_src, os.path.join(BUNDLE, folder), dirs_exist_ok=True)
+            ignore = skip_music if folder == "sounds" else None
+            shutil.copytree(asset_src, os.path.join(BUNDLE, folder), dirs_exist_ok=True, ignore=ignore)
         print("Copied docks, lib and sounds into the bundle.")
         print("Replacing compiled output in release folder...")
         cst_dest = os.path.join(RELEASE_DIR, NVGT_OUT)
