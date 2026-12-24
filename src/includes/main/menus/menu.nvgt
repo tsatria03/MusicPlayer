@@ -1,0 +1,23 @@
+bool menu_question(const string&in prompt, form_menu@ m = null)
+{
+if (@m == null) @m = form_menu();
+m.click_sound="sounds/main/ui/menu/click.ogg";
+m.close_sound="sounds/main/ui/menu/enter.ogg";
+m.edge_sound="sounds/main/ui/menu/click.ogg";
+m.enter_sound="sounds/main/ui/menu/enter.ogg";
+m.focus_first_item = true;
+m.add_item(prompt);
+m.add_item("yes");
+m.add_item("no");
+m.automatic_intro = false;
+spool.play_stationary("sounds/main/ui/menu/open.ogg", false);
+speak(prompt);
+while (m.selected_item < 1)
+{
+wait(5);
+if (m.monitor()) continue;
+if (m.selected_item == 0) speak(prompt);
+else break;
+}
+return m.selected_item == 1;
+}

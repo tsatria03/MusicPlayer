@@ -20,12 +20,12 @@ PASSWORD     = _cfg["app"]["password"]
 NVGT_FILE    = _cfg["app"]["nvgt_file"]
 NVGT_OUT     = os.path.splitext(NVGT_FILE)[0]
 SRC_DIR      = os.path.join(REPO_DIR, "src")    # the .nvgt source lives here (post-reorg)
-ASSETS_DIR   = os.path.join(REPO_DIR, "mpl")    # the runtime assets (data, docks, lib, sounds) live here beside the launcher
+ASSETS_DIR   = os.path.join(REPO_DIR, "mpl")    # the runtime assets (docks, lib, sounds) live here beside the launcher
 BUNDLE       = os.path.join(SRC_DIR, NVGT_OUT)  # nvgt -c (run from src) produces this bundle folder
 VERSION_NVGT = os.path.join(SRC_DIR, "includes", "version.nvgt")  # generated mirror of version.txt (the source of truth)
 # MusicPlayer ships its assets loose (no encrypted sound packs): the whole of each of these folders goes into
 # the release as-is. lib holds the runtime DLLs and merges with whatever nvgt -c already placed there.
-ASSET_FOLDERS = ["data", "docks", "lib", "sounds"]
+ASSET_FOLDERS = ["docks", "lib", "sounds"]
 
 SITE_HTML    = _cfg["site"]["html"]
 SITE_REPO    = _cfg["site"]["repo"]
@@ -430,14 +430,14 @@ def run_release(skip_compile, skip_package, skip_release, skip_website, skip_emp
         print("Compilation successful.\n")
         print("Copying assets into the compiled bundle...")
         # The assets live in mpl/; copy them into the bundle so they sit cwd-relative beside the exe. There are no
-        # encrypted packs: each asset folder (data, docks, lib, sounds) is copied whole, exactly as it ships loose.
+        # encrypted packs: each asset folder (docks, lib, sounds) is copied whole, exactly as it ships loose.
         for folder in ASSET_FOLDERS:
             asset_src = os.path.join(ASSETS_DIR, folder)
             if not os.path.isdir(asset_src):
                 print(f"ERROR: missing asset folder: {asset_src}")
                 return
             shutil.copytree(asset_src, os.path.join(BUNDLE, folder), dirs_exist_ok=True)
-        print("Copied data, docks, lib and sounds into the bundle.")
+        print("Copied docks, lib and sounds into the bundle.")
         print("Replacing compiled output in release folder...")
         cst_dest = os.path.join(RELEASE_DIR, NVGT_OUT)
         if os.path.exists(cst_dest):
