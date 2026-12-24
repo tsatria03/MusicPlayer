@@ -1,0 +1,8 @@
+void initialize_sound_pools()
+{
+sound_pool@[] pools = {musicpool, pool};
+for (uint i = 0; i < pools.length(); i++)
+{
+@pools[i].mixer = mixer();
+}
+}

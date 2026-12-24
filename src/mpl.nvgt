@@ -1,0 +1,17 @@
+#include"includes/includes.nvgt"
+
+void main()
+{
+initialize_reverb_pools();
+initialize_sound_pools();
+show_window("music player, version "+version);
+if(appstence.is_already_running)
+{
+alert("error", "You can only have one instence of this app running!");
+exit();
+}
+else
+{
+musplay();
+}
+}
