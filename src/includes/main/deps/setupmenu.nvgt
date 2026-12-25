@@ -12,4 +12,5 @@ void setupmenu()
 	m.enter_sound = "sounds/main/ui/menu/enter.ogg";
 	m.close_sound = "sounds/main/ui/menu/enter.ogg";
 	m.open_sound  = "sounds/main/ui/menu/open.ogg";
+	m.wrap_sound = "sounds/main/ui/menu/click.ogg";
 }
