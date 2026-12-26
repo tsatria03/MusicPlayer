@@ -15,6 +15,24 @@ while(true)
 {
 wait(5);
 revfxloop();
+// Keyboard lock: Y toggles the lock, then while locked we skip every other handler for this frame
+// (escape included), so the lock needs no per-key wiring and leaves the user's preferences untouched.
+if(key_repeating(KEY_Y))
+{
+if(applock==0)
+{
+speak("keys locked");
+pool.play_stationary("sounds/main/misc/lock.wav",false);
+applock=1;
+}
+else
+{
+speak("keys unlocked");
+pool.play_stationary("sounds/main/misc/unlock.wav",false);
+applock=0;
+}
+}
+if(applock==1) continue;
 if (alt_is_down())
 {
     if (key_repeating(KEY_LEFT) and trimkey==1)
@@ -451,67 +469,7 @@ effectstime=250;
 timeadjust=1;
 }
 }
-if(key_repeating(KEY_Y))
-{
-if(applock==0)
-{
-speak("keys locked");
-pool.play_stationary("sounds/main/misc/lock.wav",false);
-applock=1;
-exitapp=0;
-timeadjust=0;
-pausefeedback=0;
-resumefeedback=0;
-revkey=0;
-shufflefeedback=0;
-playsoundkey=0;
-paramsoundkey=0;
-shufflekey=0;
-shufflesoundkey=0;
-trimkey=0;
-speakmuskey=0;
-resumekey=0;
-timekey=0;
-volumeadjust=0;
-panadjust=0;
-pitchadjust=0;
-spokenvolume=0;
-spokenpan=0;
-spokenpitch=0;
-resetvolume=0;
-resetpan=0;
-resetpitch=0;
-}
-else if(applock==1)
-{
-speak("keys unlocked");
-pool.play_stationary("sounds/main/misc/unlock.wav",false);
-applock=0;
-exitapp=1;
-pausefeedback=1;
-resumefeedback=1;
-revkey=1;
-shufflefeedback=1;
-playsoundkey=1;
-paramsoundkey=1;
-shufflekey=1;
-shufflesoundkey=1;
-trimkey=1;
-speakmuskey=1;
-resumekey=1;
-timeadjust=1;
-timekey=1;
-volumeadjust=1;
-panadjust=1;
-pitchadjust=1;
-spokenvolume=1;
-spokenpan=1;
-spokenpitch=1;
-resetvolume=1;
-resetpan=1;
-resetpitch=1;
-}
-}
+// The keyboard lock (Y) is handled at the top of this loop now, before the applock gate.
 if(key_repeating(KEY_ESCAPE) and exitapp==1)
 {
 exitmenu();
