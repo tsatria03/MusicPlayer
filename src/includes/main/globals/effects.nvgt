@@ -1,6 +1,6 @@
 void volume_scroll_down()
 {
-if(volumeadjust==1 and musicvolume!=-50 and effectstimer.elapsed>=effectstime)
+if(musicvolume!=-50 and effectstimer.elapsed>=effectstime)
 {
 if(spokenvalues==1)
 {
@@ -23,7 +23,7 @@ effectstimer.restart();
 }
 void volume_scroll_up()
 {
-if(volumeadjust==1 and musicvolume!=0 and effectstimer.elapsed>=effectstime)
+if(musicvolume!=0 and effectstimer.elapsed>=effectstime)
 {
 if(spokenvalues==1)
 {
@@ -46,7 +46,7 @@ effectstimer.restart();
 }
 void volume_step_down()
 {
-if(volumeadjust==1 and musicvolume!=-50)
+if(musicvolume!=-50)
 {
 if(spokenvalues==1)
 {
@@ -67,7 +67,7 @@ musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
 }
 void volume_step_up()
 {
-if(volumeadjust==1 and musicvolume!=0)
+if(musicvolume!=0)
 {
 if(spokenvalues==1)
 {
@@ -88,7 +88,7 @@ musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
 }
 void pitch_scroll_down()
 {
-if(pitchadjust==1 and abs(musicpitch - 25.0) > 0.005 and effectstimer.elapsed>=effectstime)
+if(abs(musicpitch - 25.0) > 0.005 and effectstimer.elapsed>=effectstime)
 {
 if(spokenvalues==1)
 {
@@ -115,7 +115,7 @@ effectstimer.restart();
 }
 void pitch_scroll_up()
 {
-if(pitchadjust==1 and abs(musicpitch - 400.0) > 0.005 and effectstimer.elapsed>=effectstime)
+if(abs(musicpitch - 400.0) > 0.005 and effectstimer.elapsed>=effectstime)
 {
 if(spokenvalues==1)
 {
@@ -142,7 +142,7 @@ effectstimer.restart();
 }
 void pitch_step_down()
 {
-if(pitchadjust==1 and abs(musicpitch - 25.0) > 0.005)
+if(abs(musicpitch - 25.0) > 0.005)
 {
 if(spokenvalues==1)
 {
@@ -167,7 +167,7 @@ musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
 }
 void pitch_step_up()
 {
-if(pitchadjust==1 and abs(musicpitch - 400.0) > 0.005)
+if(abs(musicpitch - 400.0) > 0.005)
 {
 if(spokenvalues==1)
 {
@@ -192,7 +192,7 @@ musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
 }
 void pan_scroll_down()
 {
-if(panadjust==1 and musicpan!=-50 and effectstimer.elapsed>=effectstime)
+if(musicpan!=-50 and effectstimer.elapsed>=effectstime)
 {
 if(spokenvalues==1)
 {
@@ -215,7 +215,7 @@ effectstimer.restart();
 }
 void pan_scroll_up()
 {
-if(panadjust==1 and musicpan!=50 and effectstimer.elapsed>=effectstime)
+if(musicpan!=50 and effectstimer.elapsed>=effectstime)
 {
 if(spokenvalues==1)
 {
@@ -238,7 +238,7 @@ effectstimer.restart();
 }
 void pan_step_down()
 {
-if(panadjust==1 and musicpan!=-50)
+if(musicpan!=-50)
 {
 if(spokenvalues==1)
 {
@@ -259,7 +259,7 @@ musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
 }
 void pan_step_up()
 {
-if(panadjust==1 and musicpan!=50)
+if(musicpan!=50)
 {
 if(spokenvalues==1)
 {
@@ -310,11 +310,11 @@ musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
 }
 void reset_pitch()
 {
-if(abs(musicpitch - 100.0) < 0.005 and resetpitch==1)
+if(abs(musicpitch - 100.0) < 0.005)
 {
 speak("Pitch is already reset");
 }
-else if(resetpitch==1)
+else
 {
 if(pitchsound==1) switchslot=pool.play_stationary("sounds/main/misc/pitchchange.ogg",false);
 speak("pitch reset");
