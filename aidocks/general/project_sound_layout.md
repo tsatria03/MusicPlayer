@@ -9,7 +9,7 @@ All sounds are under mpl/sounds and are read cwd-relative as "sounds/..." ([[pro
 
 ## The music library: sounds/app/music/<album>/
 
-Each album is a folder named by a short id (3dyw, aac, awd, bk, dl, dl2..dl9, echos, gc, gc2..gc6, manamon, rc, rsg, sbyw, sbyw2..sbyw16, stw, and so on). Inside, tracks are files named music1, music2, ... with a playable extension (mostly .ogg, some .wav and .mp3; the player accepts any extension because it globs "music*"). The code never hard-codes a track count: it globs `find_files("sounds/app/music/<album>/music*")` and `find_directories("sounds/app/music/*")`, then sorts with `natural_number_sort` so music2 precedes music10 ([[project_code_map]], extrafuncts get_new_album/get_new_track).
+Each album is a folder named by a short id (3dyw, aac, awd, bk, dl, dl2..dl9, echos, gc, gc2..gc6, manamon, rc, rsg, sbyw, sbyw2..sbyw16, stw, and so on). Inside, tracks are files named music1, music2, ... with a playable extension (mostly .ogg, some .wav and .mp3; the player accepts any extension because it globs "music*"). The code never hard-codes a track count: it globs `find_files("sounds/app/music/<album>/music*")` and `find_directories("sounds/app/music/*")`, then sorts with `natural_number_sort` so music2 precedes music10 ([[project_code_map]], musicfuncts get_new_album/get_new_track).
 
 This whole tree is the user's own music library. It is gitignored (.gitignore: `mpl/sounds/app/music/`) and is NOT shipped: the release bundles an empty sounds/app/music ([[project_build_pipeline]]). So the album ids and counts differ per machine; code must tolerate missing or empty folders (main() already guards the zero-length cases).
 

@@ -19,7 +19,9 @@ main/deps/ holds NVGT/BGT library files copied in largely unmodified: bgt_compat
 
 ## functions
 
-main/functions/extrafuncts.nvgt: the app's helper kit, game-coupled so it only compiles inside the app. Holds `alt_is_down`/`control_is_down`/`shift_is_down`, `clamp`, `min`, `max` (these three are game-defined, not engine built-ins), `find_sound`, `format_time` (ms to M:SS), `get_new_album` and `get_new_track` (directional cycle over the library, direction 1 prev, 2 next, 3 random), `strip_extension`, `strip_directory`.
+main/functions/ holds two helper files, both pulled in by the glob; all game-coupled so they only compile inside the app:
+- extrafuncts.nvgt: general helpers `alt_is_down`/`control_is_down`/`shift_is_down`, `clamp`, `min`, `max` (these three are game-defined, not engine built-ins), `format_time` (ms to M:SS), `strip_extension`, `strip_directory`.
+- musicfuncts.nvgt: the library navigation helpers `get_new_album` and `get_new_track` (directional cycle over the library, direction 1 prev, 2 next, 3 random). Split out of extrafuncts by the dev on 2026-12-25 (commit e46b382); `find_sound` was removed in the same change.
 
 ## globals
 

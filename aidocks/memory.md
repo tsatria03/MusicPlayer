@@ -4,7 +4,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 
 ## Project
 - [Overview](general/project_overview.md) — accessible, audio-only music player in legacy NVGT; code in src/, assets in mpl/, launched by mpl/mpl.py against C:\nvgt; offline, single instance; version 2.6; aidocks created 2026-12-25
-- [Code map](general/project_code_map.md) — entry mpl.nvgt, the includes.nvgt glob chain, deps (ported engine) vs functions (extrafuncts) vs globals (dec, decpool, music, effects, reverb_space) vs menus
+- [Code map](general/project_code_map.md) — entry mpl.nvgt, the includes.nvgt glob chain, deps (ported engine) vs functions (extrafuncts, musicfuncts) vs globals (dec, decpool, music, effects, reverb_space) vs menus
 - [Launcher and the cwd trick](general/project_launcher_and_cwd.md) — mpl.py runs src with cwd=mpl/ so data paths resolve under mpl/ and #include under src/; syncs version.txt into version.nvgt; captures compile errors to mpl/errors.txt
 - [Audio model](general/project_audio_model.md) — three pools (musicpool, pool, spool), mixer-per-pool freeverb reverb, volume/pan/pitch ranges and the semitone pitch math, fade-out on exit
 - [Controls](general/project_controls.md) — the full key map (plain keys, Alt/Ctrl/Shift combos, the fixed shuffle-to-a-named-game keys), each gated by a toggle flag, and the Y keyboard lock

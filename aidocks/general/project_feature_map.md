@@ -1,6 +1,6 @@
 ---
 name: project_feature_map
-description: What MusicPlayer does today, read from the code (music.nvgt, effects.nvgt, reverb_space.nvgt, menu.nvgt, extrafuncts.nvgt) as of version 2.6; the behavior, not the readme's wording
+description: What MusicPlayer does today, read from the code (music.nvgt, effects.nvgt, reverb_space.nvgt, menu.nvgt, extrafuncts.nvgt, musicfuncts.nvgt) as of version 2.6; the behavior, not the readme's wording
 metadata:
   type: project
 ---
