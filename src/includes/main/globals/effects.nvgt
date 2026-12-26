@@ -280,11 +280,11 @@ musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
 }
 void reset_volume()
 {
-if(musicvolume==0 and resetvolume==1)
+if(musicvolume==0)
 {
 speak("Volume is already reset.");
 }
-else if(musicvolume<=0 || musicvolume>=0 and resetvolume==1)
+else
 {
 if(volsound==1) switchslot=pool.play_stationary("sounds/main/misc/voluchange.wav",false);
 speak("volume reset");
@@ -295,11 +295,11 @@ musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
 }
 void reset_pan()
 {
-if(musicpan==0 and resetpan==1)
+if(musicpan==0)
 {
 speak("Pan is already reset.");
 }
-else if(musicpan<=50 || musicpan>=50 and resetpan==1)
+else
 {
 if(pansound==1) switchslot=pool.play_stationary("sounds/main/misc/panchange.wav",false);
 speak("pan reset");

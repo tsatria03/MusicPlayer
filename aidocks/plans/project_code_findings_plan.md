@@ -5,7 +5,11 @@ metadata:
   type: project
 ---
 
-Status: SETTLED (2026-12-26), awaiting the dev's commit of this plan before any section is built. No code changed yet. Build order: Section 1 as one go-ahead, then Sections 2, 3, 4, 5 each on their own go-ahead, then Section 6 (docks) last. Finding 7 (dead declarations find_sound, pausesound, resumesound) was fixed by the dev on 2026-12-25 and is out of scope here.
+Status: Section 1 COMPLETE, built and verified (2026-12-26); Sections 2 to 6 pending their own go-aheads. Build order: Section 1 as one go-ahead, then Sections 2, 3, 4, 5 each on their own go-ahead, then Section 6 (docks) last. Finding 7 (dead declarations find_sound, pausesound, resumesound) was fixed by the dev on 2026-12-25 and is out of scope here.
+
+Section 1 changes made (2026-12-26): effects.nvgt reset_volume and reset_pan now use a plain else (tautology and dead resetvolume/resetpan guard removed; wording unchanged); decpool.nvgt initialize_sound_pools uses the module-global pools instead of a shadowing local; musicfuncts.nvgt get_new_album and get_new_track re-roll on direction 3 so a random shuffle never repeats the current album or track when more than one exists.
+
+Section 1 tests (2026-12-26): Test 1 of 3 (reset messages and actual resets) PASSED. Test 2 of 3 (reverb still applies) PASSED. Test 3 of 3 (shuffle no repeat) PASSED. All Section 1 tests passed.
 
 Source of the findings: the 2026-12-25 code review (see chat). This plan groups them into build sections, safe and isolated first, structural last. Each section is built only after a go-ahead ([[feedback_working_style]]). The dev runs and builds ([[feedback_dev_runs_and_builds]]).
 

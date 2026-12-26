@@ -10,3 +10,5 @@ The repo's .gitattributes pins CRLF on *.nvgt, *.py, *.txt, *.bat, *.ps1, *.md, 
 **Why:** the engine's AngelScript compiler and the game-data parsers expect Windows line endings, and the dev keeps the whole tree CRLF deliberately (the .gitattributes comment says so). This matches the sibling project's explicit rule ([[reference_striderush]]).
 
 **How to apply:** when a tool writes LF (most editors and the file tools do), convert the new or changed file back to CRLF before considering it done. Never use `sed -i` (it rewrites CRLF to LF, and `sed -i.bak` leaves backups), and never send a tentative shell command, since each call runs. Prefer the Read and Edit tools for small text changes.
+
+When normalizing with a Python one-liner, read the file into a variable first, then open it for writing: `d = open(p).read(); ... open(p,'w').write(d)`. Never write `open(p,'w').write(open(p).read())` in one expression: Python evaluates the `open(p,'w')` (which truncates the file) before the inner read runs, so it reads an empty file and writes nothing. This emptied the Section 1 plan file on 2026-12-26 before it was caught and restored from git.

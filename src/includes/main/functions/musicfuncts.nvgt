@@ -29,8 +29,13 @@ albumindex=0;
 }
 else if (direction==3)
 {
-if(albumindex>-1)
-albumindex=random(0,albumlist.length()-1);
+if(albumlist.length()>1)
+{
+int newindex=albumindex;
+while(newindex==albumindex)
+newindex=random(0,albumlist.length()-1);
+albumindex=newindex;
+}
 }
 return albumlist[albumindex];
 }
@@ -64,7 +69,13 @@ tracklist.sort(natural_number_sort);
     }
     else if (direction == 3)
     {
-        trackindex = random(0, tracklist.length() - 1);
+        if (tracklist.length() > 1)
+        {
+            int newindex = trackindex;
+            while (newindex == trackindex)
+                newindex = random(0, tracklist.length() - 1);
+            trackindex = newindex;
+        }
     }
     return strip_directory(tracklist[trackindex]);
 }

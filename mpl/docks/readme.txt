@@ -1,4 +1,5 @@
-Welcome to my simple music player.
+Welcome to music player!
+
 This app is not anything fancy, although it does come with a few features to customize your playing experience.
 This program is for those who want to listen to music of different types, mainly games.
 I made this because sometimes other apps get a bit too complicated to use to control audio files being played. This is especially true when I want to adjust certain parameters, such as speed and pitch, but apps like foobar aren't so good at doing this because of its lack of accessibility in the DS effects panel. That's where my simple music player comes in. It's simplistic, easy to use, and very flexible.
@@ -49,4 +50,4 @@ Apostrophe: Announce the currently focused track in the music folder, if pressed
 Backslash: Turns the shuffle sounds on or off, if pressed.
 Escape: Exit the program, if pressed.
 
-Enjoy, and happy vibing!
+Enjoy, and happy listening!

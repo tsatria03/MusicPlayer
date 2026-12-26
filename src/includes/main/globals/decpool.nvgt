@@ -1,6 +1,6 @@
 void initialize_sound_pools()
 {
-sound_pool@[] pools = {musicpool, pool};
+// Use the module-global pools, which initialize_reverb_pools() fills (with musicpool and pool) earlier in main().
 for (uint i = 0; i < pools.length(); i++)
 {
 @pools[i].mixer = mixer();

@@ -29,6 +29,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Ask in chat](general/feedback_ask_in_chat.md) — always ask questions in plain chat text, never the multiple-choice picker (dev, 2026-12-25)
 - [Todo list dock](general/feedback_todo_list.md) — mpl/docks/todo list.txt is a player-facing todo (added 2026-12-25, like StrideRush's); player-facing only, unfinished/finished sections, keep the exact empty-placeholder line, no version numbers
 - [Docks section is last](general/feedback_docks_section_last.md) — in a multi-section build the docks section (changelog, readme, todo) is always the last section (dev, 2026-12-25); code sections come first and touch no docks
+- [Test steps one at a time](general/feedback_test_steps.md) — verify a section with numbered "Test x of y" steps, one per message, action plus expected result, ask if it passed and wait (dev, 2026-12-26)
 
 ## Plans
 - [Code findings fixes](plans/project_code_findings_plan.md) — DRAFT plan to fix review findings 1-6 and 8 (7 done): reset-condition tautologies, Alt-key guards, lock/toggle refactor, shuffle helper, pools shadow, random-shuffle repeats
