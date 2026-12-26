@@ -1,7 +1,8 @@
 ####These are the things that need to be finished for future versions of the app.
 
-****Unfinished: Remove the pre-configured shuffling keys, tab, enter, backspace.
-****Unfinished: Make locking keys exclude the escape key.
+****Unfinished. Add artest support to the app so you can play albums and tracks from them.
+****Unfinished. Remove the pre-configured shuffling keys, tab, enter, backspace.
+****Unfinished. Make locking keys exclude the escape key.
 
 ##These are the things that are already finished from earlier versions of the app.
 

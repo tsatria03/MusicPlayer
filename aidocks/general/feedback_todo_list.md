@@ -21,6 +21,6 @@ Rules carried over from StrideRush:
 Nothing is waiting here right now. New bugs, planned changes and anything still to be decided will be listed here as they come up.
 
 Remove the placeholder when a real unfinished item is added, and put it back whenever the section empties again. The current file carries the same placeholder in the finished section too, since no todo items have shipped yet.
-- Item prefixes match StrideRush (dev, 2026-12-25): unfinished items are each prefixed with four asterisks, "****Unfinished. ", and finished items with two, "**Finished. ". Newest on top in both sections. When an unfinished item is completed, move it to the top of the finished section and change its prefix from "****Unfinished. " to "**Finished. ".
+- Item prefixes (dev, 2026-12-26): unfinished items are each prefixed with four asterisks and a period, "****Unfinished. ", and finished items with two, "**Finished. ". Newest on top in both sections. When an unfinished item is completed, move it to the top of the finished section and change its prefix from "****Unfinished. " to "**Finished. ". This matches StrideRush; the dev first wrote the two 2026-12-26 entries with colons, then corrected them to periods, so it is period, not colon.
 
 **How to apply:** only touch this file when the dev says the docks are due ([[feedback_docks_later]]-style timing), not as part of code work. Write each entry as a whole player-facing sentence (as the changelog does), newest on top, with the right prefix, and no version numbers.
