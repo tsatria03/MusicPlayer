@@ -102,11 +102,7 @@ if(key_repeating(KEY_LEFT) and shufflekey==1)
 if(skipfeedback==1) pool.play_stationary("sounds/main/misc/prev.wav",false);
 if(musicpool.sound_is_playing(musicslot))
 {
-musicpool.destroy_sound(musicslot);
-musictype2=get_new_track(musictype2,1);
-playingMusictype = musictype;
-musicslot=musicpool.play_stationary("sounds/app/music/"+musictype+"/"+musictype2,true);
-musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
+shuffle_current(1);
 }
 }
 if(key_repeating(KEY_RIGHT) and shufflekey==1)
@@ -114,11 +110,7 @@ if(key_repeating(KEY_RIGHT) and shufflekey==1)
 if(skipfeedback==1) pool.play_stationary("sounds/main/misc/next.wav",false);
 if(musicpool.sound_is_playing(musicslot))
 {
-musicpool.destroy_sound(musicslot);
-musictype2=get_new_track(musictype2,2);
-playingMusictype = musictype;
-musicslot=musicpool.play_stationary("sounds/app/music/"+musictype+"/"+musictype2,true);
-musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
+shuffle_current(2);
 }
 }
 }
@@ -127,17 +119,7 @@ if(key_repeating(KEY_LEFT) and !alt_is_down() and !control_is_down() and !shift_
 if(skipfeedback==1) pool.play_stationary("sounds/main/misc/foldchange.wav",false);
 if(musicpool.sound_is_playing(musicslot))
 {
-musicpool.destroy_sound(musicslot);
-musictype=get_new_album(musictype,1);
-string[] tracks = find_files("sounds/app/music/" + musictype + "/music*");
-tracks.sort(natural_number_sort);
-if (tracks.length() > 0)
-{
-musictype2 = strip_directory(tracks[0]);
-playingMusictype = musictype;
-}
-musicslot=musicpool.play_stationary("sounds/app/music/"+musictype+"/"+musictype2,true);
-musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
+change_folder(1);
 }
 }
 if(key_repeating(KEY_RIGHT) and !alt_is_down() and !control_is_down() and !shift_is_down() and shufflekey==1)
@@ -145,17 +127,7 @@ if(key_repeating(KEY_RIGHT) and !alt_is_down() and !control_is_down() and !shift
 if(skipfeedback==1) pool.play_stationary("sounds/main/misc/foldchange.wav",false);
 if(musicpool.sound_is_playing(musicslot))
 {
-musicpool.destroy_sound(musicslot);
-musictype=get_new_album(musictype,2);
-string[] tracks = find_files("sounds/app/music/" + musictype + "/music*");
-tracks.sort(natural_number_sort);
-if (tracks.length() > 0)
-{
-musictype2 = strip_directory(tracks[0]);
-playingMusictype = musictype;
-}
-musicslot=musicpool.play_stationary("sounds/app/music/"+musictype+"/"+musictype2,true);
-musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
+change_folder(2);
 }
 }
 if(key_repeating(KEY_UP) and !control_is_down() and !shift_is_down() and effectstime!=500)
@@ -313,10 +285,7 @@ pool.play_stationary("sounds/main/misc/shake"+random(1,2)+".wav",false);
 }
 if(musicpool.sound_is_playing(musicslot))
 {
-musicpool.destroy_sound(musicslot);
-musictype2=get_new_track(musictype2,3);
-musicslot=musicpool.play_stationary("sounds/app/music/"+musictype+"/"+musictype2,true);
-musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
+shuffle_current(3);
 }
 }
 if(key_repeating(KEY_R) and !alt_is_down() and shufflekey==1)
@@ -328,11 +297,7 @@ pool.play_stationary("sounds/main/misc/shake"+random(1,2)+".wav",false);
 if(musicpool.sound_is_playing(musicslot))
 {
 musictype=get_new_album(musictype,3);
-musicpool.destroy_sound(musicslot);
-musictype2=get_new_track(musictype2,3);
-playingMusictype=musictype;
-musicslot=musicpool.play_stationary("sounds/app/music/"+musictype+"/"+musictype2,true);
-musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
+shuffle_current(3);
 }
 }
 if(key_repeating(KEY_TAB) and shufflekey==1)
@@ -344,11 +309,7 @@ pool.play_stationary("sounds/main/misc/shake"+random(1,2)+".wav",false);
 if(musicpool.sound_is_playing(musicslot))
 {
 musictype="3dyw";
-musicpool.destroy_sound(musicslot);
-musictype2=get_new_track(musictype2,3);
-playingMusictype=musictype;
-musicslot=musicpool.play_stationary("sounds/app/music/"+musictype+"/"+musictype2,true);
-musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
+shuffle_current(3);
 }
 }
 if(key_repeating(KEY_RETURN) and shufflekey==1)
@@ -360,11 +321,7 @@ pool.play_stationary("sounds/main/misc/shake"+random(1,2)+".wav",false);
 if(musicpool.sound_is_playing(musicslot))
 {
 musictype="gc";
-musicpool.destroy_sound(musicslot);
-musictype2=get_new_track(musictype2,3);
-playingMusictype=musictype;
-musicslot=musicpool.play_stationary("sounds/app/music/"+musictype+"/"+musictype2,true);
-musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
+shuffle_current(3);
 }
 }
 if(key_repeating(KEY_BACK) and shufflekey==1)
@@ -376,11 +333,7 @@ pool.play_stationary("sounds/main/misc/shake"+random(1,2)+".wav",false);
 if(musicpool.sound_is_playing(musicslot))
 {
 musictype="stw";
-musicpool.destroy_sound(musicslot);
-musictype2=get_new_track(musictype2,3);
-playingMusictype=musictype;
-musicslot=musicpool.play_stationary("sounds/app/music/"+musictype+"/"+musictype2,true);
-musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
+shuffle_current(3);
 }
 }
 if(key_repeating(KEY_SPACE) and resumekey==1)

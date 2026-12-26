@@ -5,7 +5,7 @@ metadata:
   type: project
 ---
 
-Status: Section 1 COMPLETE, built and verified (2026-12-26). Section 2 COMPLETE, built and verified (2026-12-26). Section 3 COMPLETE, built and verified (2026-12-26; dev tested the lock behavior and it passed). Sections 4 to 6 pending their own go-aheads. Build order: Section 1 as one go-ahead, then Sections 2, 3, 4, 5 each on their own go-ahead, then Section 6 (docks) last. Finding 7 (dead declarations find_sound, pausesound, resumesound) was fixed by the dev on 2026-12-25 and is out of scope here.
+Status: Section 1 COMPLETE, built and verified (2026-12-26). Section 2 COMPLETE, built and verified (2026-12-26). Section 3 COMPLETE, built and verified (2026-12-26; dev tested the lock behavior and it passed). Section 4 COMPLETE, built and verified (2026-12-26; dev tested each shuffle and navigation key and it passed). Sections 5 to 6 pending their own go-aheads. Build order: Section 1 as one go-ahead, then Sections 2, 3, 4, 5 each on their own go-ahead, then Section 6 (docks) last. Finding 7 (dead declarations find_sound, pausesound, resumesound) was fixed by the dev on 2026-12-25 and is out of scope here.
 
 Section 1 changes made (2026-12-26): effects.nvgt reset_volume and reset_pan now use a plain else (tautology and dead resetvolume/resetpan guard removed; wording unchanged); decpool.nvgt initialize_sound_pools uses the module-global pools instead of a shadowing local; musicfuncts.nvgt get_new_album and get_new_track re-roll on direction 3 so a random shuffle never repeats the current album or track when more than one exists.
 
