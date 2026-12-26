@@ -1,7 +1,7 @@
 void initialize_sound_pools()
 {
-// Give the music and feedback pools a mixer each. No DSP effects are wired right now; these are
-// harmless passthrough mixers, ready if effects return later.
+/* Give the music and feedback pools a mixer each. No DSP effects are wired right now; these are
+harmless passthrough mixers, ready if effects return later. */
 @musicpool.mixer = mixer();
 @pool.mixer = mixer();
 }

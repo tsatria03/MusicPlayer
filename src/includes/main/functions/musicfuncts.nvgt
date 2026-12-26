@@ -79,10 +79,12 @@ tracklist.sort(natural_number_sort);
     }
     return strip_directory(tracklist[trackindex]);
 }
-// Shuffle/skip helpers shared by the key handlers in music.nvgt (Section 4 refactor): they do the common
-// destroy-current, mark-playing, play, update-values tail. shuffle_current moves within the current musictype
-// (direction 1 prev, 2 next, 3 random); set musictype first to jump to another album. change_folder moves to
-// the previous or next album and starts its first track, leaving the selection unchanged for an empty album.
+
+/* Shuffle/skip helpers shared by the key handlers in music.nvgt (Section 4 refactor): they do the common
+destroy-current, mark-playing, play, update-values tail. shuffle_current moves within the current musictype
+(direction 1 prev, 2 next, 3 random); set musictype first to jump to another album. change_folder moves to
+the previous or next album and starts its first track, leaving the selection unchanged for an empty album. */
+
 void shuffle_current(int direction)
 {
 musicpool.destroy_sound(musicslot);
