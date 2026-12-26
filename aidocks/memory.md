@@ -24,6 +24,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Commits and version](general/feedback_commits_and_version.md) — build/version.txt is the one version source (never hand-edit version.nvgt); commit only when asked, in the dev's style, co-author line allowed
 - [Working style](general/feedback_working_style.md) — confirm before implementing, one question at a time with a recommendation, describe don't paste code, end editing turns with a files-changed list, don't flag the flat indentation
 - [Dev runs and builds](general/feedback_dev_runs_and_builds.md) — only the dev runs mpl.py and builds with tools.py (dev, 2026-12-25); Claude edits, the dev relaunches
+- [Check the git log](general/feedback_check_git_log.md) — always check git log for commits before acting (dev, 2026-12-25); the opening git status snapshot goes stale, and the dev commits on their own
 
 ## Plans
 (none yet; feature plans go in aidocks/plans/ as project_<slug>_plan.md)
