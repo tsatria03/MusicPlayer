@@ -28,6 +28,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Check the git log](general/feedback_check_git_log.md) — always check git log for commits before acting (dev, 2026-12-25); the opening git status snapshot goes stale, and the dev commits on their own
 - [Ask in chat](general/feedback_ask_in_chat.md) — always ask questions in plain chat text, never the multiple-choice picker (dev, 2026-12-25)
 - [Todo list dock](general/feedback_todo_list.md) — mpl/docks/todo list.txt is a player-facing todo (added 2026-12-25, like StrideRush's); player-facing only, unfinished/finished sections, keep the exact empty-placeholder line, no version numbers
+- [Docks section is last](general/feedback_docks_section_last.md) — in a multi-section build the docks section (changelog, readme, todo) is always the last section (dev, 2026-12-25); code sections come first and touch no docks
 
 ## Plans
-(none yet; feature plans go in aidocks/plans/ as project_<slug>_plan.md)
+- [Code findings fixes](plans/project_code_findings_plan.md) — DRAFT plan to fix review findings 1-6 and 8 (7 done): reset-condition tautologies, Alt-key guards, lock/toggle refactor, shuffle helper, pools shadow, random-shuffle repeats
