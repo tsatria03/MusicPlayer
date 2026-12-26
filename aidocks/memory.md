@@ -34,6 +34,6 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Test steps one at a time](general/feedback_test_steps.md) — verify a section with numbered "Test x of y" steps, one per message, action plus expected result, ask if it passed and wait (dev, 2026-12-26)
 
 ## Plans
-- [Forms prerequisites](plans/project_forms_prereqs_plan.md) — DRAFT plan for todo items 1 and 2 (remove the pre-configured Tab/Enter/Backspace shuffle keys; make escape work while the keys are locked); the prerequisites for the forms work
+- [Forms prerequisites](plans/project_forms_prereqs_plan.md) — COMPLETE (2026-12-26): todo items 1 and 2 done (removed the pre-configured Tab/Enter/Backspace shuffle keys; made escape work while the keys are locked); the prerequisites for the forms work
 - [Forms exploration](plans/project_forms_exploration_plan.md) — EXPLORING (2026-12-26, no code): the dev's idea to rebuild the app around audio forms (tab panels, library tree, preference panels), modelled on FlexRecorder; toolkit, mapping and open design questions
 - [Code findings fixes](plans/project_code_findings_plan.md) — COMPLETE (2026-12-26): fixed review findings 1-6 and 8 (7 done by dev) across six sections: reset-condition tautologies, Alt-key guards, central lock gate, shuffle helper, vestigial-flag cleanup, and the 2.7 changelog block

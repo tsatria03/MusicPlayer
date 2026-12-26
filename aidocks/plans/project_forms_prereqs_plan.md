@@ -1,11 +1,11 @@
 ---
 name: project_forms_prereqs_plan
-description: DRAFT plan for the top two todo items (the forms prerequisites): remove the pre-configured Tab/Enter/Backspace shuffle keys, and make the escape key work while the keys are locked
+description: COMPLETE and CLOSED 2026-12-26. Plan for the top two todo items (the forms prerequisites): removed the pre-configured Tab/Enter/Backspace shuffle keys, and made the escape key work while the keys are locked
 metadata:
   type: project
 ---
 
-Status: Sections 1 and 2 COMPLETE, built and verified (2026-12-26; dev manually tested both, passed). Section 3 (docks) pending. Scope (dev, 2026-12-26): todo items 1 and 2 only.
+Status: PLAN COMPLETE and CLOSED (2026-12-26). Sections 1 and 2 built and dev-tested (passed); Section 3 (docks) done: the two 2.7 changelog entries added, the Tab/Enter/Backspace lines removed from the readme, and todo items 1 and 2 moved to the finished section. Nothing outstanding. Scope (dev, 2026-12-26): todo items 1 and 2 only.
 
 Changes made (2026-12-26, music.nvgt): Section 1 removed the Tab, Enter and Backspace fixed-folder shuffle handlers (and their shake sounds). Section 2 moved the escape handler above the applock gate, so while locked only Y (unlock) and Escape (exit menu) work and every other key stays disabled. Braces balance; the three folders stay reachable via Left/Right and G/R. These are the prerequisites for the forms work ([[project_forms_exploration_plan]]); item 3 (the forms rebuild) is separate. The dev runs and builds ([[feedback_dev_runs_and_builds]]).
 

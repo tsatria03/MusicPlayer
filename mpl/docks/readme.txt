@@ -42,9 +42,6 @@ Alt plus Letter R: Restarts the currently playing track, if pressed.
 Alt plus Letter L: Announce the position of the currently playing track, if pressed.
 Alt plus Left arrow: Seeks backward in the currently playing track, if pressed.
 Alt plus Right arrow: Seeks forward in the currently playing track, if pressed.
-Tab: Shuffles music from the game 3dimensional your world, if pressed.
-Enter: Shuffles music from the game golden crayon, if pressed.
-Backspace: Shuffles music from the game survive the wild, if pressed.
 Semicolon: Announce the currently focused music folder, if pressed.
 Apostrophe: Announce the currently focused track in the music folder, if pressed.
 Backslash: Turns the shuffle sounds on or off, if pressed.

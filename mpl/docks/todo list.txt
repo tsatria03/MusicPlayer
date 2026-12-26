@@ -1,7 +1,5 @@
 ####These are the things that need to be finished for future versions of the app.
 
-****Unfinished. Remove the pre-configured shuffling keys, tab, enter, backspace.
-****Unfinished. Make locking keys exclude the escape key.
 ****Unfinished. Rebuild the app around audio forms, with tab panels, a library tree and preference panels, so features are browsable controls and not only keyboard shortcuts.
 ****Unfinished. Add artist support to the app so you can play albums and tracks from them.
 ****Unfinished. Add an effects tab for turning on and adjusting audio effects such as echo and reverb.
@@ -13,4 +11,5 @@
 
 ##These are the things that are already finished from earlier versions of the app.
 
-Nothing is waiting here right now. New bugs, planned changes and anything still to be decided will be listed here as they come up.
+**Finished. Make locking keys exclude the escape key.
+**Finished. Remove the pre-configured shuffling keys, tab, enter, backspace.

@@ -1,4 +1,6 @@
 New in 2.7.
+Made it so the escape key now works even while the keys are locked, so you can always bring up the exit prompt.
+Removed the Tab, Enter and Backspace keys that jumped straight to the 3 dimensional your world, golden crayon and survive the wild folders. You can still reach those folders with the arrow keys and the shuffle keys.
 Removed the reverb effect, including the toggle for it. This will be added back later.
 Fixed a bug where locking and then unlocking the keys would turn all of your sound and announcement settings back on.
 Fixed a bug where shuffling to a random track or folder could sometimes play the one you were already listening to.
