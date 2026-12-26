@@ -5,11 +5,13 @@ metadata:
   type: project
 ---
 
-Status: Section 1 COMPLETE, built and verified (2026-12-26); Sections 2 to 6 pending their own go-aheads. Build order: Section 1 as one go-ahead, then Sections 2, 3, 4, 5 each on their own go-ahead, then Section 6 (docks) last. Finding 7 (dead declarations find_sound, pausesound, resumesound) was fixed by the dev on 2026-12-25 and is out of scope here.
+Status: Section 1 COMPLETE, built and verified (2026-12-26). Section 2 COMPLETE, built and verified (2026-12-26). Sections 3 to 6 pending their own go-aheads. Build order: Section 1 as one go-ahead, then Sections 2, 3, 4, 5 each on their own go-ahead, then Section 6 (docks) last. Finding 7 (dead declarations find_sound, pausesound, resumesound) was fixed by the dev on 2026-12-25 and is out of scope here.
 
 Section 1 changes made (2026-12-26): effects.nvgt reset_volume and reset_pan now use a plain else (tautology and dead resetvolume/resetpan guard removed; wording unchanged); decpool.nvgt initialize_sound_pools uses the module-global pools instead of a shadowing local; musicfuncts.nvgt get_new_album and get_new_track re-roll on direction 3 so a random shuffle never repeats the current album or track when more than one exists.
 
 Section 1 tests (2026-12-26): Test 1 of 3 (reset messages and actual resets) PASSED. Test 2 of 3 (reverb still applies) PASSED. Test 3 of 3 (shuffle no repeat) PASSED. All Section 1 tests passed.
+
+Section 2 tests (2026-12-26): Test 1 of 2 (Alt actions do not leak) PASSED. Test 2 of 2 (plain keys still work) PASSED. All Section 2 tests passed.
 
 Source of the findings: the 2026-12-25 code review (see chat). This plan groups them into build sections, safe and isolated first, structural last. Each section is built only after a go-ahead ([[feedback_working_style]]). The dev runs and builds ([[feedback_dev_runs_and_builds]]).
 
@@ -21,7 +23,8 @@ Source of the findings: the 2026-12-25 code review (see chat). This plan groups 
 - Finding 8, musicfuncts.nvgt get_new_album and get_new_track (moved here from extrafuncts.nvgt by the dev in commit e46b382, 2026-12-25): for direction 3 (random), when the list has more than one entry, re-roll until the chosen index differs from the current one, so a shuffle never lands on the album or track already playing. With one entry, behavior is unchanged.
 
 ### Section 2: consistent Alt-key guards (finding 2)
-- music.nvgt: add the same !alt_is_down() guard the plain E handler already has to the plain L handler (reset volume) and the plain R handler (shuffle all folders), so Alt+L and Alt+R only ever do their Alt actions. This is correct whether or not key_repeating is one-shot; it removes the reliance on evaluation order. No other plain key currently shares a physical key with an Alt action, but the plan will re-scan for any others before editing.
+- music.nvgt: add the same !alt_is_down() guard the plain E handler already has to the plain L handler (reset volume) and the plain R handler (shuffle all folders), so Alt+L and Alt+R only ever do their Alt actions. This is correct whether or not key_repeating is one-shot; it removes the reliance on evaluation order.
+- The pre-edit re-scan (2026-12-26) found the plain Left and Right arrow handlers (change music folder) have the same gap: they share their key with Alt+Left and Alt+Right (seek) and guard against Control and Shift but not Alt. The dev chose to guard all four (L, R, Left, Right) in this section, not just L and R ([[feedback_working_style]]). Done: !alt_is_down() added to all four handlers.
 
 ### Section 3: separate the keyboard lock from preferences (findings 3 and 4)
 The root problem: the Y lock reuses the feature and preference flags as the lock mechanism, zeroing roughly two dozen of them and, on unlock, forcing them all back to on. This clobbers the user's sound and announce preferences, and it means every new control must be wired into both halves of the Y block or it stays live while locked.
@@ -47,3 +50,4 @@ Decide player-facing entries with the dev here, per [[feedback_changelog_rules]]
 - 2026-12-25. Q: Section 3 approach, central applock gate or keep-and-centralize the per-flag save/restore? A (dev): central gate, "because I added like a million variables to control." So Section 3 reads Y each frame, skips all other handlers while applock is set, and deletes the zero/restore blocks.
 - 2026-12-25. Q: remove the vestigial gate flags now or later? A (dev): "Save that for a later section." Added as Section 5, before the docks section. The dev also stated the general rule that the docks section is always the last section ([[feedback_docks_section_last]]).
 - 2026-12-26. Q: build order and batching? A (dev): agreed with the recommendation. Section 1 batched into one go-ahead, Sections 2 to 5 each on their own, numeric order, docks last. Plan is settled; the dev will commit it before any section is built.
+- 2026-12-26. Q: Section 2 scope, only the plain L and R handlers, or also the plain Left and Right arrow handlers found by the re-scan to share their key with Alt seek? A (dev): "do all 4." All four handlers (L, R, Left, Right) now carry the !alt_is_down() guard.

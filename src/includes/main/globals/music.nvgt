@@ -104,7 +104,7 @@ musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
 }
 }
 }
-if(key_repeating(KEY_LEFT) and !control_is_down() and !shift_is_down() and shufflekey==1)
+if(key_repeating(KEY_LEFT) and !alt_is_down() and !control_is_down() and !shift_is_down() and shufflekey==1)
 {
 if(skipfeedback==1) pool.play_stationary("sounds/main/misc/foldchange.wav",false);
 if(musicpool.sound_is_playing(musicslot))
@@ -122,7 +122,7 @@ musicslot=musicpool.play_stationary("sounds/app/music/"+musictype+"/"+musictype2
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
 }
 }
-if(key_repeating(KEY_RIGHT) and !control_is_down() and !shift_is_down() and shufflekey==1)
+if(key_repeating(KEY_RIGHT) and !alt_is_down() and !control_is_down() and !shift_is_down() and shufflekey==1)
 {
 if(skipfeedback==1) pool.play_stationary("sounds/main/misc/foldchange.wav",false);
 if(musicpool.sound_is_playing(musicslot))
@@ -267,7 +267,7 @@ else if (semitoneRounded < 0)
 label = "slightly low";
 speak("Music pitch, " + semitoneRounded + " semitones: " + label);
 }
-if(key_repeating(KEY_L) and resetvolume==1)
+if(key_repeating(KEY_L) and !alt_is_down() and resetvolume==1)
 {
 reset_volume();
 }
@@ -301,7 +301,7 @@ musicslot=musicpool.play_stationary("sounds/app/music/"+musictype+"/"+musictype2
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
 }
 }
-if(key_repeating(KEY_R) and shufflekey==1)
+if(key_repeating(KEY_R) and !alt_is_down() and shufflekey==1)
 {
 if(shufflefeedback==1)
 {
