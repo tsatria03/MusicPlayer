@@ -5,7 +5,9 @@ metadata:
   type: project
 ---
 
-Status: SETTLED (2026-12-26), awaiting the dev's commit of this plan before any section is built. No code yet. Build order: Section 1 on its own go-ahead, then Section 2 on its own go-ahead, then Section 3 (docks) last. Scope (dev, 2026-12-26): todo items 1 and 2 only. These are the prerequisites for the forms work ([[project_forms_exploration_plan]]); item 3 (the forms rebuild) is separate. The dev runs and builds ([[feedback_dev_runs_and_builds]]).
+Status: Sections 1 and 2 COMPLETE, built and verified (2026-12-26; dev manually tested both, passed). Section 3 (docks) pending. Scope (dev, 2026-12-26): todo items 1 and 2 only.
+
+Changes made (2026-12-26, music.nvgt): Section 1 removed the Tab, Enter and Backspace fixed-folder shuffle handlers (and their shake sounds). Section 2 moved the escape handler above the applock gate, so while locked only Y (unlock) and Escape (exit menu) work and every other key stays disabled. Braces balance; the three folders stay reachable via Left/Right and G/R. These are the prerequisites for the forms work ([[project_forms_exploration_plan]]); item 3 (the forms rebuild) is separate. The dev runs and builds ([[feedback_dev_runs_and_builds]]).
 
 The two items:
 1. Remove the pre-configured shuffling keys, tab, enter, backspace.

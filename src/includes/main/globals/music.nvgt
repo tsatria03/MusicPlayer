@@ -31,6 +31,11 @@ pool.play_stationary("sounds/main/misc/unlock.wav",false);
 applock=0;
 }
 }
+// Escape is read before the lock gate, so it still works while the keys are locked (only Y and Escape do).
+if(key_repeating(KEY_ESCAPE))
+{
+exitmenu();
+}
 if(applock==1) continue;
 if (alt_is_down())
 {
@@ -282,42 +287,6 @@ musictype=get_new_album(musictype,3);
 shuffle_current(3);
 }
 }
-if(key_repeating(KEY_TAB))
-{
-if(shufflefeedback==1)
-{
-pool.play_stationary("sounds/main/misc/shake"+random(1,2)+".wav",false);
-}
-if(musicpool.sound_is_playing(musicslot))
-{
-musictype="3dyw";
-shuffle_current(3);
-}
-}
-if(key_repeating(KEY_RETURN))
-{
-if(shufflefeedback==1)
-{
-pool.play_stationary("sounds/main/misc/shake"+random(1,2)+".wav",false);
-}
-if(musicpool.sound_is_playing(musicslot))
-{
-musictype="gc";
-shuffle_current(3);
-}
-}
-if(key_repeating(KEY_BACK))
-{
-if(shufflefeedback==1)
-{
-pool.play_stationary("sounds/main/misc/shake"+random(1,2)+".wav",false);
-}
-if(musicpool.sound_is_playing(musicslot))
-{
-musictype="stw";
-shuffle_current(3);
-}
-}
 if(key_repeating(KEY_SPACE))
 {
 if(musicpool.sound_is_playing(musicslot))
@@ -403,10 +372,6 @@ speak("timer adjustments on");
 effectstime=250;
 timeadjust=1;
 }
-}
-if(key_repeating(KEY_ESCAPE))
-{
-exitmenu();
 }
 }
 }
