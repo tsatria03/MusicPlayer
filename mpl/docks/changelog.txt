@@ -5,9 +5,9 @@ Changed the key to shuffle the golden crayon music from space to enter.
 Changed the key to pause the music from enter to space.
 Added the ability to toggle the reverb effect on or off by holding alt and pressing the letter E.
 Made it so music pitch will now be enforced to strictly use semitone shifted values instead of actual raw values for all instances.
-Removed the ability to adjust the fade timer, along with speaking it's value in ms.
+Removed the ability to adjust the fade timer, along with speaking its value in ms.
 Made it so the music pitch will no longer fade up or down depending on the playback state of the track.
-Fixed a bug where changing the music pitch before and after pausing it would cause the pitch fader to not function propperly upon resuming the music.
+Fixed a bug where changing the music pitch before and after pausing it would cause the pitch fader to not function properly upon resuming the music.
 Implemented a reverb effect into the app, used later on.
 new in 2.5
 Added the ability to get the current position of a playing track. You can hold alt and press the letter L to obtain this information.
@@ -17,14 +17,14 @@ Reorganized some of the tracks found in various music folders.
 Added spoken feedback to adjusting music pitch. Pressing the letter H will now tell you how high or low the sound is.
 Added spoken feedback to adjusting music volume. Pressing the letter V will now tell you how loud or quiet the sound is.
 Added spoken feedback to adjusting music pan. Pressing the letter N will now tell you how far away the sound is from the stereo field.
-Made it so the pitch upper limit is now decreased to 400. The parameter can no longer go abuv this vallue. This will also apply to resetting the pitch back to default upon pressing the letter T.
-Made it so the pitch lower limit is now increased to 25. The parameter can no longer go below this vallue. This will also apply to fading the pitch upon pausing and resuming the music.
-Made it so pressing or holding the letters K and I will now adjust the music pitch by 0.1 semitones instead of it's actual value.
+Made it so the pitch upper limit is now decreased to 400. The parameter can no longer go above this value. This will also apply to resetting the pitch back to default upon pressing the letter T.
+Made it so the pitch lower limit is now increased to 25. The parameter can no longer go below this value. This will also apply to fading the pitch upon pausing and resuming the music.
+Made it so pressing or holding the letters K and I will now adjust the music pitch by 0.1 semitones instead of its actual value.
 new in 2.4
-Made it so pressing the letters F and J will now adjust the music pitch by 1 semitone instead of it's actual value.
-Made it so pressing the letter H key will now anounce the semitone of the music pitch instead of the actual value.
+Made it so pressing the letters F and J will now adjust the music pitch by 1 semitone instead of its actual value.
+Made it so pressing the letter H key will now announce the semitone of the music pitch instead of the actual value.
 Added 50 plus tracks from the game manamon to the manamon folder.
-Added error checking for empty directories found in the music folder. If the folder doesn't contain any albums and or tracks within those albums, the app will just simply run without them.
+Added error checking for empty directories found in the music folder. If the folder doesn't contain any albums and/or tracks within those albums, the app will just simply run without them.
 Added adjustment sounds to indicate resetting the volume, pan, and pitch of the music.
 Made it so the skip sounds don't get adjusted with the other effects while the music is paused or resumed.
 Made it so the playback sounds don't get adjusted with the other effects while the music is paused or resumed.
@@ -32,59 +32,59 @@ Made it so the shuffle sounds don't get adjusted with the other effects while th
 Made it so the lock sounds don't get adjusted with the other effects while the music is paused or resumed.
 Made it so you can't open the app multiple times while it's already running.
 new in 2.3
-Fixed a bug where music effects weren't being reset propperly when they were being adjusted passed the recommended thresholds upon pressing the letters L, P, and T.
-Made it so the pitch upper limit is now increased to 500. The parameter can no longer go abuv this vallue. This will also apply to resetting the pitch back to default upon pressing the letter T.
-Made it so the pitch lower limit is now increased to 10. The parameter can no longer go below this vallue. This will also apply to fading the pitch upon pausing and resuming the music.
-Made it so pressing the letters W or S will now anounce the volume in actuall values when adjusted, not in percentages.
-Made it so pressing the letters Z or C will now anounce the pan in actuall values when adjusted, not in percentages.
-Made it so pressing the letters F or J will now anounce the pitch in actuall values when adjusted, not in percentages.
-Made it so pressing the letter V will now anounce the current volume in actuall values, not in percentages.
-Made it so pressing the letter N will now anounce the current pan in actuall values, not in percentages.
-Made it so pressing the letter H will now anounce the current pitch in actuall values, not in percentages.
+Fixed a bug where music effects weren't being reset properly when they were being adjusted past the recommended thresholds upon pressing the letters L, P, and T.
+Made it so the pitch upper limit is now increased to 500. The parameter can no longer go above this value. This will also apply to resetting the pitch back to default upon pressing the letter T.
+Made it so the pitch lower limit is now increased to 10. The parameter can no longer go below this value. This will also apply to fading the pitch upon pausing and resuming the music.
+Made it so pressing the letters W or S will now announce the volume in actual values when adjusted, not in percentages.
+Made it so pressing the letters Z or C will now announce the pan in actual values when adjusted, not in percentages.
+Made it so pressing the letters F or J will now announce the pitch in actual values when adjusted, not in percentages.
+Made it so pressing the letter V will now announce the current volume in actual values, not in percentages.
+Made it so pressing the letter N will now announce the current pan in actual values, not in percentages.
+Made it so pressing the letter H will now announce the current pitch in actual values, not in percentages.
 Made it so you can hold the control or shift key modifier to skip tracks and perform other actions.
 new in 2.2
 Removed most of the music folders. From now on, there will only be 12 folders in the app at present moving forward.
 Added natural number sorting throughout the program. Navigating between albums and tracks is now more intuitive. This ensures they are ordered numerically, instead of lexicographically. This prevents unexpected jumps when browsing files.
 Made it so the volume of the music doesn't lower itself while the keys are locked.
-Made it so pressing the left or right arrow keys doesn't anounce the music folder as it's being chosen. It will now play the first track it finds in the folder when choosing it.
-Fixed an Issue where holding and pressing the Shift + Left and Right Arrow keys to change tracks would cause the Apostrophe key announcement to incorrectly state the name of the focused folder instead of the actual playing folder.
+Made it so pressing the left or right arrow keys doesn't announce the music folder as it's being chosen. It will now play the first track it finds in the folder when choosing it.
+Fixed an issue where holding and pressing the Shift + Left and Right Arrow keys to change tracks would cause the Apostrophe key announcement to incorrectly state the name of the focused folder instead of the actual playing folder.
 Updated the currently playing music folder to match the actual folder where the new track is being played. Now, when switching tracks within the same folder, the Apostrophe key announcement correctly reflects the folder that the playing track belongs to.
-Made it so the app randomizes music from the folders that are currently on the disk at startup, not just the music tracks found in the spesified folder.
+Made it so the app randomizes music from the folders that are currently on the disk at startup, not just the music tracks found in the specified folder.
 Fixed the music inside of the sbyw folder to include longer versions of the music that was previously there.
 Added sound feedback for exiting the app. This was obtained from an old IOS sounds folder.
 Pressing the escape key will now fade the volume of the music instead of fading the pitch upon exiting the program.
 new in 2.1
-Fixed a bug where shuffeling music with the Tab, Space, and Backspace keys didn't reflect the change in the track when pressing Apostrophe to check wich music was being played.
+Fixed a bug where shuffling music with the Tab, Space, and Backspace keys didn't reflect the change in the track when pressing Apostrophe to check which music was being played.
 Added 10 plus tracks from the game rocococo audio Fantastique to the rocococo folder.
-Made it so holding shift and pressing the left or right arrow keys doesn't anounce the music track as it's being skipped.
-Added sound feadback for skipping music. These were obtained from the spotify app, to make things sound more realistic.
-Added the Apostrophe key to keep track of wich music track you're currently playing. This is mainly useful for skipping purposes, and you want to remember wich track you were on prior to skipping the music.
+Made it so holding shift and pressing the left or right arrow keys doesn't announce the music track as it's being skipped.
+Added sound feedback for skipping music. These were obtained from the spotify app, to make things sound more realistic.
+Added the Apostrophe key to keep track of which music track you're currently playing. This is mainly useful for skipping purposes, and you want to remember which track you were on prior to skipping the music.
 You can now hold shift and press left and right arrows to quickly go through all of the music tracks in the folder you're currently focused on.
-Holding shift and pressing the letter M will anounce the fade timer's value in ms.
+Holding shift and pressing the letter M will announce the fade timer's value in ms.
 Added the ability to adjust the fade time of the music by holding shift and pressing the up or down arrow keys. This change applies to pausing and resuming the track.
 The pitch of the music will now fade up or down depending on the playback state of the track.
-Minor App improvements.
+Minor app improvements.
 new in 2.0
 Updated the readme file with added keyboard shortcuts.
 Made the Semicolon key not speak the currently focused music folder if the key has been in a locked state.
-Added the Semicolon key to keep track of wich music folder you're currently focused on. This is mainly useful for shuffling purposes, and you want to remember wich folder you were on prior to shuffeling the music. It will also tell you wich folder you're focused on when pressing the Left or Right arrow keys to change the music folder without shuffeling it.
+Added the Semicolon key to keep track of which music folder you're currently focused on. This is mainly useful for shuffling purposes, and you want to remember which folder you were on prior to shuffling the music. It will also tell you which folder you're focused on when pressing the Left or Right arrow keys to change the music folder without shuffling it.
 Fixed the case of certain sounds being reversed when toggling playback and adjusting effect params.
 Added the fade_pool function into the program. When you press escape, instead of immediately exiting the app, it will now fade the pitch of the music before quitting the app. Think of it like a tape stop effect on the sound.
 Added sound feedback for changing music folders with the Left and Right arrow keys.
 Minor code improvements.
-Converted the intire app to nvgt.
+Converted the entire app to nvgt.
 Updated the readme file with removed keyboard shortcuts.
-The escape key now instently quits the app, rather than asking you if you want to exit it with a menu prompt.
-Made it so the app instently launches upon opening it. You no longer need to select it from the main menu.
+The escape key now instantly quits the app, rather than asking you if you want to exit it with a menu prompt.
+Made it so the app instantly launches upon opening it. You no longer need to select it from the main menu.
 Removed all menu code related to the app. As a result, the control and shuffle menus are no longer available.
-Switched the sound system back to the old one, do to the new audio system having issues with volume and pan etc.
-Recoded the intire sound system. This time, it's finally possible to add other effects to your music, such as delay, reverb, and high/lowpass, thanks to a newly made dll that handels these. A huge thanks goes out to M1Maker for the big help converting the old sound_pool over to this one.
+Switched the sound system back to the old one, due to the new audio system having issues with volume and pan etc.
+Recoded the entire sound system. This time, it's finally possible to add other effects to your music, such as delay, reverb, and high/lowpass, thanks to a newly made dll that handles these. A huge thanks goes out to M1Maker for the big help converting the old sound_pool over to this one.
 Added 20 plus tracks from the game Echos from levia to the echos folder.
 Added 10 tracks from the game Audio wizards to the awd folder.
 The left and right arrow keys can no longer be used while the keys are locked.
 Removed the ability to lock all of the keys from being used with a passcode.
 Fixed the bug of not being able to update the volume, pan, and pitch as it was being changed in the controls menu.
-Added 50 plus tracks from the game Scrolling  battles your world to the sbyw folder.
+Added 50 plus tracks from the game Scrolling battles your world to the sbyw folder.
 new in 1.9
 The playback sounds, shuffle sounds, and lock sounds now respect the effect changes being made along with the adjustment sounds.
 Added 40 plus tracks from the game Adventure at C to the aac folder.
@@ -92,116 +92,116 @@ Added 50 plus tracks from the RS games client to the rsg folder.
 Added 50 plus tracks from the Bokurano Daibouken series to the bk folder.
 Added 100 plus tracks from the game Daily Life to the dl folder.
 You can now enable or disable the sounds you hear when adjusting effects by pressing the letter B.
-Removed the preffs folder where all of the CTN files were located. I felt that these wern't necessary anymore.
-Added sound feadback to all adjustable effect parameters. These sounds will change based on what the value of the effects are set to, such as volume going heigher or lower.
+Removed the preffs folder where all of the CTN files were located. I felt that these weren't necessary anymore.
+Added sound feedback to all adjustable effect parameters. These sounds will change based on what the value of the effects is set to, such as volume going higher or lower.
 Recoded all effects. Now when you press the letters L, P, and T, it will tell you that the values are already reset.
 Made it possible to shuffle through all of the music folders by pressing R.
 new in 1.8
 You can now press left and right arrows to quickly go through all of the music folders, and then press G to shuffle the folder you're currently focused on.
-Removed the following menu items from the controls menu: rewind 5 seconds and fast forward 5 seconds, do to the new sound system not supporting it.
+Removed the following menu items from the controls menu: rewind 5 seconds and fast forward 5 seconds, due to the new sound system not supporting it.
 Fixed a bug with setting volume, pan, and pitch when choosing it from the controls menu.
 Added a designated shuffle menu that will allow you to shuffle any folder of music that you have stored on this program. You can press the number 1 key on the keyboard to open it.
-Made it possible to play and shuffle all music, regardless of it's file extencion. You're no longer limmited to playing tracks in ogg format. This app will also except wav audio files as well.
+Made it possible to play and shuffle all music, regardless of its file extension. You're no longer limited to playing tracks in ogg format. This app will also accept wav audio files as well.
 Added 240 new tracks to the Golden Crayon folder. There are now 380 tracks in total.
-Fixed the bug in wich if you pressed the letter X to toggle playback sounds on or off, the music wouldn't resume propperly when you pressed enter to pause and resume it again, causing you to have to press one of the shuffle keys to start up a new track.
-Added a settings folder that will allow you to customize any internal properties that are asined in the code. For example, each setting file has the ctn extencion that can be modified by opening it in a text editor. All of the intiger variables that were previously embedded into the code are still there, but now you can easyly alter them within the folder for quick access. You'll need to restart the app to apply any changes you've made to the settings file.
-The spoken feadback when adjusting the values of volume, pan, and pitch are now turned off by default.
-Finally brought back the spoken feadback when pressing the letters W, S, F, J, Z, and C while adjusting volume, pan, and pitch. These will now be anounced in percentages, not in actuall values.
+Fixed the bug in which if you pressed the letter X to toggle playback sounds on or off, the music wouldn't resume properly when you pressed enter to pause and resume it again, causing you to have to press one of the shuffle keys to start up a new track.
+Added a settings folder that will allow you to customize any internal properties that are assigned in the code. For example, each setting file has the ctn extension that can be modified by opening it in a text editor. All of the integer variables that were previously embedded into the code are still there, but now you can easily alter them within the folder for quick access. You'll need to restart the app to apply any changes you've made to the settings file.
+The spoken feedback when adjusting the values of volume, pan, and pitch is now turned off by default.
+Finally brought back the spoken feedback when pressing the letters W, S, F, J, Z, and C while adjusting volume, pan, and pitch. These will now be announced in percentages, not in actual values.
 new in 1.7
 Minor enhancements to make this app sail smoother.
-Made it possible to add as menny tracks as you want from any of the folders that has already been asind to this program. It will no longer limit you to just randomizing music that was previously there.
-Pressing the letters L, P, and T will no longer indecate the reset state if it is pressed repeadedly. It will only anounce the reset state of the effects parameter if the volume, pan, or pitch go abuv or below the default value.
-Changed the way in wich values of parameters are spoken when pressing the letters V, H, and N. From now on, all adjustible effects will be anounced in percentages, not actual values.
-Pressing the letters W, S, F, J, Z, and C will no longer anounce the values of volume, pan, and pitch as they are adjusted.
-Removed the menu prompt that asked you if you wanted to unlock all the keys for use. Now if you press the Letter Y wile the keys are locked, it will ask you to enter the passcode to unlock it.
-Removed the keys that were asined to seek back and forth through a track, do to the new sound algorithm not supporting it.
-The volume, pan, and pitch now has an input field within the menu to directly spesify what you would like the effects to be altered to instead of just pressing keys to change them incrimentaley.
-Added a new menu that will allow you to modify effects and quickly access listening controls without pressing any asined keys. You can press the grave accent key on the keyboard to open it.
-Added a save feature to adjustable parameters. This will allow you to save the last changed effect the nex time you reshuffle tracks, or exit the app and come back to it.
+Made it possible to add as many tracks as you want from any of the folders that have already been assigned to this program. It will no longer limit you to just randomizing music that was previously there.
+Pressing the letters L, P, and T will no longer indicate the reset state if it is pressed repeatedly. It will only announce the reset state of the effects parameter if the volume, pan, or pitch go above or below the default value.
+Changed the way in which values of parameters are spoken when pressing the letters V, H, and N. From now on, all adjustable effects will be announced in percentages, not actual values.
+Pressing the letters W, S, F, J, Z, and C will no longer announce the values of volume, pan, and pitch as they are adjusted.
+Removed the menu prompt that asked you if you wanted to unlock all the keys for use. Now if you press the letter Y while the keys are locked, it will ask you to enter the passcode to unlock it.
+Removed the keys that were assigned to seek back and forth through a track, due to the new sound algorithm not supporting it.
+The volume, pan, and pitch now have an input field within the menu to directly specify what you would like the effects to be altered to instead of just pressing keys to change them incrementally.
+Added a new menu that will allow you to modify effects and quickly access listening controls without pressing any assigned keys. You can press the grave accent key on the keyboard to open it.
+Added a save feature to adjustable parameters. This will allow you to save the last changed effect the next time you reshuffle tracks, or exit the app and come back to it.
 new in 1.6
-Removed extraneous messages related to pressing keys durring paused playback. You'll no longer hear it say, you can't do X Y Z wile the music is paused.
-recoded the intire sound system. As a result, seeking forward/backward through a track is no longer possible do to changes in how sounds are being loaded for playback. You can still change the volume, pan, and pitch of a playing track as before.
-The keys are now lockable with a passcode. If you provide the wrong number, it will remain locked untill you get it correct. A menu prompt will show up if you press the letter Y wile the keys are locked.
-added a new shuffle sound for randomizing music. You'll hear it everytime you press one of the shuffle keys.
+Removed extraneous messages related to pressing keys during paused playback. You'll no longer hear it say, you can't do X Y Z while the music is paused.
+Recoded the entire sound system. As a result, seeking forward/backward through a track is no longer possible due to changes in how sounds are being loaded for playback. You can still change the volume, pan, and pitch of a playing track as before.
+The keys are now lockable with a passcode. If you provide the wrong number, it will remain locked until you get it correct. A menu prompt will show up if you press the letter Y while the keys are locked.
+Added a new shuffle sound for randomizing music. You'll hear it every time you press one of the shuffle keys.
 If the music is paused, and you press the letter Y, you will not be able to lock the keys from being used unless the music is resumed.
 You can now lock all of the keys from being used by pressing the letter Y.
 If the music is paused, and you press the letters Q, E, A, D, I, and K, you will not be able to hold and quickly adjust the volume, pan, or pitch of the playing track unless the music is resumed.
 If the music is paused, and you press the letters W, S, Z, C, F, and J, you will not be able to adjust the volume, pan, or pitch of the playing track in 5 step increments unless the music is resumed.
-If the music is paused, and you press the letters V, H, or N, the speech will no longer anounce the currently adjusted effect unless the music is resumed.
+If the music is paused, and you press the letters V, H, or N, the speech will no longer announce the currently adjusted effect unless the music is resumed.
 If the music is paused, and you press the letter X, the speech will notify you that playback sounds can't be enabled unless the music is resumed.
 new in 1.5
 You can now disable playback sounds for when the music is played or resumed. Pressing the letter X will enable or disable these sounds.
 You can now seek forwards and backwards by 1 second while the music is playing. Pressing the letters G or B will let you do this.
-If the timer adjuster is turned off, and you press the letter M, the speech will no longer anounce the value in ms. This applys to weather the music is playing or not.
+If the timer adjuster is turned off, and you press the letter M, the speech will no longer announce the value in ms. This applies to whether the music is playing or not.
 If the music is paused, and you press the letter U, the speech will notify you that the timer adjuster can't be enabled unless the music is resumed.
-You can now completely disable the wait timer feature by pressing the letter U. When you do this, pressing the up or down arrow key will no longer change the timer to reflect how fast the music parameters can be adjusted. If you would like to re enable this feature, pressing the letter U will turn it back on to be used again.
-Added sound feedback for adjusting the wait timer. These were obtained from the game survive the whild.
-The wait timer upper limit is now fixed to 500. The parameter can no longer go abuv this vallue.
-The wait timer lower limit is now fixed to 100. The parameter can no longer go below this vallue.
-Pressing the up or down arrow key will now anounce the wait timer's value as you change it.
-Pressing the letter M will anounce the wait timer's value in ms.
+You can now completely disable the wait timer feature by pressing the letter U. When you do this, pressing the up or down arrow key will no longer change the timer to reflect how fast the music parameters can be adjusted. If you would like to re-enable this feature, pressing the letter U will turn it back on to be used again.
+Added sound feedback for adjusting the wait timer. These were obtained from the game survive the wild.
+The wait timer upper limit is now fixed to 500. The parameter can no longer go above this value.
+The wait timer lower limit is now fixed to 100. The parameter can no longer go below this value.
+Pressing the up or down arrow key will now announce the wait timer's value as you change it.
+Pressing the letter M will announce the wait timer's value in ms.
 new in 1.4
-Added the ability to adjust the wait timer for controling various parameters. Previously, the wait timer was fixed at a certain amount so people couldn't instently change things like volume or pitch at a sooper fast rate. Now you are allowed to change that according to how you like it. Pressing the up or down arrow key will either increase or decrease the timer. This timer applys to all controlable parameters, except for when you press the letters w, s, f, j, z, and c.
+Added the ability to adjust the wait timer for controlling various parameters. Previously, the wait timer was fixed at a certain amount so people couldn't instantly change things like volume or pitch at a super fast rate. Now you are allowed to change that according to how you like it. Pressing the up or down arrow key will either increase or decrease the timer. This timer applies to all controllable parameters, except for when you press the letters w, s, f, j, z, and c.
 If the music is paused, and you press the backslash key, the speech will notify you that the shuffle sound can't be enabled unless the music is resumed.
 If the music is paused, and you press the keys tab, space, or backspace, the tracks will no longer randomize unless the music is resumed.
-You are now able to turn off the shuffling sound for when you press tab, space, or backspace. I added this just encase if some people find the sound very anoying after a while of using it. This way they can turn it off by pressing the backslash key, instead of removing  the sound completely.
+You are now able to turn off the shuffling sound for when you press tab, space, or backspace. I added this just in case some people find the sound very annoying after a while of using it. This way they can turn it off by pressing the backslash key, instead of removing the sound completely.
 Replaced the music from the RSGames client app for windows and added 65 new ones from the game survive the wild.
-Changed the behavior of closing the program. Instead of instently exiting apon pressing alt f4 or escape, it will give you a prompt on weather you would like to close the app or not. The input box will ask you to type yes or no for this question. If you want to dismiss the dialog given, simply pressing escape twice while in the input box will put you back in  control of the player again.
-pressing the backspace key will now randumize music from the RSGames client app for windows.
-Pressing the spacebar will now randumize music from the game golden crayon.
-Changed the key from space to tab to randumize music from the game 3dimensional your world.
-Added sound feedback for randumizing tracks. This was obtained from an old IOS sounds folder.
+Changed the behavior of closing the program. Instead of instantly exiting upon pressing alt f4 or escape, it will give you a prompt on whether you would like to close the app or not. The input box will ask you to type yes or no for this question. If you want to dismiss the dialog given, simply pressing escape twice while in the input box will put you back in control of the player again.
+Pressing the backspace key will now randomize music from the RSGames client app for windows.
+Pressing the spacebar will now randomize music from the game golden crayon.
+Changed the key from space to tab to randomize music from the game 3dimensional your world.
+Added sound feedback for randomizing tracks. This was obtained from an old IOS sounds folder.
 new in 1.3
-Finally added the ability to randomize tracks without reopening the program to do so. As of right now, you can only press the spacebar to randumize music from the game 3dimensional your world.
-Changed the wording when pressing the letters V, H, or N to speak values. Now it speaks the sound object that's currently being adjusted, along with the title of the parameter and it's changeable value.
-Pressing the letters W or S will anounce the volume in actuall values when adjusted, not in percentages.
-Pressing the letters Z or C will anounce the pan in actuall values when adjusted, not in percentages.
-Pressing the letters F or J will anounce the pitch in actuall values when adjusted, not in percentages.
-Pressing the letter V will anounce the current volume in actuall values, not in percentages.
-Pressing the letter N will anounce the current pan in actuall values, not in percentages.
-Pressing the letter H will anounce the current pitch in actuall values, not in percentages.
-Updated the folder with 19 new tracks from the RSGames client app for windows. Their are now 54 tracks in total.
-added 35 tracks to a different created folder from the RSGames client app for windows, used later on.
+Finally added the ability to randomize tracks without reopening the program to do so. As of right now, you can only press the spacebar to randomize music from the game 3dimensional your world.
+Changed the wording when pressing the letters V, H, or N to speak values. Now it speaks the sound object that's currently being adjusted, along with the title of the parameter and its changeable value.
+Pressing the letters W or S will announce the volume in actual values when adjusted, not in percentages.
+Pressing the letters Z or C will announce the pan in actual values when adjusted, not in percentages.
+Pressing the letters F or J will announce the pitch in actual values when adjusted, not in percentages.
+Pressing the letter V will announce the current volume in actual values, not in percentages.
+Pressing the letter N will announce the current pan in actual values, not in percentages.
+Pressing the letter H will announce the current pitch in actual values, not in percentages.
+Updated the folder with 19 new tracks from the RSGames client app for windows. There are now 54 tracks in total.
+Added 35 tracks to a different created folder from the RSGames client app for windows, used later on.
 new in 1.2
-added 140 tracks to a different created folder from the game golden crayon, used later on.
-Updated the folder with 70 new tracks from the game 3dimensional your world. Their are now 120 tracks in total.
-the app will now randomize between the existing tracks that were aded from a newly created folder, instead of the 3 other ones that were previously there before.
+Added 140 tracks to a different created folder from the game golden crayon, used later on.
+Updated the folder with 70 new tracks from the game 3dimensional your world. There are now 120 tracks in total.
+The app will now randomize between the existing tracks that were added from a newly created folder, instead of the 3 other ones that were previously there before.
 Replaced the 3 menu tracks that were from Mason's open sourced projects and added 50 new ones from the game 3dimensional your world.
-The music volume will no longer be anounced every time you press and hold the letters Q or E.
-The music pan will no longer be anounced every time you press and hold the letters A or D.
-The music pitch will no longer be anounced every time you press and hold the letters K or I.
-The volume lower limit is now fixed to negative 50. The parameter can no longer go abuv this vallue.
-The pan upper limit is now fixed to 50. The parameter can no longer go abuv this vallue.
-The pan lower limit is now fixed to negative 50. The parameter can no longer go abuv this vallue.
+The music volume will no longer be announced every time you press and hold the letters Q or E.
+The music pan will no longer be announced every time you press and hold the letters A or D.
+The music pitch will no longer be announced every time you press and hold the letters K or I.
+The volume lower limit is now fixed to negative 50. The parameter can no longer go above this value.
+The pan upper limit is now fixed to 50. The parameter can no longer go above this value.
+The pan lower limit is now fixed to negative 50. The parameter can no longer go above this value.
 new in 1.1
-Added sound feadback for pausing/resuming music. These were obtained from the spotify app, to make things sound more realistic.
-Completely revampt the behavior of how the keys are layed out on the keyboard. Please refer to the readme for more details. The letters that are sometimes called the fps keys on some audio games are used in this app to control volume, pan, and pitch of the playing song. Letters V, N, and H will anounce volume, pan, and pitch in percentages. Letter R will restart the currently playing song from the very beginning. Letters L, P, and T are used to reset the volume, pan and pitch parameters to their default values.
-The music will no longer pause or resume if you go in and out of the window. From now on, it will continuesly play, regardless of weather the window is in focus or not. However, You can still press the enter key to pause and resume it if you'd like.
-Removed the intruductional message at startup, making it so you are able to instently launch the app and play stuff.
-Removed the ability to play dtmf tones, as this feature served no special perpose what's so ever. If you wanted to use it, the music would be completely silent, with no way of starting it back up again.
-The pitch upper limit is now fixed to 200. The parameter can no longer go abuv this vallue.
-The pitch lower limit is now fixed to 5. The parameter can no longer go below this vallue.
+Added sound feedback for pausing/resuming music. These were obtained from the spotify app, to make things sound more realistic.
+Completely revamped the behavior of how the keys are laid out on the keyboard. Please refer to the readme for more details. The letters that are sometimes called the fps keys on some audio games are used in this app to control volume, pan, and pitch of the playing song. Letters V, N, and H will announce volume, pan, and pitch in percentages. Letter R will restart the currently playing song from the very beginning. Letters L, P, and T are used to reset the volume, pan and pitch parameters to their default values.
+The music will no longer pause or resume if you go in and out of the window. From now on, it will continuously play, regardless of whether the window is in focus or not. However, you can still press the enter key to pause and resume it if you'd like.
+Removed the introductory message at startup, making it so you are able to instantly launch the app and play stuff.
+Removed the ability to play dtmf tones, as this feature served no special purpose whatsoever. If you wanted to use it, the music would be completely silent, with no way of starting it back up again.
+The pitch upper limit is now fixed to 200. The parameter can no longer go above this value.
+The pitch lower limit is now fixed to 5. The parameter can no longer go below this value.
 Increased the wait time for adjusting parameters, especially when keys are held down. This is so you can't change things such as volume at lightning speed.
-The music will now pause if the window is not in focus. This is useful for when you don't want it playing in the backround wile you are using other apps.
+The music will now pause if the window is not in focus. This is useful for when you don't want it playing in the background while you are using other apps.
 Changed the behavior of how the music is being played at startup. Now it will randomize between 3 existing tracks that are loaded within the app, every time you launch it.
 new in 1.0
 Added 2 additional tracks to the player.
 The music will now completely stop when using the telephone pad to play dtmf tones.
-Added a random feature to play dtmf tones. The numbers /simbles on the number row will trigger the sounds.
-Addressed the issue of not being able to close the app propperly. You can now do so by either pressing alt f4, or pressing escape to exit, thanks Masonasons.
-Added the ability to pause /resume music by pressing the enter key. Thanks to Masonasons for the help.
-The music pitch will now be anounced every time you press the up or down arrow key.
-The music pitch will now be anounced every time you press and hold the left or right arrow key.
+Added a random feature to play dtmf tones. The numbers and symbols on the number row will trigger the sounds.
+Addressed the issue of not being able to close the app properly. You can now do so by either pressing alt f4, or pressing escape to exit, thanks Masonasons.
+Added the ability to pause/resume music by pressing the enter key. Thanks to Masonasons for the help.
+The music pitch will now be announced every time you press the up or down arrow key.
+The music pitch will now be announced every time you press and hold the left or right arrow key.
 You can now reset the pitch by pressing the left and right arrow keys together.
-Added an intruductional message at startup to inform the users of what the app can do.
-The music pitch can be anounced by pressing the letter h.
+Added an introductory message at startup to inform the users of what the app can do.
+The music pitch can be announced by pressing the letter H.
 It is now possible to hold the left or right arrow key to rapidly increase and decrease the pitch.
 You are now able to change the pitch quicker by 5 steps when pressing the up or down arrow keys.
 You can now change the pitch by pressing the left or right arrow keys.
-The music volume can be anounced by pressing the letter v.
+The music volume can be announced by pressing the letter V.
 It is now possible to hold page up or down to rapidly increase and decrease the volume.
 You are now able to change the volume quicker by 5 steps when pressing home or end.
 You can now change the music volume by pressing page up or down.
-The app will no longer exit after playing one single track. Instead, it will play in a continuous looped wile the window is still active. If you want to stop playing the music, then press escape to quit the program.
+The app will no longer exit after playing one single track. Instead, it will play in a continuous loop while the window is still active. If you want to stop playing the music, then press escape to quit the program.
 A very basic player has been implemented. All it does right now is play one track, then immediately exit upon completion.
 Started creating the foundations of this simple to use music player.
