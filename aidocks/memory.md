@@ -13,6 +13,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Build pipeline](general/project_build_pipeline.md) — build/ tools (tools.py/.bat/.ini, site_updater.ps1, version.txt), app MusicPlayer, password TrackPlayer, portable 7z, assets shipped loose with an empty music folder; releases/, lib/ and music gitignored
 - [Version history](general/project_version_history.md) — the 1.0 to 2.6 arc; mpl/docks/changelog.txt is the player-facing source of truth; read it before changing a feature
 - [Feature map](general/project_feature_map.md) — what the app does today read from the code (playback, navigation, volume/pan/pitch, reverb, wait timer, feedback toggles, announcements, lock, exit menu) at 2.6
+- [Declined suggestions](general/project_declined_suggestions.md) — feature ideas Claude offered that the dev chose not to take (sleep timer, independent speed/tempo, type-to-find search); do not re-suggest unless the dev raises them
 
 ## Reference
 - [StrideRush sibling project](general/reference_striderush.md) — games/StrideRush, the dev's NVGT game this project's conventions and ported code come from; read only
