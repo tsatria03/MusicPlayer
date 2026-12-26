@@ -1,6 +1,7 @@
 ####These are the things that need to be finished for future versions of the app.
 
-Nothing is waiting here right now. New bugs, planned changes and anything still to be decided will be listed here as they come up.
+****Unfinished: Remove the pre-configured shuffling keys, tab, enter, backspace.
+****Unfinished: Make locking keys exclude the escape key.
 
 ##These are the things that are already finished from earlier versions of the app.
 

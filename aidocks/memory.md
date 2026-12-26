@@ -32,4 +32,4 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Test steps one at a time](general/feedback_test_steps.md) — verify a section with numbered "Test x of y" steps, one per message, action plus expected result, ask if it passed and wait (dev, 2026-12-26)
 
 ## Plans
-- [Code findings fixes](plans/project_code_findings_plan.md) — DRAFT plan to fix review findings 1-6 and 8 (7 done): reset-condition tautologies, Alt-key guards, lock/toggle refactor, shuffle helper, pools shadow, random-shuffle repeats
+- [Code findings fixes](plans/project_code_findings_plan.md) — COMPLETE (2026-12-26): fixed review findings 1-6 and 8 (7 done by dev) across six sections: reset-condition tautologies, Alt-key guards, central lock gate, shuffle helper, vestigial-flag cleanup, and the 2.7 changelog block

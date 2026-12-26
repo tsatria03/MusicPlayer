@@ -5,7 +5,9 @@ metadata:
   type: feedback
 ---
 
-mpl/docks/changelog.txt is the source of truth for what shipped. It is a record for players, not a manual: plain player-facing prose, one idea per entry, newest block on top under a "New in X.Y" style header, and newest entry on top within a block.
+mpl/docks/changelog.txt is the source of truth for what shipped. It is a record for players, not a manual: plain player-facing prose, one idea per entry, newest block on top under a header, and newest entry on top within a block.
+
+Header format (dev, 2026-12-26): the header is exactly "New in <major>.<minor>." with a capital N and a trailing period, for example "New in 2.7.". The blocks 1.0 through 2.6 had been written lowercase as "new in 2.6"; all 17 were corrected to the "New in X.Y." form on 2026-12-26. Write every new block's header that way.
 
 **Why:** this is the dev's established changelog style, seen here through 1.0-2.6 and matching the sibling project ([[reference_striderush]]). Players read it, so engine internals, file names and how-to detail stay out.
 
