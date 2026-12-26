@@ -6,6 +6,7 @@
 void setupmenu()
 {
 	m.reset(true); // true also clears the previous sounds/settings, so set them again below
+	m.first_letter_navigation=true;
 	m.wrap = true;
 	m.click_sound = "sounds/main/ui/menu/click.ogg";
 	m.edge_sound  = "sounds/main/ui/menu/click.ogg";
