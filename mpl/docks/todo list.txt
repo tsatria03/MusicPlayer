@@ -1,6 +1,6 @@
 ####These are the things that need to be finished for future versions of the app.
 
-****Unfinished. Add artest support to the app so you can play albums and tracks from them.
+****Unfinished. Add artist support to the app so you can play albums and tracks from them.
 ****Unfinished. Remove the pre-configured shuffling keys, tab, enter, backspace.
 ****Unfinished. Make locking keys exclude the escape key.
 
