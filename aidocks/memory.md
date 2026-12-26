@@ -1,0 +1,29 @@
+# MusicPlayer memory index
+
+The [[name]] links across these memories resolve to aidocks/general/<name>.md or aidocks/plans/<name>.md. Add a one-line pointer here for every new memory. "Memory" always means this aidocks/ folder ([[feedback_memory_folder_layout]]).
+
+## Project
+- [Overview](general/project_overview.md) — accessible, audio-only music player in legacy NVGT; code in src/, assets in mpl/, launched by mpl/mpl.py against C:\nvgt; offline, single instance; version 2.6; aidocks created 2026-12-25
+- [Code map](general/project_code_map.md) — entry mpl.nvgt, the includes.nvgt glob chain, deps (ported engine) vs functions (extrafuncts) vs globals (dec, decpool, music, effects, reverb_space) vs menus
+- [Launcher and the cwd trick](general/project_launcher_and_cwd.md) — mpl.py runs src with cwd=mpl/ so data paths resolve under mpl/ and #include under src/; syncs version.txt into version.nvgt; captures compile errors to mpl/errors.txt
+- [Audio model](general/project_audio_model.md) — three pools (musicpool, pool, spool), mixer-per-pool freeverb reverb, volume/pan/pitch ranges and the semitone pitch math, fade-out on exit
+- [Controls](general/project_controls.md) — the full key map (plain keys, Alt/Ctrl/Shift combos, the fixed shuffle-to-a-named-game keys), each gated by a toggle flag, and the Y keyboard lock
+- [Globals and flags](general/project_globals_flags.md) — dec.nvgt state, the int-as-boolean toggle flags, and how the Y lock flips them all (so a new control is a two-place edit)
+- [Sound layout](general/project_sound_layout.md) — mpl/sounds/app/music/<album>/music*.ext is the gitignored, unshipped user library; sounds/main/ui and misc are the shipped UI/feedback sounds; natural-number track sort
+- [Build pipeline](general/project_build_pipeline.md) — build/ tools (tools.py/.bat/.ini, site_updater.ps1, version.txt), app MusicPlayer, password TrackPlayer, portable 7z, assets shipped loose with an empty music folder; releases/, lib/ and music gitignored
+- [Version history](general/project_version_history.md) — the 1.0 to 2.6 arc; mpl/docks/changelog.txt is the player-facing source of truth; read it before changing a feature
+
+## Reference
+- [StrideRush sibling project](general/reference_striderush.md) — games/StrideRush, the dev's NVGT game this project's conventions and ported code come from; read only
+- [NVGT / AngelScript gotchas](general/project_nvgt_gotchas.md) — braceless if, reserved words, while(true) trailing return, star-slash in block comments, read a key once per frame, min/max/clamp are game-defined; fuller set in StrideRush
+
+## Feedback: how the dev wants me to work
+- [Memory folder layout](general/feedback_memory_folder_layout.md) — memories go in aidocks/: general/ for topics, plans/ for feature plans; index is aidocks/memory.md; CRLF
+- [Changelog rules](general/feedback_changelog_rules.md) — mpl/docks/changelog.txt, New in X. headers, newest on top, no version numbers in entries, Added / Made it so ... now / Fixed a bug where / Removed; bump version.txt per block
+- [Line endings](general/feedback_line_endings.md) — keep CRLF on .nvgt/.py/.txt/.bat/.ps1/.md/.ini; create new files CRLF, never normalize the tree or use sed -i
+- [Commits and version](general/feedback_commits_and_version.md) — build/version.txt is the one version source (never hand-edit version.nvgt); commit only when asked, in the dev's style, co-author line allowed
+- [Working style](general/feedback_working_style.md) — confirm before implementing, one question at a time with a recommendation, describe don't paste code, end editing turns with a files-changed list, don't flag the flat indentation
+- [Dev runs and builds](general/feedback_dev_runs_and_builds.md) — only the dev runs mpl.py and builds with tools.py (dev, 2026-12-25); Claude edits, the dev relaunches
+
+## Plans
+(none yet; feature plans go in aidocks/plans/ as project_<slug>_plan.md)

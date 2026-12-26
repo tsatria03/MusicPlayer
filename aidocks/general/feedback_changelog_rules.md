@@ -1,0 +1,20 @@
+---
+name: feedback_changelog_rules
+description: mpl/docks/changelog.txt is the player-facing record; New in X. headers, newest block and newest entry on top, no version numbers inside entries, entries open Added / Made it so ... now / Fixed a bug where / Removed; bump build/version.txt with each new block
+metadata:
+  type: feedback
+---
+
+mpl/docks/changelog.txt is the source of truth for what shipped. It is a record for players, not a manual: plain player-facing prose, one idea per entry, newest block on top under a "New in X.Y" style header, and newest entry on top within a block.
+
+**Why:** this is the dev's established changelog style, seen here through 1.0-2.6 and matching the sibling project ([[reference_striderush]]). Players read it, so engine internals, file names and how-to detail stay out.
+
+How entries open (observed in this changelog and the sibling's rule):
+- "Added ..." for something new.
+- "Made it so ... now ..." for a change to existing behavior.
+- "Fixed a bug where ..." for a fix, said from the player's side.
+- "Removed ..." for something taken out.
+
+No version numbers inside an entry; only the "New in X." header carries the number. The same goes for the readme and any todo list.
+
+**How to apply:** each new block pairs with a bump of build/version.txt to the same number ([[feedback_commits_and_version]]). Keep dock lines reasonably short. This project uses minor versions 2.1, 2.2, ... and the sibling's numbering goes to the next major after x.9 (so 2.9 would be followed by 3.0, never 2.10), but do not assume how many entries close a MusicPlayer version, or when the dev tags or releases, confirm that with the dev. When unsure whether a change needs an entry, ask rather than add one.
