@@ -14,7 +14,6 @@ musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch
 while(true)
 {
 wait(5);
-revfxloop();
 // Keyboard lock: Y toggles the lock, then while locked we skip every other handler for this frame
 // (escape included), so the lock needs no per-key wiring and leaves the user's preferences untouched.
 if(key_repeating(KEY_Y))
@@ -56,23 +55,6 @@ if(seekfeedback==1) pool.play_stationary_extended("sounds/main/misc/seekforward.
             musicpool.items[musicslot].handle.seek(newtime);
         }
     }
-if(key_repeating(KEY_E))
-{
-if(reversfx==1)
-{
-pool.play_stationary_extended("sounds/main/misc/toggleoff.ogg",false,0,0,-5,100,false);
-speak("reverb off");
-destroy_all_reverb_effects();
-reversfx=0;
-}
-else
-{
-pool.play_stationary_extended("sounds/main/misc/toggleon.ogg",false,0,0,-5,100,false);
-speak("reverb on");
-create_reverb_effect(reverid, revdry, revwet, revsize, revdamp, revwidth);
-reversfx=1;
-}
-}
     if (key_repeating(KEY_R))
     {
 if(seekfeedback==1) pool.play_stationary_extended("sounds/main/misc/seekback.wav",false,0,0,-5,100,false);
@@ -422,7 +404,6 @@ effectstime=250;
 timeadjust=1;
 }
 }
-// The keyboard lock (Y) is handled at the top of this loop now, before the applock gate.
 if(key_repeating(KEY_ESCAPE))
 {
 exitmenu();

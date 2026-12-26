@@ -1,16 +1,13 @@
-float revdry=1.0, revwet=1.0, revsize=0.5, revdamp=0.5, revwidth=1.0;
 float SEEK_AMOUNT = 1000.0;
 double musicvolume=0, musicpan=0, musicpitch=100;
 int musicslot, switchslot;
-int applock=0, reversfx=0, pausefeedback=1, resumefeedback=1, seekfeedback=1, shufflefeedback=1, skipfeedback=1, timeadjust=0, effectstime=500;
+int applock=0, pausefeedback=1, resumefeedback=1, seekfeedback=1, shufflefeedback=1, skipfeedback=1, timeadjust=0, effectstime=500;
 int volsound=1, pansound=1, pitchsound=1;
 int spokenvalues=0, spokenvolume=1, spokenpan=1, spokenpitch=1;
 string musictype="3dyw";
 string musictype2="music1";
 string playingMusictype=musictype;
-string reverid=generate_custom_token(random(5, 10), token_sims);
-string token_sims="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
 instance appstence("mpl");
 sound_pool musicpool, pool, spool;
 timer effectstimer;
-form_menu m; // the shared menu, configured by setupmenu() before each use (menus/setupmenu is in deps/setupmenu.nvgt)
+form_menu m;

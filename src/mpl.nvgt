@@ -2,7 +2,6 @@
 
 void main()
 {
-initialize_reverb_pools();
 initialize_sound_pools();
 show_window("music player, version "+version);
 if(appstence.is_already_running)
