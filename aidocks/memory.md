@@ -12,6 +12,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Sound layout](general/project_sound_layout.md) — mpl/sounds/app/music/<album>/music*.ext is the gitignored, unshipped user library; sounds/main/ui and misc are the shipped UI/feedback sounds; natural-number track sort
 - [Build pipeline](general/project_build_pipeline.md) — build/ tools (tools.py/.bat/.ini, site_updater.ps1, version.txt), app MusicPlayer, password TrackPlayer, portable 7z, assets shipped loose with an empty music folder; releases/, lib/ and music gitignored
 - [Version history](general/project_version_history.md) — the 1.0 to 2.6 arc; mpl/docks/changelog.txt is the player-facing source of truth; read it before changing a feature
+- [Feature map](general/project_feature_map.md) — what the app does today read from the code (playback, navigation, volume/pan/pitch, reverb, wait timer, feedback toggles, announcements, lock, exit menu) at 2.6
 
 ## Reference
 - [StrideRush sibling project](general/reference_striderush.md) — games/StrideRush, the dev's NVGT game this project's conventions and ported code come from; read only
@@ -26,6 +27,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Dev runs and builds](general/feedback_dev_runs_and_builds.md) — only the dev runs mpl.py and builds with tools.py (dev, 2026-12-25); Claude edits, the dev relaunches
 - [Check the git log](general/feedback_check_git_log.md) — always check git log for commits before acting (dev, 2026-12-25); the opening git status snapshot goes stale, and the dev commits on their own
 - [Ask in chat](general/feedback_ask_in_chat.md) — always ask questions in plain chat text, never the multiple-choice picker (dev, 2026-12-25)
+- [Todo list dock](general/feedback_todo_list.md) — mpl/docks/todo list.txt is a player-facing todo (added 2026-12-25, like StrideRush's); player-facing only, unfinished/finished sections, keep the exact empty-placeholder line, no version numbers
 
 ## Plans
 (none yet; feature plans go in aidocks/plans/ as project_<slug>_plan.md)
