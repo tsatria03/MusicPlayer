@@ -28,6 +28,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Working style](general/feedback_working_style.md) — confirm before implementing, one question at a time with a recommendation, describe don't paste code, end editing turns with a files-changed list, don't flag the flat indentation
 - [Multi-line comment style](general/feedback_multiline_comment_style.md) — long or multi-line code comments are one /* */ block, not stacked // lines (dev, 2026-12-26); single-line and inline // are fine
 - [Form control order](general/feedback_form_control_order.md) — in an audio_form tab/page, order controls as inputs, sliders, lists, checkboxes, buttons (dev, 2026-12-26); this app has no inputs, so sliders, lists, checkboxes, buttons
+- [Record on pass](general/feedback_record_on_pass.md) — when the dev confirms a pass for a plan's section/sub-section, record it in the plan and refresh stale memory that same turn, unasked; a bare "pass" with no plan context does not count (dev, 2026-12-27)
 - [Dev runs and builds](general/feedback_dev_runs_and_builds.md) — only the dev runs mpl.py and builds with tools.py (dev, 2026-12-25); Claude edits, the dev relaunches
 - [Check the git log](general/feedback_check_git_log.md) — always check git log for commits before acting (dev, 2026-12-25); the opening git status snapshot goes stale, and the dev commits on their own
 - [Ask in chat](general/feedback_ask_in_chat.md) — always ask questions in plain chat text, never the multiple-choice picker (dev, 2026-12-25)
