@@ -1,15 +1,15 @@
 ---
 name: project_sound_layout
-description: Where sounds live under mpl/sounds (app/music/<artist>/<album>/music*.ext is the user's gitignored library, reorganized to artist/album/track 2026-12-26; main/ui/menu plus main/misc/{audio,control,global} are the shipped UI and feedback sounds, reorganized and renamed to .ogg 2026-12-26); the misc feedback paths were repointed to the new layout in Section 1a; the code still reads the old flat music path until Section 1b
+description: Where sounds live under mpl/sounds (app/music/artists/<artist>/<album>/music*.ext is the user's gitignored library, artist/album/track under an artists/ container as of 2026-12-26; main/ui/menu plus main/misc/{audio,control,global} are the shipped UI and feedback sounds, reorganized and renamed to .ogg 2026-12-26); the code plays the three-level library (artist support shipped in 2.7) and the misc feedback paths use the new layout
 metadata:
   type: project
 ---
 
 All sounds are under mpl/sounds and are read cwd-relative as "sounds/..." ([[project_launcher_and_cwd]]).
 
-## The music library: sounds/app/music/<artist>/<album>/<track>
+## The music library: sounds/app/music/artists/<artist>/<album>/<track>
 
-Reorganized to three levels on 2026-12-26 (was flat <album>/). The top folders are the artists, currently the organizational buckets default (holding albums 3dyw, gc, stw) and favorite (holding aac, awd, bk, dl, echos, manamon, rc, rsg, sbyw). Each album folder holds tracks named music1, music2, ... with a playable extension (mostly .ogg, some .wav and .mp3). The code is being updated to the three levels in [[project_artist_support_plan]]; until that lands it still globs the old flat path (find_directories("sounds/app/music/*") and find_files("sounds/app/music/<album>/music*") in musicfuncts), so playback does not work against the new layout yet.
+Three levels under an artists/ container. The artists/ folder was added 2026-12-26; before that the three levels sat directly under music/, and before that (pre-2.7) the library was flat <album>/. The artist folders are organizational buckets, currently default (albums 3dyw, gc, stw), default2, favorite (aac, awd, bk, dl, echos, manamon, rc, rsg, sbyw) and favorite2. Each album folder holds tracks named music1, music2, ... with a playable extension (mostly .ogg, some .wav and .mp3). The code reads all three levels (artist support, shipped in 2.7, [[project_artist_support_plan]]) and was repointed to the artists/ container on 2026-12-26, so playback works against this layout: globals/music.nvgt startup and the get_new_artist/get_new_album/get_new_track plus change_artist/change_album helpers in functions/musicfuncts.nvgt glob find_directories("sounds/app/music/artists/*"), then .../artists/<artist>/*, then .../artists/<artist>/<album>/music*.
 
 This whole tree is the user's own music library. It is gitignored (.gitignore: `mpl/sounds/app/music/`) and is NOT shipped: the release bundles an empty sounds/app/music ([[project_build_pipeline]]). Artist names, album ids and track counts differ per machine; code must tolerate missing or empty folders.
 

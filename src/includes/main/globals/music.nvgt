@@ -1,15 +1,15 @@
 void musplay()
 {
-string[] artists = find_directories("sounds/app/music/*");
+string[] artists = find_directories("sounds/app/music/artists/*");
 if(artists.length()>0) artisttype = artists[random(0, artists.length() - 1)];
-string[] albums = find_directories("sounds/app/music/" + artisttype + "/*");
+string[] albums = find_directories("sounds/app/music/artists/" + artisttype + "/*");
 if(albums.length()>0) albumtype = albums[random(0, albums.length() - 1)];
-string[] tracks = find_files("sounds/app/music/" + artisttype + "/" + albumtype + "/music*");
+string[] tracks = find_files("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/music*");
 if(tracks.length()>0)
 {
 tracks.sort(natural_number_sort);
 tracktype = strip_directory(tracks[random(0, tracks.length() - 1)]);
-musicslot = musicpool.play_stationary("sounds/app/music/" + artisttype + "/" + albumtype + "/" + tracktype, true);
+musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/" + tracktype, true);
 musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch);
 }
 while(true)
@@ -33,10 +33,51 @@ pool.play_stationary("sounds/main/misc/control/unlock.ogg",false);
 applock=0;
 }
 }
-// Escape is read before the lock gate, so it still works while the keys are locked (only Y and Escape do).
-if(key_repeating(KEY_ESCAPE))
+if(key_pressed(KEY_ESCAPE))
 {
-exitmenu();
+	bool was_playing = musicpool.sound_is_playing(musicslot); // pause the music while the prompt is up, no feedback sound
+	if (was_playing) musicpool.pause_sound(musicslot);
+	setupmenu();
+	m.focus_first_item = true;
+	m.automatic_intro = false; // we play the open sound and speak the prompt ourselves below
+	m.add_item("Are you sure you want to exit?"); // item 0: the prompt, re-spoken if chosen
+	m.add_item("yes"); // item 1
+	m.add_item("no");  // item 2
+	spool.play_stationary("sounds/main/ui/menu/open.ogg", false);
+	speak("Are you sure you want to exit?");
+	/* Run the menu. The shared m keeps its selected_item from the previous open, so we loop unconditionally
+	and let monitor() refresh it rather than test the stale value (which would skip the menu after a "no"):
+	monitor() returns true while waiting; on an activation it returns false and selected_item holds the chosen
+	index (0 is the prompt, re-speak it; anything else ends the menu). */
+	while (true)
+	{
+		wait(5);
+		if (m.monitor()) continue;
+		if (m.selected_item == 0) speak("Are you sure you want to exit?");
+		else break;
+	}
+	if (m.selected_item == 1) // yes
+	{
+		if (was_playing) // resume first so the exit fade has a playing sound to fade out
+		{
+			musicpool.resume_sound(musicslot);
+			musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
+		}
+		pool.play_stationary("sounds/main/misc/control/exit.ogg", false);
+		speak("exiting");
+		if (musicpool.sound_is_playing(musicslot)) fade_volume_pool({@musicpool}); // fade the music out first
+		else wait(1000); // no music playing: let the exit sound be heard before quitting
+		exit();
+	}
+	else // no, or escape
+	{
+		if (was_playing) // resume the music we paused, no feedback sound
+		{
+			musicpool.resume_sound(musicslot);
+			musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
+		}
+		speak("canceled");
+	}
 }
 if(applock==1) continue;
 if (alt_is_down())

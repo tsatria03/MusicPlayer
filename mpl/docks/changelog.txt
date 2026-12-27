@@ -1,3 +1,5 @@
+New in 2.8.
+Made it so pressing escape now pauses the music while the exit menu is open, and resumes it when you close the menu.
 New in 2.7.
 Added artist support. Your music is now organized by artist, then album, then track, instead of a single list of folders.
 Made it so the left and right arrows now move between artists, holding shift and pressing left or right moves between albums, and holding control and pressing left or right moves between tracks.
