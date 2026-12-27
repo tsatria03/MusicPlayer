@@ -6,8 +6,9 @@ use, so a leaf and its key behave identically and sound the same. The Library ta
 (Section 2) of artist/album/track, where Enter or Space on a track leaf plays it via play_track() and the tree
 opens selected on the current track. The loop drives the form with monitor(); while the keyboard area is
 focused, handle_player_keys() (globals/music.nvgt) reads today's keys. No cancel button is created, so the
-form does not consume Escape and the app's own exit prompt still works. Later tabs are added in their own
-sections. */
+form does not consume Escape and the app's own exit prompt still works. The Controls tab (Section 3) holds
+volume, pitch (in semitones) and pan sliders with reset buttons, two-way bound to the live values. Later
+tabs are added in their own sections. */
 void show_player()
 {
 start_playback();
@@ -15,6 +16,7 @@ f.create_window("music player, version "+version);
 int tabs = f.create_tab_panel("Category");
 f.add_list_item(tabs, "Player");
 f.add_list_item(tabs, "Library");
+f.add_list_item(tabs, "Controls");
 int kbarea = f.create_keyboard_area("main");
 f.assign_to_tab(kbarea, tabs, 0);
 // The "Music" tree on the Library tab (artist > album > track). Track leaves carry "artist|album|file" ids; parents only expand.
@@ -61,6 +63,19 @@ f.add_tree_item(tree, n_shuffle, "artist", "shuffle_artist");
 f.add_tree_item(tree, n_shuffle, "album", "shuffle_album");
 f.add_tree_item(tree, n_shuffle, "track", "shuffle_track");
 f.assign_to_tab(tree, tabs, 0);
+// Controls tab: volume, pitch (in semitones) and pan sliders, two-way bound to the live values in the loop, then reset buttons.
+int volslider = f.create_slider("Volume", musicvolume, -50, 0, "decibels", 1);
+int pitchslider = f.create_slider("Pitch", round(12.0*(log(musicpitch/100.0)/log(2.0)), 0), -24, 24, "semitones", 1);
+int panslider = f.create_slider("Pan", musicpan, -50, 50, "", 1);
+f.assign_to_tab(volslider, tabs, 2);
+f.assign_to_tab(pitchslider, tabs, 2);
+f.assign_to_tab(panslider, tabs, 2);
+int btn_reset_vol = f.create_button("Reset volume");
+int btn_reset_pitch = f.create_button("Reset pitch");
+int btn_reset_pan = f.create_button("Reset pan");
+f.assign_to_tab(btn_reset_vol, tabs, 2);
+f.assign_to_tab(btn_reset_pitch, tabs, 2);
+f.assign_to_tab(btn_reset_pan, tabs, 2);
 f.focus(kbarea);
 bool last_playing = musicpool.sound_is_playing(musicslot); // the play/pause leaf's label follows the playing state
 while(true)
@@ -90,6 +105,28 @@ if(mnode >= 0)
 string[] parts = string_split(f.get_tree_item_id(musictree, mnode), "|");
 if(parts.length() == 3) play_track(parts[0], parts[1], parts[2]);
 }
+// Controls tab sliders, two-way bound: a focused slider drives its value and the playing track; otherwise it follows the value.
+if(f.get_current_focus() == volslider)
+{
+musicvolume = f.get_slider(volslider);
+musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch);
+}
+else f.set_slider(volslider, musicvolume);
+if(f.get_current_focus() == pitchslider)
+{
+musicpitch = clamp(100.0 * pow(2.0, f.get_slider(pitchslider)/12.0), 25.0, 400.0);
+musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch);
+}
+else f.set_slider(pitchslider, round(12.0*(log(musicpitch/100.0)/log(2.0)), 0));
+if(f.get_current_focus() == panslider)
+{
+musicpan = f.get_slider(panslider);
+musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch);
+}
+else f.set_slider(panslider, musicpan);
+if(f.is_pressed(btn_reset_vol)) reset_volume();
+if(f.is_pressed(btn_reset_pitch)) reset_pitch();
+if(f.is_pressed(btn_reset_pan)) reset_pan();
 bool playing_now = musicpool.sound_is_playing(musicslot);
 if(playing_now != last_playing)
 {
