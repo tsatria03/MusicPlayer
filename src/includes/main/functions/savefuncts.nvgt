@@ -1,9 +1,18 @@
 void readpreffs()
 {
 st.load();
+// read each only when present, so the declared default survives first run
+if(st.d.exists("askonquit")) askonquit = st.read_int("askonquit");
+if(st.d.exists("muteaudiounfocused")) muteaudiounfocused = st.read_int("muteaudiounfocused");
+if(st.d.exists("mutespeechunfocused")) mutespeechunfocused = st.read_int("mutespeechunfocused");
+if(st.d.exists("pausemusicunfocused")) pausemusicunfocused = st.read_int("pausemusicunfocused");
 }
 void writepreffs()
 {
+st.add("askonquit", askonquit);
+st.add("muteaudiounfocused", muteaudiounfocused);
+st.add("mutespeechunfocused", mutespeechunfocused);
+st.add("pausemusicunfocused", pausemusicunfocused);
 st.save();
 }
 

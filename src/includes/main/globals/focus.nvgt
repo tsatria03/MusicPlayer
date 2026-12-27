@@ -1,0 +1,53 @@
+/* Window-focus preferences (Preferences tab, Window category). When the app loses OS focus, optionally mute the
+audio output, silence speech, and pause the music; each is restored when the window regains focus. All three are
+off by default and persist via savedata (savefuncts.nvgt). is_window_active() is the engine's focus test. The
+pattern is adapted from StrideRush (focus_mute_check / speech_away / focus_pause_check). The flags themselves are
+declared in dec.nvgt alongside the other preference flags. */
+
+bool focus_muted = false; // whether focus_mute_check() currently has the output muted
+bool focus_paused = false; // whether focus_pause_check() auto-paused the music on losing focus
+
+/* Drop the master output to silent while unfocused (if set) and restore it on return. Restores to 0 (full) for
+now; when the Audio category's master-volume setting lands, restore to that value instead. */
+void focus_mute_check()
+{
+bool want = muteaudiounfocused==1 and !is_window_active();
+if(want == focus_muted) return;
+focus_muted = want;
+sound_master_volume = want ? -100 : 0;
+}
+
+/* speak() (deps/speech.nvgt) calls this and says nothing while it returns true. */
+bool speech_away()
+{
+return mutespeechunfocused==1 and !is_window_active();
+}
+
+/* Pause the music while unfocused (if set) and resume on return, resuming only what we paused, so a track the
+user had already paused by hand stays paused. */
+void focus_pause_check()
+{
+bool want = pausemusicunfocused==1 and !is_window_active();
+if(want and !focus_paused)
+{
+if(musicpool.sound_is_playing(musicslot))
+{
+musicpool.pause_sound(musicslot);
+focus_paused = true;
+}
+}
+else if(!want and focus_paused)
+{
+musicpool.resume_sound(musicslot);
+musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch);
+focus_paused = false;
+}
+}
+
+/* Run the per-frame focus behaviors; called each frame from show_player's loop. speech_away is pull-based
+(speak() calls it), so it is not run here. */
+void focus_check()
+{
+focus_mute_check();
+focus_pause_check();
+}

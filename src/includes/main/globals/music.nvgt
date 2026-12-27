@@ -40,6 +40,14 @@ applock=0;
 }
 if(key_pressed(KEY_ESCAPE))
 {
+	if(askonquit==0) // the General preference turns the confirmation off: escape quits straight away
+	{
+		feedbackpool.play_stationary("sounds/main/misc/control/exit.ogg", false);
+		speak("exiting");
+		if (musicpool.sound_is_playing(musicslot)) fade_volume_pool({@musicpool}); // fade the music out first
+		else wait(1000); // no music playing: let the exit sound be heard before quitting
+		exit();
+	}
 	bool was_playing = musicpool.sound_is_playing(musicslot); // pause the music while the prompt is up, no feedback sound
 	if (was_playing) musicpool.pause_sound(musicslot);
 	setupmenu();

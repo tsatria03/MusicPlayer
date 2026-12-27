@@ -12,7 +12,11 @@ dec.nvgt is the single declaration file (included early via the globals glob, [[
 
 ## The toggle-flag pattern
 
-Each feedback switch is an `int` used as a boolean, 1 for on and 0 for off (there is no bool here): `pausefeedback`, `resumefeedback`, `seekfeedback`, `skipfeedback`, `shufflefeedback`, `volsound`, `pansound`, `pitchsound`, `spokenvalues`, `spokenvolume`, `spokenpan`, `spokenpitch`, `timeadjust`. Each key handler checks its own flag before acting. (An earlier, larger flag set and the reverb state were removed in the cleanup; this is the live set.)
+Each feedback switch is an `int` used as a boolean, 1 for on and 0 for off (there is no bool here): `pausefeedback`, `resumefeedback`, `seekfeedback`, `skipfeedback`, `shufflefeedback`, `volsound`, `pansound`, `pitchsound`, `spokenvalues`, `spokenvolume`, `spokenpan`, `spokenpitch`, `timeadjust`. Each key handler checks its own flag before acting.
+
+`askonquit` (added 2026-12-27, default 1) follows the same int-as-boolean pattern but is a user preference, not a key-handler toggle: 1 means escape shows the exit prompt, 0 means escape quits straight away (checked at the top of the escape block in music.nvgt). It is the first setting exposed on the Preferences tab (the General page checkbox) and the first one persisted via savedata through readpreffs/writepreffs ([[project_forms_build_plan]] 5a).
+
+`muteaudiounfocused`, `mutespeechunfocused`, `pausemusicunfocused` (added 2026-12-27, all default 0) are the Window-category preferences, same int-as-boolean pattern. They drive the focus behaviors in globals/focus.nvgt (mute the output, gate speak(), or pause the music while the window is unfocused) and are persisted the same way as askonquit ([[project_forms_build_plan]] 5b). (An earlier, larger flag set and the reverb state were removed in the cleanup; this is the live set.)
 
 ## The keyboard lock is a central gate
 

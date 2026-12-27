@@ -22,6 +22,7 @@ funcdef string text_processing_callback(const string&in text);
 text_processing_callback@ tts_default_text_processing_callback = null;
 bool speak(string text, bool interrupt = tts_default_interrupt, text_processing_callback@ processing_callback = tts_default_text_processing_callback, bool braille = true) {
 	speechbuff = text;
+		if (speech_away()) return false; // silent while another window has the focus and mute-speech-when-unfocused is on (globals/focus.nvgt); the buffer above kept the line
 	if (@processing_callback != null) text = processing_callback(text);
 	if (braille) screen_reader_braille(text);
 	if (text.length() > 10000) {
