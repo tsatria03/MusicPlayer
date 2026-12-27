@@ -61,3 +61,10 @@ string strip_directory(string path)
         return path.substr(lastSlash + 1);
     return path;
 }
+/* Split text into lines, tolerating CRLF, CR or LF endings. Used by the effect-preset reader (savefuncts.nvgt). */
+string[] split_lines(string content)
+{
+string normalized = string_replace(content, "\r\n", "\n", true);
+normalized = string_replace(normalized, "\r", "\n", true);
+return string_split(normalized, "\n", true);
+}

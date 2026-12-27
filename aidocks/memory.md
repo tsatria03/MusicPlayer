@@ -4,7 +4,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 
 ## Project
 - [Overview](general/project_overview.md) — accessible, audio-only music player in legacy NVGT; code in src/, assets in mpl/, launched by mpl/mpl.py against C:\nvgt; offline, single instance; version 2.6; aidocks created 2026-12-25
-- [Code map](general/project_code_map.md) — entry mpl.nvgt, the includes.nvgt glob chain, deps (ported engine) vs functions (extrafuncts, musicfuncts) vs globals (dec, decpool, music, effects, reverb_space) vs menus
+- [Code map](general/project_code_map.md) — entry mpl.nvgt, the includes.nvgt glob chain, deps (ported engine, incl. virtual_dialogs) vs functions (extrafuncts, savefuncts, musicfuncts) vs globals (dec, decpool, music, controls, effects) vs menus
 - [Launcher and the cwd trick](general/project_launcher_and_cwd.md) — mpl.py runs src with cwd=mpl/ so data paths resolve under mpl/ and #include under src/; syncs version.txt into version.nvgt; captures compile errors to mpl/errors.txt
 - [Audio model](general/project_audio_model.md) — three pools (musicpool, feedbackpool, spool), mixer-per-pool freeverb reverb, volume/pan/pitch ranges and the semitone pitch math, fade-out on exit
 - [Controls](general/project_controls.md) — the full key map (plain keys, Alt/Ctrl/Shift combos, the fixed shuffle-to-a-named-game keys), each gated by a toggle flag, and the Y keyboard lock
@@ -27,7 +27,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Commits and version](general/feedback_commits_and_version.md) — build/version.txt is the one version source (never hand-edit version.nvgt); commit only when asked, in the dev's style, co-author line allowed
 - [Working style](general/feedback_working_style.md) — confirm before implementing, one question at a time with a recommendation, describe don't paste code, end editing turns with a files-changed list, don't flag the flat indentation
 - [Multi-line comment style](general/feedback_multiline_comment_style.md) — long or multi-line code comments are one /* */ block, not stacked // lines (dev, 2026-12-26); single-line and inline // are fine
-- [Form control order](general/feedback_form_control_order.md) — in an audio_form tab/page, order controls as inputs, sliders, lists, checkboxes, buttons (dev, 2026-12-26); this app has no inputs, so sliders, lists, checkboxes, buttons
+- [Form control order](general/feedback_form_control_order.md) — in an audio_form tab/page, order controls as inputs, lists, sliders, checkboxes, buttons, buttons always last (SimpleFighter convention, dev 2026-12-27, corrects the earlier sliders-before-lists note); this app has no inputs, so lists, sliders, checkboxes, buttons
 - [Record on pass](general/feedback_record_on_pass.md) — when the dev confirms a pass for a plan's section/sub-section, record it in the plan and refresh stale memory that same turn, unasked; a bare "pass" with no plan context does not count (dev, 2026-12-27)
 - [Dev runs and builds](general/feedback_dev_runs_and_builds.md) — only the dev runs mpl.py and builds with tools.py (dev, 2026-12-25); Claude edits, the dev relaunches
 - [Check the git log](general/feedback_check_git_log.md) — always check git log for commits before acting (dev, 2026-12-25); the opening git status snapshot goes stale, and the dev commits on their own

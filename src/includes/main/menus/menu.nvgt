@@ -8,9 +8,11 @@ opens selected on the current track. The loop drives the form with monitor(); wh
 focused, handle_player_keys() (globals/music.nvgt) reads today's keys. No cancel button is created, so the
 form does not consume Escape and the app's own exit prompt still works. The Controls tab (Section 3) holds
 volume, pitch (in semitones) and pan sliders with reset buttons, two-way bound to the live values. The
-Effects tab (Section 4) has an effect-type list and six reusable parameter sliders that reconfigure per type
-(configure_effect_sliders/build_fx in effects.nvgt), tuning the effect; Alt+E is the sole on/off so a type is
-audible only when effects are on, and "none" selects no effect. The Preferences tab comes next. */
+Effects tab (Section 4) has an effect-type list, a preset list, six reusable parameter sliders that reconfigure
+per type (configure_effect_sliders/build_fx in effects.nvgt), and delete/rename/save preset buttons; selecting a
+preset loads its values into the sliders, and the per-type preset .mpf files are read and written by the helpers
+in savefuncts.nvgt (names entered through vd.input_box). Alt+E is the sole on/off so a type is audible only when
+effects are on, and "none" selects no effect. The Preferences tab comes next. */
 void show_player()
 {
 start_playback();
@@ -94,6 +96,9 @@ f.add_list_item(efflist, "phaser");
 f.add_list_item(efflist, "flanger");
 f.set_list_position(efflist, 2); // start on reverb, matching the 4a default effect
 f.assign_to_tab(efflist, tabs, 3);
+// The preset list sits between the effect-type list and the sliders (lists before sliders). It is refilled per type in the loop and hidden for "none".
+int presetlist = f.create_list("preset");
+f.assign_to_tab(presetlist, tabs, 3);
 int es1 = f.create_slider("param 1", 0, 0, 1, "", 1);
 int es2 = f.create_slider("param 2", 0, 0, 1, "", 1);
 int es3 = f.create_slider("param 3", 0, 0, 1, "", 1);
@@ -106,10 +111,19 @@ f.assign_to_tab(es3, tabs, 3);
 f.assign_to_tab(es4, tabs, 3);
 f.assign_to_tab(es5, tabs, 3);
 f.assign_to_tab(es6, tabs, 3);
+// The preset buttons come last on the tab (buttons after lists and sliders), in delete, rename, save order to match the sibling's effect builder.
+int btn_del = f.create_button("Delete preset");
+int btn_ren = f.create_button("Rename preset");
+int btn_save = f.create_button("Save preset");
+f.assign_to_tab(btn_del, tabs, 3);
+f.assign_to_tab(btn_ren, tabs, 3);
+f.assign_to_tab(btn_save, tabs, 3);
 effects_panel = tabs; // tell effects.nvgt where the Effects tab lives, for show/hide via tab assignment
 effects_tab_pos = 3;
 configure_effect_sliders(2, es1, es2, es3, es4, es5, es6); // lay out reverb's sliders at startup
-int last_epos = 2; // the effect-type list starts on reverb; a change from this triggers reconfigure + enable
+string[] cur_presets = fill_effect_presets(presetlist, 2); // reverb's presets: default, then custom
+int last_epos = 2; // the effect-type list starts on reverb; a change from this triggers reconfigure + refill
+int last_preset_pos = -1; // forces the first loop iteration to load the selected preset (default) into the sliders
 f.focus(kbarea);
 bool last_playing = musicpool.sound_is_playing(musicslot); // the play/pause leaf's label follows the playing state
 while(true)
@@ -163,24 +177,112 @@ else f.set_slider(panslider, musicpan);
 if(f.is_pressed(btn_reset_vol)) reset_volume();
 if(f.is_pressed(btn_reset_pitch)) reset_pitch();
 if(f.is_pressed(btn_reset_pan)) reset_pan();
-// Effects tab: a change in the effect-type list reconfigures the sliders and sets the current effect (empty for none); it plays only while Alt+E has effects on. While a real type is selected, moving a slider rebuilds and reapplies it live (when on).
+// Effects tab: changing the effect type reconfigures the sliders, refills the preset list, and shows or hides the preset controls (hidden for "none"). Selecting a preset loads its values into the sliders; moving a slider rebuilds the effect. All of it is audible only while Alt+E has effects on; "none" clears.
 int epos = f.get_list_position(efflist);
+int effhide = effects_tab_pos + 100; // the off-tab slot used to hide controls (see configure_effect_sliders)
 if(epos >= 0 and epos != last_epos)
 {
 last_epos = epos;
 configure_effect_sliders(epos, es1, es2, es3, es4, es5, es6);
+int preset_slot = (epos == 0) ? effhide : effects_tab_pos; // hide the preset controls for "none"
+f.assign_to_tab(presetlist, tabs, preset_slot);
+f.assign_to_tab(btn_save, tabs, preset_slot);
+f.assign_to_tab(btn_ren, tabs, preset_slot);
+f.assign_to_tab(btn_del, tabs, preset_slot);
+cur_presets = fill_effect_presets(presetlist, epos); // empty list for "none"
+last_preset_pos = -1; // the next iteration loads the newly selected preset
 current_tag = effect_tag(epos); // "" for none
 current_fx = build_fx(epos, es1, es2, es3, es4, es5, es6); // "" for none
 apply_music_fx(); // audible only if Alt+E has effects on; "none" clears regardless
 }
 else if(epos >= 1)
 {
+// Loading a preset: when the preset selection changes to a real preset, read its values into the sliders.
+if(cur_presets.length() > 0)
+{
+int pp = f.get_list_position(presetlist);
+if(pp >= 0 and pp != last_preset_pos)
+{
+last_preset_pos = pp;
+if(cur_presets[pp] != "custom") // "custom" leaves the current slider values alone
+{
+load_effect_preset(epos, cur_presets[pp], es1, es2, es3, es4, es5, es6);
+current_fx = build_fx(epos, es1, es2, es3, es4, es5, es6);
+if(effectsenabled==1) apply_music_fx();
+}
+}
+}
+// Live tuning: a slider move rebuilds and reapplies the effect (when on).
 current_tag = effect_tag(epos);
 string fx = build_fx(epos, es1, es2, es3, es4, es5, es6);
 if(fx != current_fx)
 {
 current_fx = fx;
 if(effectsenabled==1) apply_music_fx();
+}
+// Preset buttons: save prompts for a name (overwrite-guarded); rename and delete act on the selected preset (never "custom").
+if(f.is_pressed(btn_save))
+{
+int pp = f.get_list_position(presetlist);
+string def = (pp >= 0 and pp < int(cur_presets.length()) and cur_presets[pp] != "custom") ? cur_presets[pp] : "";
+string pname = sanitize_preset_name(vd.input_box("Save preset", "Enter a name for this preset.", def));
+if(pname == "") speak("A preset name is required.");
+else
+{
+bool go = true;
+if(file_exists("data/app/effects/"+effect_keyword(epos)+"/"+pname+".mpf") and vd.question("Overwrite preset", "A preset named "+pname+" already exists. Overwrite it?") != 1) go = false;
+if(go)
+{
+if(save_effect_preset(epos, pname, es1, es2, es3, es4, es5, es6))
+{
+cur_presets = fill_effect_presets(presetlist, epos);
+for(uint i=0;i<cur_presets.length();i++) { if(cur_presets[i]==pname) { f.set_list_position(presetlist, i, false); break; } }
+last_preset_pos = f.get_list_position(presetlist);
+speak("Preset saved.");
+}
+else speak("Failed to save the preset.");
+}
+}
+}
+if(f.is_pressed(btn_ren))
+{
+int pp = f.get_list_position(presetlist);
+if(pp < 0 or pp >= int(cur_presets.length()) or cur_presets[pp] == "custom") speak("Select a preset to rename.");
+else
+{
+string oldname = cur_presets[pp];
+string newname = sanitize_preset_name(vd.input_box("Rename preset", "Enter a new name for "+oldname+".", oldname));
+if(newname == "") speak("A preset name is required.");
+else if(file_exists("data/app/effects/"+effect_keyword(epos)+"/"+newname+".mpf")) speak("A preset with that name already exists.");
+else if(rename_effect_preset(epos, oldname, newname))
+{
+cur_presets = fill_effect_presets(presetlist, epos);
+for(uint i=0;i<cur_presets.length();i++) { if(cur_presets[i]==newname) { f.set_list_position(presetlist, i, false); break; } }
+last_preset_pos = f.get_list_position(presetlist);
+speak("Preset renamed.");
+}
+else speak("Failed to rename the preset.");
+}
+}
+if(f.is_pressed(btn_del))
+{
+int pp = f.get_list_position(presetlist);
+if(pp < 0 or pp >= int(cur_presets.length()) or cur_presets[pp] == "custom") speak("Select a preset to delete.");
+else
+{
+string delname = cur_presets[pp];
+if(vd.question("Delete preset", "Delete the preset "+delname+"?") == 1)
+{
+if(delete_effect_preset(epos, delname))
+{
+cur_presets = fill_effect_presets(presetlist, epos);
+f.set_list_position(presetlist, 0, false);
+last_preset_pos = -1;
+speak("Preset deleted.");
+}
+else speak("Failed to delete the preset.");
+}
+}
 }
 }
 bool playing_now = musicpool.sound_is_playing(musicslot);

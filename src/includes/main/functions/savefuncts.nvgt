@@ -6,3 +6,102 @@ void writepreffs()
 {
 st.save();
 }
+
+/* Effect-preset file I/O (Section 4c). Presets are plain key=value text files at
+data/app/effects/<type>/<name>.mpf, the same format as the seeded default.mpf files and as the sibling's
+effect_space presets. They are read and written with the file class, NOT the savedata layer that
+readpreffs/writepreffs use (savedata is reserved for the Preferences tab). effect_keyword and effect_keys are
+in globals/effects.nvgt; the six slider control ids are passed in from show_player. */
+string[] list_effect_presets(int pos)
+{
+string[] names;
+string kw = effect_keyword(pos);
+if(kw=="") return names;
+string[] files = find_files("data/app/effects/"+kw+"/*.mpf");
+for(uint i=0;i<files.length();i++)
+{
+string n = strip_extension(strip_directory(files[i]));
+if(n!="") names.insert_last(n);
+}
+return names;
+}
+bool load_effect_preset(int pos, string name, int s1, int s2, int s3, int s4, int s5, int s6)
+{
+string kw = effect_keyword(pos);
+if(kw=="") return false;
+file ff;
+if(!ff.open("data/app/effects/"+kw+"/"+name+".mpf", "rb")) return false;
+string content = ff.read();
+ff.close();
+string[] lines = split_lines(content);
+string[] keys = effect_keys(pos);
+int[] sliders = {s1,s2,s3,s4,s5,s6};
+for(uint i=0;i<keys.length() and i<sliders.length();i++)
+{
+for(uint j=0;j<lines.length();j++)
+{
+string[] kvp = string_split(lines[j], "=", true);
+if(kvp.length()<2) continue;
+if(kvp[0]==keys[i])
+{
+f.set_slider(sliders[i], string_to_number(kvp[1]));
+break;
+}
+}
+}
+return true;
+}
+bool save_effect_preset(int pos, string name, int s1, int s2, int s3, int s4, int s5, int s6)
+{
+string kw = effect_keyword(pos);
+if(kw=="") return false;
+string[] keys = effect_keys(pos);
+int[] sliders = {s1,s2,s3,s4,s5,s6};
+string dir = "data/app/effects/"+kw;
+if(!directory_exists(dir)) directory_create(dir);
+string body = "";
+for(uint i=0;i<keys.length() and i<sliders.length();i++)
+{
+body += keys[i]+"="+round(f.get_slider(sliders[i]), 2);
+if(i<keys.length()-1) body += "\r\n";
+}
+file ff;
+if(!ff.open(dir+"/"+name+".mpf", "wb")) return false;
+ff.write(body);
+ff.close();
+return true;
+}
+bool rename_effect_preset(int pos, string oldname, string newname)
+{
+string kw = effect_keyword(pos);
+if(kw=="") return false;
+string dir = "data/app/effects/"+kw+"/";
+if(!file_exists(dir+oldname+".mpf")) return false;
+file ff;
+if(!ff.open(dir+oldname+".mpf", "rb")) return false;
+string content = ff.read();
+ff.close();
+file gg;
+if(!gg.open(dir+newname+".mpf", "wb")) return false;
+gg.write(content);
+gg.close();
+file_delete(dir+oldname+".mpf");
+return true;
+}
+bool delete_effect_preset(int pos, string name)
+{
+string kw = effect_keyword(pos);
+if(kw=="") return false;
+string p = "data/app/effects/"+kw+"/"+name+".mpf";
+if(!file_exists(p)) return false;
+file_delete(p);
+return true;
+}
+string sanitize_preset_name(string n)
+{
+n = n.trim_whitespace_left();
+string bad = "/\\:*?\"<>|";
+for(uint i=0;i<bad.length();i++)
+n = string_replace(n, bad.substr(i,1), "", true);
+return n.trim_whitespace_left();
+}
