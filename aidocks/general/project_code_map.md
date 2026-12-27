@@ -21,7 +21,7 @@ main/deps/ holds NVGT/BGT library files copied in largely unmodified: bgt_compat
 
 main/functions/ holds two helper files, both pulled in by the glob; all game-coupled so they only compile inside the app:
 - extrafuncts.nvgt: general helpers `alt_is_down`/`control_is_down`/`shift_is_down`, `clamp`, `min`, `max` (these three are game-defined, not engine built-ins), `format_time` (ms to M:SS), `strip_extension`, `strip_directory`.
-- musicfuncts.nvgt: the library helpers over sounds/app/music/artists ([[project_sound_layout]]). `get_new_artist`/`get_new_album`/`get_new_track` (directional cycle, 1 prev, 2 next, 3 random re-roll); `shuffle_current`/`change_album`/`change_artist` (destroy the current sound and play a new track/album/artist); and the `act_*` player-action helpers (prev/next/shuffle for artist/album/track, play/pause, restart) that play the feedback blip then call the change, shared by the keyboard keys and the Player tab's "playing" tree ([[project_controls]], [[project_forms_build_plan]]).
+- musicfuncts.nvgt: the library helpers over sounds/app/music/artists ([[project_sound_layout]]). `get_new_artist`/`get_new_album`/`get_new_track` (directional cycle, 1 prev, 2 next, 3 random re-roll); `shuffle_current`/`change_album`/`change_artist` (destroy the current sound and play a new track/album/artist); and the `act_*` player-action helpers (prev/next/shuffle for artist/album/track, play/pause, restart) that play the feedback blip then call the change, shared by the keyboard keys and the Player tab's "playing" tree; and `play_track(artist, album, track)`, which sets the selection and plays one track chosen in the Player tab's "Music" library tree ([[project_controls]], [[project_forms_build_plan]]).
 
 ## globals
 
@@ -33,4 +33,4 @@ main/globals/ holds the app state and behavior:
 
 ## menus
 
-main/menus/menu.nvgt: `show_player()`, the main player form (the forms rebuild, [[project_forms_build_plan]]): the audio_form window, the Category tab panel, and the Player tab's keyboard area and "playing" action tree. The escape exit prompt is embedded in `handle_player_keys()` (music.nvgt), still built on the shared `m` via setupmenu().
+main/menus/menu.nvgt: `show_player()`, the main player form (the forms rebuild, [[project_forms_build_plan]]): the audio_form window, the Category tab panel, and the Player tab's keyboard area, the full "Music" library tree (Enter/Space plays the focused track via play_track()), and the "playing" action tree. The Library is a control on the Player tab, not its own tab. The escape exit prompt is embedded in `handle_player_keys()` (music.nvgt), still built on the shared `m` via setupmenu().

@@ -234,3 +234,15 @@ void act_restart()
 if(seekfeedback==1) pool.play_stationary_extended("sounds/main/misc/control/rewind.ogg",false,0,0,-5,100,false);
 if(musicpool.sound_is_playing(musicslot)) musicpool.items[musicslot].handle.seek(0.0f);
 }
+
+/* Play one specific track chosen from the Library tree (show_player in menus/menu.nvgt): set the
+artist/album/track selection to it and start it looping. */
+void play_track(string artist, string album, string track)
+{
+artisttype = artist;
+albumtype = album;
+tracktype = track;
+musicpool.destroy_sound(musicslot);
+musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/" + tracktype, true);
+musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch);
+}
