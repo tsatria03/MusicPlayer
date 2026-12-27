@@ -9,7 +9,7 @@ string albumtype="3dyw";
 string tracktype="music1";
 string preffsdir="data/main/config";
 instance appstence("mpl");
-sound_pool musicpool, pool, spool;
+sound_pool feedbackpool, musicpool, spool;
 timer effectstimer;
 audio_form f;
 form_menu m;

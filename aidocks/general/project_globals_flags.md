@@ -8,7 +8,7 @@ metadata:
 dec.nvgt is the single declaration file (included early via the globals glob, [[project_code_map]]). It holds:
 - The live audio values: `musicvolume`, `musicpan`, `musicpitch` (doubles), `musicslot`/`switchslot` (slot ints), `SEEK_AMOUNT` (the seek step) and `effectstime` (the wait-timer interval, 500 or 250).
 - The current selection, artist/album/track ([[project_sound_layout]], [[project_artist_support_plan]]): `artisttype` (artist folder, default "default"), `albumtype` (album folder, default "3dyw"), `tracktype` (track file, default "music1"). These were renamed 2026-12-26 from musicartist/musictype/musictype2; the then-dead `playingMusictype` was removed at the same time. Startup overwrites all three by scanning the library, so the defaults only matter if a scan finds nothing.
-- The pools (`musicpool`, `pool`, `spool`), `effectstimer`, the shared menu `m`, and the `instance appstence("mpl")`.
+- The pools (`musicpool`, `feedbackpool`, `spool`), `effectstimer`, the shared menu `m`, and the `instance appstence("mpl")`.
 
 ## The toggle-flag pattern
 

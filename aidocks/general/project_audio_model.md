@@ -1,13 +1,13 @@
 ---
 name: project_audio_model
-description: The three sound_pools (musicpool, pool, spool), the mixer-per-pool reverb wiring (freeverb via set_fx), the volume/pan/pitch value ranges and the semitone pitch math, and the fade-on-exit
+description: The three sound_pools (musicpool, feedbackpool, spool), the mixer-per-pool reverb wiring (freeverb via set_fx), the volume/pan/pitch value ranges and the semitone pitch math, and the fade-on-exit
 metadata:
   type: project
 ---
 
 All audio goes through sound_pool (deps/sound_pool.nvgt). Three pools are declared in dec.nvgt:
 - musicpool: the one playing track. Its slot handle is `musicslot`; the track is played with `play_stationary(path, true)` (looping) and its live values set with `update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch)`.
-- pool: the feedback and effect sounds (seek, skip, shuffle, pause/resume, toggles, lock). `switchslot` holds the last adjustment blip.
+- feedbackpool: the feedback sounds (seek, skip, shuffle, pause/resume, toggles, lock). `switchslot` holds the last adjustment blip. (Renamed from `pool` on 2026-12-27.)
 - spool: menu sounds, played by the exit menu's open sound.
 
 ## Pools and mixers
@@ -16,9 +16,9 @@ All audio goes through sound_pool (deps/sound_pool.nvgt). Three pools are declar
 
 ## Reverb
 
-reverb_space.nvgt holds a `reverb_effect` class (dry, wet, room size, damping, width, plus a random id token) and an array `reverb_effects`. `create_reverb_effect(...)` pushes one and sets every pool's mixer FX to a freeverb string `"$<id>:freeverb:<dry>:<wet>:<size>:<damp>:<width>"`. `destroy_all_reverb_effects()` sets the FX back to "$" (clear) and empties the array. `revfxloop()` runs every frame in the loop to keep the applied effect in sync. Alt+E toggles reverb on and off with default values from dec.nvgt (revdry/revwet 1.0, revsize/revdamp 0.5, revwidth 1.0; reverid is a random token).
+SUPERSEDED (reverb_space.nvgt was removed in 2.7; DSP effects now live in globals/effects.nvgt and the Effects tab, see [[project_forms_build_plan]] Section 4, with the master toggle on Alt+E): reverb_space.nvgt held a `reverb_effect` class (dry, wet, room size, damping, width, plus a random id token) and an array `reverb_effects`. `create_reverb_effect(...)` pushes one and sets every pool's mixer FX to a freeverb string `"$<id>:freeverb:<dry>:<wet>:<size>:<damp>:<width>"`. `destroy_all_reverb_effects()` sets the FX back to "$" (clear) and empties the array. `revfxloop()` runs every frame in the loop to keep the applied effect in sync. Alt+E toggles reverb on and off with default values from dec.nvgt (revdry/revwet 1.0, revsize/revdamp 0.5, revwidth 1.0; reverid is a random token).
 
-## Value ranges and math (effects.nvgt)
+## Value ranges and math (controls.nvgt)
 
 - Volume `musicvolume`: 0 (loudest) down to -50 decibels. 1 per scroll (E/Q), 5 per step (W/S). Reset (L) returns to 0.
 - Pan `musicpan`: -50 to 50 balance. 1 per scroll (A/D), 5 per step (Z/C). Reset (P) returns to 0.

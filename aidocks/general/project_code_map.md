@@ -26,8 +26,8 @@ main/functions/ holds two helper files, both pulled in by the glob; all game-cou
 ## globals
 
 main/globals/ holds the app state and behavior:
-- dec.nvgt: every global, including the int toggle flags and the lock state ([[project_globals_flags]]), the `musicvolume`/`musicpan`/`musicpitch` values, the `artisttype`/`albumtype`/`tracktype` selection, the pools (`musicpool`, `pool`, `spool`), `effectstimer`, the shared menu `m`, the `audio_form f` (the forms rebuild's window), and `savedata st` with `preffsdir` for persistence.
-- decpool.nvgt: `initialize_sound_pools()` gives musicpool and pool a mixer.
+- dec.nvgt: every global, including the int toggle flags and the lock state ([[project_globals_flags]]), the `musicvolume`/`musicpan`/`musicpitch` values, the `artisttype`/`albumtype`/`tracktype` selection, the pools (`musicpool` for the music, `feedbackpool` for the feedback blips, `spool` for menu sounds), `effectstimer`, the shared menu `m`, the `audio_form f` (the forms rebuild's window), and `savedata st` with `preffsdir` for persistence.
+- decpool.nvgt: `initialize_sound_pools()` gives musicpool and feedbackpool a mixer.
 - music.nvgt: `start_playback()` (pick a random artist/album/track and play) and `handle_player_keys()` (one frame of the live keys, including the embedded escape exit prompt); both are called by `show_player()`. This was the old `musplay()` loop, split for the forms rebuild ([[project_controls]], [[project_forms_build_plan]]).
 - controls.nvgt: the volume, pan and pitch scroll/step/reset functions, with the semitone pitch math ([[project_audio_model]]). Renamed from the old effects.nvgt. (The reverb_space.nvgt reverb was removed in 2.7; DSP effects return as a new globals/effects.nvgt in the forms rebuild's Section 4, [[project_forms_build_plan]].)
 
