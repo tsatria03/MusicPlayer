@@ -5,6 +5,15 @@
 ****Unfinished. Add a controls tab for adjusting volume, pitch, and pan.
 ****Unfinished. Add an effects tab for turning on and adjusting audio effects such as echo and reverb.
 ****Unfinished. Add a preferences tab that holds your settings.
+****Unfinished. Add a setting to choose which audio output device the app plays through.
+****Unfinished. Add a master output volume for the whole app, separate from the music volume.
+****Unfinished. Add a setting to make volume and pitch changes fade smoothly instead of jumping.
+****Unfinished. Add a setting to configure and preview the speech voice the app uses.
+****Unfinished. Add a setting to mute the app's audio while its window is not focused.
+****Unfinished. Add a setting to mute speech while the window is not focused.
+****Unfinished. Add a setting to pause the music while the window is not focused.
+****Unfinished. Add a setting to ask before quitting when you press escape, or quit straight away.
+****Unfinished. Add a setting to choose how quickly volume, pan and pitch change when you hold the adjust keys.
 ****Unfinished. Make the seek amount adjustable instead of a fixed one second.
 ****Unfinished. Add a setting to start on the last album and track you were playing instead of a random one.
 ****Unfinished. Make the app remember your volume, pan, pitch and sound settings between sessions.
