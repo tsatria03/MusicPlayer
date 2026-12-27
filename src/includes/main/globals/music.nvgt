@@ -112,6 +112,22 @@ else
 speak("Track position: unknown.");
 }
 }
+if (key_repeating(KEY_E))
+{
+if(effectsenabled==1)
+{
+pool.play_stationary_extended("sounds/main/misc/global/switchoff.ogg",false,0,0,-5,100,false);
+speak("effects off");
+effectsenabled=0;
+}
+else
+{
+pool.play_stationary_extended("sounds/main/misc/global/switchon.ogg",false,0,0,-5,100,false);
+speak("effects on");
+effectsenabled=1;
+}
+apply_music_fx();
+}
 }
 /* Arrow ladder: plain = artist, Shift = album, Control = track. Each level auto-plays: an artist move lands on
 that artist's first album and first track, an album move on the album's first track, a track move on that track.
