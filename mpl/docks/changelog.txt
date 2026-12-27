@@ -1,4 +1,9 @@
 New in 2.7.
+Added artist support. Your music is now organized by artist, then album, then track, instead of a single list of folders.
+Made it so the left and right arrows now move between artists, holding shift and pressing left or right moves between albums, and holding control and pressing left or right moves between tracks.
+Added the letter O to shuffle to a random artist. The letter R now also shuffles to a random album within the current artist as well, instead of a random album and track.
+Made it so the slash key announces the current artist, the semicolon key announces the current track, and the apostrophe key announces the current album, each speaking just the name.
+Made it so the app now uses a reorganized set of sound effects for its controls and feedback.
 Made it so the escape key now works even while the keys are locked, so you can always bring up the exit prompt.
 Removed the Tab, Enter and Backspace keys that jumped straight to the 3 dimensional your world, golden crayon and survive the wild folders. You can still reach those folders with the arrow keys and the shuffle keys.
 Removed the reverb effect, including the toggle for it. This will be added back later.

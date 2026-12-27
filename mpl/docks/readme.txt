@@ -18,8 +18,9 @@ Letter, I: Increase pitch by 1 semitone, if pressed/held down.
 Letter, K: Decrease pitch by 1 semitone, if pressed/held down.
 Letter, J: Increase pitch by 5 semitones, if pressed.
 Letter, F: Increase pitch by 5 semitones, if pressed.
-Letter, G: Shuffles through a particular music folder you've selected, if pressed.
-Letter, R: Shuffles through all of the music folders stored in the app, if pressed.
+Letter, G: Shuffles to a random track in the current album, if pressed.
+Letter, R: Shuffles to a random album within the current artist, if pressed.
+Letter, O: Shuffles to a random artist, if pressed.
 Letter, V: Announce current music volume, if pressed.
 Letter, N: Announce current music pan, if pressed.
 Letter, H: Announce current music pitch, if pressed.
@@ -31,19 +32,21 @@ Letter, B: Turns the adjustment sounds on or off, if pressed.
 Letter, X: Turns the playback sounds on or off, if pressed.
 Letter, U: Turns on or off the wait timer for adjusting effects, if pressed.
 Spacebar: Pause/resume music, if pressed.
-Left arrow: Cycles backward through the available music folders, if pressed.
-Right arrow: Cycles forward through the available music folders, if pressed.
+Left arrow: Cycles backward through the artists, if pressed.
+Right arrow: Cycles forward through the artists, if pressed.
 Up arrow: Increase the wait timer for adjusting effects, if pressed.
 Down arrow: Decrease the wait timer for adjusting effects, if pressed.
-Control or Shift plus Left arrow: Cycles backward through the available tracks in the currently focused music folder, if pressed.
-Control or Shift plus Right arrow: Cycles forward through the available tracks in the currently focused music folder, if pressed.
-Alt plus Letter E: Turns the reverb effect on or off, if pressed.
+Shift plus Left arrow: Cycles backward through the albums in the current artist, if pressed.
+Shift plus Right arrow: Cycles forward through the albums in the current artist, if pressed.
+Control plus Left arrow: Cycles backward through the tracks in the current album, if pressed.
+Control plus Right arrow: Cycles forward through the tracks in the current album, if pressed.
 Alt plus Letter R: Restarts the currently playing track, if pressed.
 Alt plus Letter L: Announce the position of the currently playing track, if pressed.
 Alt plus Left arrow: Seeks backward in the currently playing track, if pressed.
 Alt plus Right arrow: Seeks forward in the currently playing track, if pressed.
-Semicolon: Announce the currently focused music folder, if pressed.
-Apostrophe: Announce the currently focused track in the music folder, if pressed.
+Slash: Announce the current artist, if pressed.
+Semicolon: Announce the current track, if pressed.
+Apostrophe: Announce the current album, if pressed.
 Backslash: Turns the shuffle sounds on or off, if pressed.
 Escape: Exit the program, if pressed.
 

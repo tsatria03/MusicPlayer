@@ -1,11 +1,13 @@
 ---
 name: project_controls
-description: The full MusicPlayer key map (plain keys, modifier combos, and the fixed shuffle-to-a-named-game keys), how each is gated by a toggle flag, and the keyboard lock
+description: The full MusicPlayer key map (plain keys, the artist/album/track arrow ladder, the G/R/O shuffle keys, the Slash/Semicolon/Apostrophe readouts, and modifier combos), the per-key feedback flags, and the central applock lock
 metadata:
   type: project
 ---
 
-Every control is polled each frame in `musplay()` (globals/music.nvgt) with a 5 ms wait. Keys read as held use `key_repeating`/`key_down`; one-shots use `key_pressed`. Modifier state comes from `alt_is_down`/`control_is_down`/`shift_is_down` (extrafuncts.nvgt). The player-facing list is mpl/docks/readme.txt; keep that readme and this memory in step after any key change.
+Every control is polled each frame in `musplay()` (globals/music.nvgt) with a 5 ms wait. Keys read as held use `key_repeating`/`key_down`; one-shots use `key_pressed`. Modifier state comes from `alt_is_down`/`control_is_down`/`shift_is_down` (extrafuncts.nvgt). The player-facing list is mpl/docks/readme.txt; keep that readme and this memory in step after any key change ([[feedback_changelog_rules]]).
+
+The library is three levels, artist/album/track ([[project_sound_layout]], [[project_artist_support_plan]]); the current selection is held in `artisttype`/`albumtype`/`tracktype` ([[project_globals_flags]]). Every navigation and shuffle action auto-plays, and a move up a level resets the levels below to their first item (artist move -> first album, first track; album move -> first track).
 
 ## Plain keys
 
@@ -14,23 +16,22 @@ Every control is polled each frame in `musplay()` (globals/music.nvgt) with a 5 
 - I / K: pitch up / down by 0.1 semitone (held). J / F: pitch up / down by 1 semitone. H: speak current pitch in semitones.
 - L: reset volume. P: reset pan. T: reset pitch.
 - Space: pause / resume.
-- Left / Right (no modifier): previous / next album folder (plays that folder's first track).
-- Up / Down: raise / lower the adjustment wait timer by 50 ms (only when the timer toggle is on).
-- G: shuffle to a random track in the current folder. R: shuffle to a random track in a random folder.
-- Semicolon: speak the focused folder. Apostrophe: speak the playing track and its folder.
+- Left / Right (no modifier): previous / next artist (change_artist, lands on that artist's first album and first track).
+- Up / Down: raise / lower the adjustment wait timer by 50 ms (only when the timer feature is on).
+- G: shuffle to a random track in the current album (shuffle_current(3)). R: shuffle to a random album within the current artist, first track (change_album(3)). O: shuffle to a random artist, first album and first track (change_artist(3)). O is the only shuffle that crosses artists.
+- Slash: speak the artist. Semicolon: speak the track (extension stripped). Apostrophe: speak the album. Each speaks that one name only, no lead-in.
 - B: toggle adjustment sounds. X: toggle playback sounds. U: toggle the wait-timer feature. M: speak the timer value. Backslash: toggle shuffle sounds.
 - Y: lock / unlock the keys (see below). Escape: open the exit confirmation menu ([[project_code_map]], menu.nvgt).
 
 ## Modifier combos
 
 - Alt+Left / Alt+Right: seek back / forward by SEEK_AMOUNT (1000 ms).
-- Alt+R: restart the track from 0. Alt+L: speak track position as "M:SS of M:SS". Alt+E: toggle the reverb effect ([[project_audio_model]]).
-- Control or Shift + Left / Right: previous / next track within the current folder.
+- Alt+R: restart the track from 0. Alt+L: speak track position as "M:SS of M:SS".
+- Shift+Left / Shift+Right: previous / next album within the current artist (change_album).
+- Control+Left / Control+Right: previous / next track within the current album (shuffle_current).
 
-## Fixed shuffle-to-a-named-game keys
+The three arrow blocks are mutually exclusive: each guards against the other modifiers (and Alt) so plain, Shift and Control never overlap. The shuffle keys mirror the ladder: O artist, R album, G track.
 
-Tab, Enter, Backspace and R(with shuffle) jump to specific album folders by hard-coded id: Tab -> "3dyw", Enter -> "gc", Backspace -> "stw" (R picks a random folder). These folder ids are the music-library album names ([[project_sound_layout]]); the readme describes them to the player by game name ("3dimensional your world", "golden crayon", "survive the wild").
+## Feedback flags and the lock
 
-## Gating flags and the lock
-
-Most keys are guarded by an int flag (for example `shufflekey`, `trimkey`, `resumekey`, `timekey`, `revkey`, `resetvolume`), 1 for on. These flags double as the keyboard lock ([[project_globals_flags]]): pressing Y sets `applock` and clears the flags so the keys go dead (and disables escape by clearing `exitapp`); pressing Y again restores them. So a new control should both read its own toggle flag and be cleared/restored in the Y lock block, or it will stay live while locked.
+Each feedback sound is gated by its own int flag, 1 on / 0 off (`pausefeedback`, `resumefeedback`, `seekfeedback`, `skipfeedback`, `shufflefeedback`, `volsound`, `pansound`, `pitchsound`, and the `spoken*` readout toggles); a handler checks its flag before playing the blip ([[project_globals_flags]]). The keyboard lock is a central gate, not per-flag: the loop reads Y and Escape first, then `if(applock==1) continue;` skips every other handler while locked, so only unlock (Y) and the exit prompt (Escape) work. Adding a control therefore needs no Y-block wiring; the gate covers it automatically. (The old Tab/Enter/Backspace jump-to-folder keys and the Alt+E reverb toggle were removed; do not re-add them to the readme.)
