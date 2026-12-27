@@ -26,6 +26,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Line endings](general/feedback_line_endings.md) — keep CRLF on .nvgt/.py/.txt/.bat/.ps1/.md/.ini; create new files CRLF, never normalize the tree or use sed -i
 - [Commits and version](general/feedback_commits_and_version.md) — build/version.txt is the one version source (never hand-edit version.nvgt); commit only when asked, in the dev's style, co-author line allowed
 - [Working style](general/feedback_working_style.md) — confirm before implementing, one question at a time with a recommendation, describe don't paste code, end editing turns with a files-changed list, don't flag the flat indentation
+- [Multi-line comment style](general/feedback_multiline_comment_style.md) — long or multi-line code comments are one /* */ block, not stacked // lines (dev, 2026-12-26); single-line and inline // are fine
 - [Dev runs and builds](general/feedback_dev_runs_and_builds.md) — only the dev runs mpl.py and builds with tools.py (dev, 2026-12-25); Claude edits, the dev relaunches
 - [Check the git log](general/feedback_check_git_log.md) — always check git log for commits before acting (dev, 2026-12-25); the opening git status snapshot goes stale, and the dev commits on their own
 - [Ask in chat](general/feedback_ask_in_chat.md) — always ask questions in plain chat text, never the multiple-choice picker (dev, 2026-12-25)
@@ -34,6 +35,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Test steps one at a time](general/feedback_test_steps.md) — verify a section with numbered "Test x of y" steps, one per message, action plus expected result, ask if it passed and wait (dev, 2026-12-26)
 
 ## Plans
+- [Artist support](plans/project_artist_support_plan.md) — DRAFT plan to group the library under artists and browse/play by artist; a forms prerequisite; settling the navigation keys and the data model first
 - [Forms prerequisites](plans/project_forms_prereqs_plan.md) — COMPLETE (2026-12-26): todo items 1 and 2 done (removed the pre-configured Tab/Enter/Backspace shuffle keys; made escape work while the keys are locked); the prerequisites for the forms work
 - [Forms exploration](plans/project_forms_exploration_plan.md) — EXPLORING (2026-12-26, no code): the dev's idea to rebuild the app around audio forms (tab panels, library tree, preference panels), modelled on FlexRecorder; toolkit, mapping and open design questions
 - [Code findings fixes](plans/project_code_findings_plan.md) — COMPLETE (2026-12-26): fixed review findings 1-6 and 8 (7 done by dev) across six sections: reset-condition tautologies, Alt-key guards, central lock gate, shuffle helper, vestigial-flag cleanup, and the 2.7 changelog block

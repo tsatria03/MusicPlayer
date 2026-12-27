@@ -1,7 +1,7 @@
 ####These are the things that need to be finished for future versions of the app.
 
-****Unfinished. Rebuild the app around audio forms, with tab panels, a library tree and preference panels, so features are browsable controls and not only keyboard shortcuts.
 ****Unfinished. Add artist support to the app so you can play albums and tracks from them.
+****Unfinished. Rebuild the app around audio forms, with tab panels, a library tree and preference panels, so features are browsable controls and not only keyboard shortcuts.
 ****Unfinished. Add an effects tab for turning on and adjusting audio effects such as echo and reverb.
 ****Unfinished. Make the seek amount adjustable instead of a fixed one second.
 ****Unfinished. Add a setting to start on the last album and track you were playing instead of a random one.

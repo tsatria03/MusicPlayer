@@ -5,7 +5,7 @@ metadata:
   type: project
 ---
 
-Status: SETTLED FOR NOW (dev, 2026-12-26). Decided: hybrid (forms for library and preferences, live hotkeys stay in a keyboard-area control); FlexRecorder-style structure (a "Category" tab panel with controls assigned per category); and the first form increment is just the Category tab panel plus the Now Playing category (the main keyboard area, reached by Tab). Library, Settings and Effects are deferred and designed one tab at a time, later. No code yet. The forms build waits behind its prerequisite todo items (remove the Tab/Enter/Backspace shuffle keys; make locking exclude escape), which are being handled in a separate plan. Only the todo list and aidocks have changed during exploration. Model: FlexRecorder ([[reference_flexrecorder]]).
+Status: SETTLED FOR NOW (dev, 2026-12-26). Decided: hybrid (forms for library and preferences, live hotkeys stay in a keyboard-area control); FlexRecorder-style structure (a "Category" tab panel with controls assigned per category); and the first form increment is just the Category tab panel plus the Now Playing category (the main keyboard area, reached by Tab). Library, Settings and Effects are deferred and designed one tab at a time, later. No code yet. Prerequisites: the Tab/Enter/Backspace shuffle-key removal and making escape work while locked are DONE ([[project_forms_prereqs_plan]]); and, added 2026-12-26, artist support is now also a prerequisite, moved to the top of the todo ahead of the forms rebuild, so it is built first and the Library tab is designed with artists already in place. Only the todo list and aidocks have changed during exploration. Model: FlexRecorder ([[reference_flexrecorder]]).
 
 ## The idea (dev, 2026-12-26)
 Make MusicPlayer a form-based application: a real audio_form window with tab panels and tree views, so preferences and features are browsable, screen-reader-focusable controls instead of only keyboard shortcuts. The dev has long wanted a form-based app and thinks this one fits, and that forms would make adding preference panels much easier.
@@ -54,7 +54,7 @@ STILL OPEN (deferred until their tab is taken up):
 - C (with the lock/shuffle-key todos): how the keyboard lock and exit behave under forms.
 
 ## Relation to existing todo items
-Artist support fits the Library tree. "Remember settings between sessions" is the Settings tab plus savedata. The lock and pre-configured-shuffle-key items would be reconsidered under a form model. None of this is decided; this file only captures the exploration.
+Artist support is now a PREREQUISITE of the forms work (dev, 2026-12-26), at the top of the todo ahead of the forms rebuild: build artist support first, then the Library tab is designed with it in place. "Remember settings between sessions" is the Settings tab plus savedata. The lock and pre-configured-shuffle-key items are DONE ([[project_forms_prereqs_plan]]). Nothing about the form tabs themselves is decided beyond Now Playing; this file captures the exploration.
 
 ## Decisions log
 - 2026-12-26: form.nvgt confirmed to have a keyboard area control (ct_keyboard_area, create_keyboard_area). It is a focusable control that suspends the form's Enter and Tab handling so the app reads raw keys inside it. This makes the hybrid viable: the current live hotkeys can live inside a keyboard-area control (for example a Now Playing tab), with Library and Settings as ordinary form tabs.
