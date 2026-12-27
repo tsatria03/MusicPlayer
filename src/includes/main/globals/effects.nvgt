@@ -1,5 +1,5 @@
 /* The effects core (Section 4a of the forms rebuild). Holds the master on/off toggle and the current effect's
-fx-string, and applies it to the music pool's mixer. Alt+E (handle_player_keys in music.nvgt) toggles
+fx-string, and applies it to the musicpool and feedbackpool mixers. Alt+E (handle_player_keys in music.nvgt) toggles
 effectsenabled and calls apply_music_fx(). The Effects tab (4b) will set current_fx and current_tag from the
 chosen effect type and its sliders, and the preset system (4c) will load and save them. For now the default
 effect is reverb (freeverb), so turning effects on brings the reverb back. One effect plays at a time
@@ -11,6 +11,14 @@ string current_fx = "$reverb:freeverb:0.5:1.5:0.5:0.5:0.5";
 string current_tag = "$reverb";
 void apply_music_fx()
 {
-if(effectsenabled==1) musicpool.mixer.set_fx(current_fx);
-else musicpool.mixer.set_fx(current_tag);
+if(effectsenabled==1)
+{
+musicpool.mixer.set_fx(current_fx);
+feedbackpool.mixer.set_fx(current_fx);
+}
+else
+{
+musicpool.mixer.set_fx(current_tag);
+feedbackpool.mixer.set_fx(current_tag);
+}
 }
