@@ -7,8 +7,10 @@ use, so a leaf and its key behave identically and sound the same. The Library ta
 opens selected on the current track. The loop drives the form with monitor(); while the keyboard area is
 focused, handle_player_keys() (globals/music.nvgt) reads today's keys. No cancel button is created, so the
 form does not consume Escape and the app's own exit prompt still works. The Controls tab (Section 3) holds
-volume, pitch (in semitones) and pan sliders with reset buttons, two-way bound to the live values. Later
-tabs are added in their own sections. */
+volume, pitch (in semitones) and pan sliders with reset buttons, two-way bound to the live values. The
+Effects tab (Section 4) has an effect-type list and six reusable parameter sliders that reconfigure per type
+(configure_effect_sliders/build_fx in effects.nvgt), tuning the effect; Alt+E is the sole on/off so a type is
+audible only when effects are on, and "none" selects no effect. The Preferences tab comes next. */
 void show_player()
 {
 start_playback();
@@ -17,6 +19,7 @@ int tabs = f.create_tab_panel("Category");
 f.add_list_item(tabs, "Player");
 f.add_list_item(tabs, "Library");
 f.add_list_item(tabs, "Controls");
+f.add_list_item(tabs, "Effects");
 int kbarea = f.create_keyboard_area("main");
 f.assign_to_tab(kbarea, tabs, 0);
 // The "Music" tree on the Library tab (artist > album > track). Track leaves carry "artist|album|file" ids; parents only expand.
@@ -78,6 +81,35 @@ int btn_reset_pan = f.create_button("Reset pan");
 f.assign_to_tab(btn_reset_vol, tabs, 2);
 f.assign_to_tab(btn_reset_pitch, tabs, 2);
 f.assign_to_tab(btn_reset_pan, tabs, 2);
+// Effects tab: the effect-type list leads (it reconfigures the sliders), then six parameter sliders reused across types. configure_effect_sliders (effects.nvgt) shows the ones each type needs and hides the rest.
+int efflist = f.create_list("effect type");
+f.add_list_item(efflist, "none");
+f.add_list_item(efflist, "echo");
+f.add_list_item(efflist, "reverb");
+f.add_list_item(efflist, "lowpass");
+f.add_list_item(efflist, "highpass");
+f.add_list_item(efflist, "chorus");
+f.add_list_item(efflist, "distortion");
+f.add_list_item(efflist, "phaser");
+f.add_list_item(efflist, "flanger");
+f.set_list_position(efflist, 2); // start on reverb, matching the 4a default effect
+f.assign_to_tab(efflist, tabs, 3);
+int es1 = f.create_slider("param 1", 0, 0, 1, "", 1);
+int es2 = f.create_slider("param 2", 0, 0, 1, "", 1);
+int es3 = f.create_slider("param 3", 0, 0, 1, "", 1);
+int es4 = f.create_slider("param 4", 0, 0, 1, "", 1);
+int es5 = f.create_slider("param 5", 0, 0, 1, "", 1);
+int es6 = f.create_slider("param 6", 0, 0, 1, "", 1);
+f.assign_to_tab(es1, tabs, 3);
+f.assign_to_tab(es2, tabs, 3);
+f.assign_to_tab(es3, tabs, 3);
+f.assign_to_tab(es4, tabs, 3);
+f.assign_to_tab(es5, tabs, 3);
+f.assign_to_tab(es6, tabs, 3);
+effects_panel = tabs; // tell effects.nvgt where the Effects tab lives, for show/hide via tab assignment
+effects_tab_pos = 3;
+configure_effect_sliders(2, es1, es2, es3, es4, es5, es6); // lay out reverb's sliders at startup
+int last_epos = 2; // the effect-type list starts on reverb; a change from this triggers reconfigure + enable
 f.focus(kbarea);
 bool last_playing = musicpool.sound_is_playing(musicslot); // the play/pause leaf's label follows the playing state
 while(true)
@@ -131,6 +163,26 @@ else f.set_slider(panslider, musicpan);
 if(f.is_pressed(btn_reset_vol)) reset_volume();
 if(f.is_pressed(btn_reset_pitch)) reset_pitch();
 if(f.is_pressed(btn_reset_pan)) reset_pan();
+// Effects tab: a change in the effect-type list reconfigures the sliders and sets the current effect (empty for none); it plays only while Alt+E has effects on. While a real type is selected, moving a slider rebuilds and reapplies it live (when on).
+int epos = f.get_list_position(efflist);
+if(epos >= 0 and epos != last_epos)
+{
+last_epos = epos;
+configure_effect_sliders(epos, es1, es2, es3, es4, es5, es6);
+current_tag = effect_tag(epos); // "" for none
+current_fx = build_fx(epos, es1, es2, es3, es4, es5, es6); // "" for none
+apply_music_fx(); // audible only if Alt+E has effects on; "none" clears regardless
+}
+else if(epos >= 1)
+{
+current_tag = effect_tag(epos);
+string fx = build_fx(epos, es1, es2, es3, es4, es5, es6);
+if(fx != current_fx)
+{
+current_fx = fx;
+if(effectsenabled==1) apply_music_fx();
+}
+}
 bool playing_now = musicpool.sound_is_playing(musicslot);
 if(playing_now != last_playing)
 {

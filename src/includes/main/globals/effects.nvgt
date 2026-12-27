@@ -1,24 +1,137 @@
-/* The effects core (Section 4a of the forms rebuild). Holds the master on/off toggle and the current effect's
-fx-string, and applies it to the musicpool and feedbackpool mixers. Alt+E (handle_player_keys in music.nvgt) toggles
-effectsenabled and calls apply_music_fx(). The Effects tab (4b) will set current_fx and current_tag from the
-chosen effect type and its sliders, and the preset system (4c) will load and save them. For now the default
-effect is reverb (freeverb), so turning effects on brings the reverb back. One effect plays at a time
-(stacking declined), so current_tag names the single active tag; disabling clears just that tag on the mixer.
-The fx-string vocabulary (per tag): freeverb, echo4, lowpass, highpass, chorus, distortion, phaser, flanger
-([[project_audio_model]]). */
+/* The effects core (Section 4 of the forms rebuild). Holds the master on/off toggle and the current effect's
+fx-string, applies it to the musicpool and feedbackpool mixers, and provides the per-type helpers the Effects
+tab uses. Alt+E (handle_player_keys in music.nvgt) toggles effectsenabled; the Effects tab (show_player in
+menus/menu.nvgt) sets the effect type and tunes it live. One effect plays at a time (stacking declined). The
+fx-string vocabulary (per tag): freeverb, echo4, lowpass, highpass, chorus, distortion, phaser, flanger
+([[project_audio_model]]). Slider specs mirror the sibling's effect builder ([[reference_flexrecorder]]). */
 int effectsenabled = 0;
 string current_fx = "$reverb:freeverb:0.5:1.5:0.5:0.5:0.5";
 string current_tag = "$reverb";
+int effects_panel = -1; // the Category tab panel id, set by show_player
+int effects_tab_pos = -1; // the Effects tab's position in that panel, set by show_player
+
+/* Apply the current effect to both pools, self-healing: the active tag gets current_fx (when enabled), every
+other effect tag is cleared, so switching type or disabling never leaves a stale effect on a mixer. */
 void apply_music_fx()
 {
-if(effectsenabled==1)
+string[] tags = {"$echo","$reverb","$lowpass","$highpass","$chorus","$distortion","$phaser","$flanger"};
+for(uint i=0;i<tags.length();i++)
 {
-musicpool.mixer.set_fx(current_fx);
-feedbackpool.mixer.set_fx(current_fx);
+string fx = (effectsenabled==1 and tags[i]==current_tag) ? current_fx : tags[i];
+musicpool.mixer.set_fx(fx);
+feedbackpool.mixer.set_fx(fx);
 }
-else
+}
+
+/* The $tag for an effect-type list position (1..8); "" for none (0). */
+string effect_tag(int pos)
 {
-musicpool.mixer.set_fx(current_tag);
-feedbackpool.mixer.set_fx(current_tag);
+if(pos==1) return "$echo";
+if(pos==2) return "$reverb";
+if(pos==3) return "$lowpass";
+if(pos==4) return "$highpass";
+if(pos==5) return "$chorus";
+if(pos==6) return "$distortion";
+if(pos==7) return "$phaser";
+if(pos==8) return "$flanger";
+return "";
 }
+
+/* Configure one parameter slider: show it by assigning it to the Effects tab, relabel it, set range/value/step. */
+void cfg_slider(int s, string label, double val, double mn, double mx, double step)
+{
+f.assign_to_tab(s, effects_panel, effects_tab_pos);
+f.set_caption(s, label);
+f.set_slider(s, val, mn, mx);
+f.set_slider_step_size(s, step);
+}
+
+/* Lay out the six effect-parameter sliders for the chosen type: assign the ones it uses to the Effects tab
+(shown, with defaults) and the rest to a tab slot no tab occupies (hidden). set_state visibility does not
+survive the form's update_tab_visibility, so hiding is done by tab assignment. pos 0 (none) hides all six. */
+void configure_effect_sliders(int pos, int s1, int s2, int s3, int s4, int s5, int s6)
+{
+int hide = effects_tab_pos + 100; // a slot no real tab occupies, so these sliders stay invisible
+f.assign_to_tab(s1, effects_panel, hide);
+f.assign_to_tab(s2, effects_panel, hide);
+f.assign_to_tab(s3, effects_panel, hide);
+f.assign_to_tab(s4, effects_panel, hide);
+f.assign_to_tab(s5, effects_panel, hide);
+f.assign_to_tab(s6, effects_panel, hide);
+if(pos==1)
+{
+cfg_slider(s1,"dry mix",1.0,0,2,0.01);
+cfg_slider(s2,"wet mix",1.0,0,2,0.01);
+cfg_slider(s3,"feedback",0.5,0,1,0.01);
+cfg_slider(s4,"delay",0.5,0,1,0.005);
+}
+else if(pos==2)
+{
+cfg_slider(s1,"dry mix",0.5,0,1,0.01);
+cfg_slider(s2,"wet mix",1.5,0,3,0.01);
+cfg_slider(s3,"room size",0.5,0,1,0.01);
+cfg_slider(s4,"damping",0.5,0,1,0.01);
+cfg_slider(s5,"width",0.5,0,1,0.01);
+}
+else if(pos==3)
+{
+cfg_slider(s1,"frequency",11000,0,22000,100);
+cfg_slider(s2,"bandwidth",5.0,0,10,0.1);
+cfg_slider(s3,"quality",0.5,0,1,0.01);
+}
+else if(pos==4)
+{
+cfg_slider(s1,"frequency",11000,0,22000,100);
+cfg_slider(s2,"bandwidth",5.0,0,10,0.1);
+cfg_slider(s3,"quality",0.5,0,1,0.01);
+}
+else if(pos==5)
+{
+cfg_slider(s1,"dry mix",1.0,0,2,0.01);
+cfg_slider(s2,"wet mix",1.0,0,2,0.01);
+cfg_slider(s3,"feedback",0.5,0,1,0.01);
+cfg_slider(s4,"min sweep",3000,0,6000,10);
+cfg_slider(s5,"max sweep",3000,0,6000,10);
+cfg_slider(s6,"rate",500,0,1000,5);
+}
+else if(pos==6)
+{
+cfg_slider(s1,"drive",2.5,0,5,0.01);
+cfg_slider(s2,"dry mix",2.5,0,5,0.01);
+cfg_slider(s3,"wet mix",2.5,0,5,0.01);
+cfg_slider(s4,"feedback",0.5,0,1,0.01);
+cfg_slider(s5,"volume",1.0,0,2,0.01);
+}
+else if(pos==7)
+{
+cfg_slider(s1,"dry mix",1.0,0,2,0.01);
+cfg_slider(s2,"wet mix",1.0,0,2,0.01);
+cfg_slider(s3,"rate",5,0,10,1);
+cfg_slider(s4,"depth",0.5,0,1,0.01);
+cfg_slider(s5,"feedback",0.5,0,1,0.01);
+cfg_slider(s6,"phase",180,0,360,1);
+}
+else if(pos==8)
+{
+cfg_slider(s1,"dry mix",1.0,0,2,0.01);
+cfg_slider(s2,"wet mix",1.0,0,2,0.01);
+cfg_slider(s3,"feedback",0.5,0,1,0.01);
+cfg_slider(s4,"min delay",10,0,20,1);
+cfg_slider(s5,"max delay",10,0,20,1);
+cfg_slider(s6,"rate",5,0,10,1);
+}
+}
+
+/* Build the fx-string for the chosen type from the six sliders' current values. "" for none. */
+string build_fx(int pos, int s1, int s2, int s3, int s4, int s5, int s6)
+{
+if(pos==1) return "$echo:echo4:"+f.get_slider(s1)+":"+f.get_slider(s2)+":"+f.get_slider(s3)+":"+f.get_slider(s4)+":0";
+if(pos==2) return "$reverb:freeverb:"+f.get_slider(s1)+":"+f.get_slider(s2)+":"+f.get_slider(s3)+":"+f.get_slider(s4)+":"+f.get_slider(s5);
+if(pos==3) return "$lowpass:lowpass:"+f.get_slider(s1)+":"+f.get_slider(s2)+":"+f.get_slider(s3);
+if(pos==4) return "$highpass:highpass:"+f.get_slider(s1)+":"+f.get_slider(s2)+":"+f.get_slider(s3);
+if(pos==5) return "$chorus:chorus:"+f.get_slider(s1)+":"+f.get_slider(s2)+":"+f.get_slider(s3)+":"+f.get_slider(s4)+":"+f.get_slider(s5)+":"+f.get_slider(s6);
+if(pos==6) return "$distortion:distortion:"+f.get_slider(s1)+":"+f.get_slider(s2)+":"+f.get_slider(s3)+":"+f.get_slider(s4)+":"+f.get_slider(s5);
+if(pos==7) return "$phaser:phaser:"+f.get_slider(s1)+":"+f.get_slider(s2)+":"+f.get_slider(s3)+":"+f.get_slider(s4)+":"+f.get_slider(s5)+":"+f.get_slider(s6);
+if(pos==8) return "$flanger:flanger:"+f.get_slider(s1)+":"+f.get_slider(s2)+":"+f.get_slider(s3)+":"+f.get_slider(s4)+":"+f.get_slider(s5)+":"+f.get_slider(s6);
+return "";
 }
