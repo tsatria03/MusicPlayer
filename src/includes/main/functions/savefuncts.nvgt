@@ -1,0 +1,8 @@
+void readpreffs()
+{
+st.load();
+}
+void writepreffs()
+{
+st.save();
+}

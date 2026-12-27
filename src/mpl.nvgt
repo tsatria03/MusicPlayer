@@ -1,7 +1,26 @@
 #include"includes/includes.nvgt"
 
+bool preglobals()
+{
+if (!SCREEN_READER_AVAILABLE)
+{
+alert("error", "cannot load screen reader components");
+}
+else if (!SOUND_AVAILABLE)
+{
+alert("error", "cannot load soundsystem");
+}
+else
+{
+return true;
+}
+return false;
+}
+
 void main()
 {
+sound_pitch_lower_limit = 0.05;
+sound_pitch_upper_limit = 10.00;
 initialize_sound_pools();
 show_window("music player, version "+version);
 if(appstence.is_already_running)
