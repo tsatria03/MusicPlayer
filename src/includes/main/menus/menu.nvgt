@@ -22,7 +22,7 @@ void exitmenu()
 	}
 	if (m.selected_item == 1) // yes
 	{
-		pool.play_stationary("sounds/main/misc/exit.wav", false);
+		pool.play_stationary("sounds/main/misc/control/exit.ogg", false);
 		speak("exiting");
 		if (musicpool.sound_is_playing(musicslot)) fade_volume_pool({@musicpool}); // fade the music out first
 		else wait(1000); // no music playing: let the exit sound be heard before quitting

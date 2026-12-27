@@ -1,14 +1,16 @@
 void musplay()
 {
-string[] albums = find_directories("sounds/app/music/*");
+string[] artists = find_directories("sounds/app/music/*");
+if(artists.length()>0) musicartist = artists[random(0, artists.length() - 1)];
+string[] albums = find_directories("sounds/app/music/" + musicartist + "/*");
 if(albums.length()>0) musictype = albums[random(0, albums.length() - 1)];
-string[] tracks = find_files("sounds/app/music/" + musictype + "/music*");
+string[] tracks = find_files("sounds/app/music/" + musicartist + "/" + musictype + "/music*");
 if(tracks.length()>0)
 {
 tracks.sort(natural_number_sort);
 musictype2 = strip_directory(tracks[random(0, tracks.length() - 1)]);
 playingMusictype = musictype;
-musicslot = musicpool.play_stationary("sounds/app/music/" + musictype + "/" + musictype2, true);
+musicslot = musicpool.play_stationary("sounds/app/music/" + musicartist + "/" + musictype + "/" + musictype2, true);
 musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch);
 }
 while(true)
@@ -22,13 +24,13 @@ if(key_repeating(KEY_Y))
 if(applock==0)
 {
 speak("keys locked");
-pool.play_stationary("sounds/main/misc/lock.wav",false);
+pool.play_stationary("sounds/main/misc/control/lock.ogg",false);
 applock=1;
 }
 else
 {
 speak("keys unlocked");
-pool.play_stationary("sounds/main/misc/unlock.wav",false);
+pool.play_stationary("sounds/main/misc/control/unlock.ogg",false);
 applock=0;
 }
 }
@@ -42,7 +44,7 @@ if (alt_is_down())
 {
     if (key_repeating(KEY_LEFT))
     {
-if(seekfeedback==1) pool.play_stationary_extended("sounds/main/misc/seekback.wav",false,0,0,-5,100,false);
+if(seekfeedback==1) pool.play_stationary_extended("sounds/main/misc/control/rewind.ogg",false,0,0,-5,100,false);
         if (musicpool.sound_is_playing(musicslot))
         {
             float current = musicpool.items[musicslot].handle.position;
@@ -52,7 +54,7 @@ if(seekfeedback==1) pool.play_stationary_extended("sounds/main/misc/seekback.wav
     }
     if (key_repeating(KEY_RIGHT))
     {
-if(seekfeedback==1) pool.play_stationary_extended("sounds/main/misc/seekforward.wav",false,0,0,-5,100,false);
+if(seekfeedback==1) pool.play_stationary_extended("sounds/main/misc/control/seek.ogg",false,0,0,-5,100,false);
         if (musicpool.sound_is_playing(musicslot))
         {
             float current = musicpool.items[musicslot].handle.position;
@@ -63,7 +65,7 @@ if(seekfeedback==1) pool.play_stationary_extended("sounds/main/misc/seekforward.
     }
     if (key_repeating(KEY_R))
     {
-if(seekfeedback==1) pool.play_stationary_extended("sounds/main/misc/seekback.wav",false,0,0,-5,100,false);
+if(seekfeedback==1) pool.play_stationary_extended("sounds/main/misc/control/rewind.ogg",false,0,0,-5,100,false);
         if (musicpool.sound_is_playing(musicslot))
         {
             musicpool.items[musicslot].handle.seek(0.0f);
@@ -83,11 +85,33 @@ speak("Track position: unknown.");
 }
 }
 }
-if(control_is_down() or shift_is_down())
+/* Arrow ladder: plain = artist, Shift = album, Control = track. Each level auto-plays: an artist move lands on
+that artist's first album and first track, an album move on the album's first track, a track move on that track.
+The guards keep the three levels from overlapping, and leave the Alt block (seek) above untouched. */
+if(shift_is_down() and !control_is_down() and !alt_is_down())
 {
 if(key_repeating(KEY_LEFT))
 {
-if(skipfeedback==1) pool.play_stationary("sounds/main/misc/prev.wav",false);
+if(skipfeedback==1) pool.play_stationary("sounds/main/misc/control/choose.ogg",false);
+if(musicpool.sound_is_playing(musicslot))
+{
+change_album(1);
+}
+}
+if(key_repeating(KEY_RIGHT))
+{
+if(skipfeedback==1) pool.play_stationary("sounds/main/misc/control/choose.ogg",false);
+if(musicpool.sound_is_playing(musicslot))
+{
+change_album(2);
+}
+}
+}
+if(control_is_down() and !shift_is_down() and !alt_is_down())
+{
+if(key_repeating(KEY_LEFT))
+{
+if(skipfeedback==1) pool.play_stationary("sounds/main/misc/control/previous.ogg",false);
 if(musicpool.sound_is_playing(musicslot))
 {
 shuffle_current(1);
@@ -95,7 +119,7 @@ shuffle_current(1);
 }
 if(key_repeating(KEY_RIGHT))
 {
-if(skipfeedback==1) pool.play_stationary("sounds/main/misc/next.wav",false);
+if(skipfeedback==1) pool.play_stationary("sounds/main/misc/control/next.ogg",false);
 if(musicpool.sound_is_playing(musicslot))
 {
 shuffle_current(2);
@@ -104,18 +128,18 @@ shuffle_current(2);
 }
 if(key_repeating(KEY_LEFT) and !alt_is_down() and !control_is_down() and !shift_is_down())
 {
-if(skipfeedback==1) pool.play_stationary("sounds/main/misc/foldchange.wav",false);
+if(skipfeedback==1) pool.play_stationary("sounds/main/misc/control/choose.ogg",false);
 if(musicpool.sound_is_playing(musicslot))
 {
-change_folder(1);
+change_artist(1);
 }
 }
 if(key_repeating(KEY_RIGHT) and !alt_is_down() and !control_is_down() and !shift_is_down())
 {
-if(skipfeedback==1) pool.play_stationary("sounds/main/misc/foldchange.wav",false);
+if(skipfeedback==1) pool.play_stationary("sounds/main/misc/control/choose.ogg",false);
 if(musicpool.sound_is_playing(musicslot))
 {
-change_folder(2);
+change_artist(2);
 }
 }
 if(key_repeating(KEY_UP) and !control_is_down() and !shift_is_down() and effectstime!=500)
@@ -123,7 +147,7 @@ if(key_repeating(KEY_UP) and !control_is_down() and !shift_is_down() and effects
 if(timeadjust==1)
 {
 speak(effectstime+50+"ms");
-pool.play_stationary("sounds/main/misc/medalbutton"+random(1,3)+".ogg",false);
+pool.play_stationary("sounds/main/misc/global/medalbutton"+random(1,3)+".ogg",false);
 effectstime+=50;
 }
 }
@@ -132,7 +156,7 @@ if(key_repeating(KEY_DOWN) and !control_is_down() and !shift_is_down() and effec
 if(timeadjust==1)
 {
 speak(effectstime-50+"ms");
-pool.play_stationary("sounds/main/misc/medalbutton"+random(1,3)+".ogg",false);
+pool.play_stationary("sounds/main/misc/global/medalbutton"+random(1,3)+".ogg",false);
 effectstime-=50;
 }
 }
@@ -269,7 +293,7 @@ if(key_repeating(KEY_G))
 {
 if(shufflefeedback==1)
 {
-pool.play_stationary("sounds/main/misc/shake"+random(1,2)+".wav",false);
+pool.play_stationary("sounds/main/misc/control/shake"+random(1,2)+".ogg",false);
 }
 if(musicpool.sound_is_playing(musicslot))
 {
@@ -280,7 +304,7 @@ if(key_repeating(KEY_R) and !alt_is_down())
 {
 if(shufflefeedback==1)
 {
-pool.play_stationary("sounds/main/misc/shake"+random(1,2)+".wav",false);
+pool.play_stationary("sounds/main/misc/control/shake"+random(1,2)+".ogg",false);
 }
 if(musicpool.sound_is_playing(musicslot))
 {
@@ -292,12 +316,12 @@ if(key_repeating(KEY_SPACE))
 {
 if(musicpool.sound_is_playing(musicslot))
 {
-if(pausefeedback==1)  pool.play_stationary("sounds/main/misc/pause.wav",false);
+if(pausefeedback==1)  pool.play_stationary("sounds/main/misc/control/pause.ogg",false);
 musicpool.pause_sound(musicslot);
 }
 else
 {
-if(resumefeedback==1)  pool.play_stationary("sounds/main/misc/play.wav",false);
+if(resumefeedback==1)  pool.play_stationary("sounds/main/misc/control/play.ogg",false);
 musicpool.resume_sound(musicslot);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
 }
@@ -306,13 +330,13 @@ if(key_repeating(KEY_BACKSLASH))
 {
 if(shufflefeedback==1)
 {
-pool.play_stationary_extended("sounds/main/misc/switchoff.ogg",false,0,0,-5,100,false);
+pool.play_stationary_extended("sounds/main/misc/global/switchoff.ogg",false,0,0,-5,100,false);
 speak("shuffle sounds off");
 shufflefeedback=0;
 }
 else
 {
-pool.play_stationary_extended("sounds/main/misc/switchon.ogg",false,0,0,-5,100,false);
+pool.play_stationary_extended("sounds/main/misc/global/switchon.ogg",false,0,0,-5,100,false);
 speak("shuffle sounds on");
 shufflefeedback=1;
 }
@@ -321,7 +345,7 @@ if(key_repeating(KEY_X))
 {
 if(pausefeedback==1 and resumefeedback==1 and seekfeedback==1 and skipfeedback==1)
 {
-pool.play_stationary_extended("sounds/main/misc/switchoff.ogg",false,0,0,-5,100,false);
+pool.play_stationary_extended("sounds/main/misc/global/switchoff.ogg",false,0,0,-5,100,false);
 speak("playback sounds off");
 pausefeedback=0;
 resumefeedback=0;
@@ -330,7 +354,7 @@ skipfeedback=0;
 }
 else
 {
-pool.play_stationary_extended("sounds/main/misc/switchon.ogg",false,0,0,-5,100,false);
+pool.play_stationary_extended("sounds/main/misc/global/switchon.ogg",false,0,0,-5,100,false);
 speak("playback sounds on");
 pausefeedback=1;
 resumefeedback=1;
@@ -342,7 +366,7 @@ if(key_repeating(KEY_B))
 {
 if(volsound==1 and pansound==1 and pitchsound==1)
 {
-pool.play_stationary_extended("sounds/main/misc/switchoff.ogg",false,0,0,-5,100,false);
+pool.play_stationary_extended("sounds/main/misc/global/switchoff.ogg",false,0,0,-5,100,false);
 speak("adjustment sounds off");
 volsound=0;
 pansound=0;
@@ -350,7 +374,7 @@ pitchsound=0;
 }
 else
 {
-pool.play_stationary_extended("sounds/main/misc/switchon.ogg",false,0,0,-5,100,false);
+pool.play_stationary_extended("sounds/main/misc/global/switchon.ogg",false,0,0,-5,100,false);
 speak("adjustment sounds on");
 volsound=1;
 pansound=1;
@@ -361,14 +385,14 @@ if(key_repeating(KEY_U))
 {
 if(timeadjust==1)
 {
-pool.play_stationary_extended("sounds/main/misc/toggleoff.ogg",false,0,0,-5,100,false);
+pool.play_stationary_extended("sounds/main/misc/global/toggleoff.ogg",false,0,0,-5,100,false);
 speak("timer adjustments off");
 effectstime=500;
 timeadjust=0;
 }
 else
 {
-pool.play_stationary_extended("sounds/main/misc/toggleon.ogg",false,0,0,-5,100,false);
+pool.play_stationary_extended("sounds/main/misc/global/toggleon.ogg",false,0,0,-5,100,false);
 speak("timer adjustments on");
 effectstime=250;
 timeadjust=1;

@@ -4,6 +4,7 @@ int musicslot, switchslot;
 int applock=0, pausefeedback=1, resumefeedback=1, seekfeedback=1, shufflefeedback=1, skipfeedback=1, timeadjust=0, effectstime=500;
 int volsound=1, pansound=1, pitchsound=1;
 int spokenvalues=0, spokenvolume=1, spokenpan=1, spokenpitch=1;
+string musicartist="default";
 string musictype="3dyw";
 string musictype2="music1";
 string playingMusictype=musictype;
