@@ -8,7 +8,7 @@ It is a lean dispatcher: the orientation you need first, plus a trigger for ever
 
 MusicPlayer (the bundle and exe are named `mpl`; the window says "music player") is a small, accessible, audio-only music player for screen-reader users, written in NVGT (an AngelScript engine). No visuals: it speaks and plays everything through sound_pool. It launches straight into playback of a random track from a random album folder, loops it, and runs one key-polling loop that lets the listener shuffle albums and tracks, adjust volume, pan and pitch, seek, pause, toggle reverb, lock the keys, and quit through a confirmation menu. It is offline and single instance. See **[[project_overview]]**.
 
-Current version is in `build/version.txt` (2.6). It is the single version source, mirrored into `src/includes/version.nvgt` at launch; never hand-edit version.nvgt ([[feedback_commits_and_version]]). Player-facing history is `mpl/docks/changelog.txt` ([[project_version_history]], [[feedback_changelog_rules]]).
+Current version is in `build/version.txt` (2.7). It is the single version source, mirrored into `src/includes/version.nvgt` at launch; never hand-edit version.nvgt ([[feedback_commits_and_version]]). Player-facing history is `mpl/docks/changelog.txt` ([[project_version_history]], [[feedback_changelog_rules]]).
 
 This project reuses the dev's StrideRush conventions and much of its ported engine code. StrideRush is the sibling to consult for patterns and for the fuller NVGT rule set; it is read only ([[reference_striderush]]).
 
