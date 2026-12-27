@@ -33,4 +33,4 @@ main/globals/ holds the app state and behavior:
 
 ## menus
 
-main/menus/menu.nvgt: `show_player()`, the main player form (the forms rebuild, [[project_forms_build_plan]]): the audio_form window, the Category tab panel, and the Player tab's keyboard area, the full "Music" library tree (Enter/Space plays the focused track via play_track()), and the "playing" action tree. The Library is a control on the Player tab, not its own tab. The escape exit prompt is embedded in `handle_player_keys()` (music.nvgt), still built on the shared `m` via setupmenu().
+main/menus/menu.nvgt: `show_player()`, the main player form (the forms rebuild, [[project_forms_build_plan]]): the audio_form window, the Category tab panel, and the Player tab's keyboard area and "playing" action tree, plus the Library tab's full "Music" library tree (Enter/Space plays the focused track via play_track()). The escape exit prompt is embedded in `handle_player_keys()` (music.nvgt), still built on the shared `m` via setupmenu().

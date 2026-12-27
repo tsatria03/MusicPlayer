@@ -1,22 +1,23 @@
-/* The main player form (Section 1 and 2 of the forms rebuild). Builds the audio_form window and a Category
-tab panel whose only tab for now is Player. The Player tab holds, in Tab order: the keyboard area (1a) which
-carries all the live keys; then the full "Music" tree (Section 2) of artist/album/track, where Enter or Space
-on a track leaf plays it via play_track() and the tree opens selected on the current track; then a "playing"
-tree (1b) of frequently-used actions (previous, next, shuffle, each expandable to artist/album/track, plus
-play/pause whose label follows the state, and restart), whose leaves call the same act_* helpers the keys
-use, so a leaf and its key behave identically and sound the same. The loop drives the form with monitor();
-while the keyboard area is focused, handle_player_keys() (globals/music.nvgt) reads today's keys. No cancel
-button is created, so the form does not consume Escape and the app's own exit prompt still works. Later tabs
-are added in their own sections. */
+/* The main player form (Sections 1 and 2 of the forms rebuild). Builds the audio_form window and a Category
+tab panel. The Player tab holds, in Tab order, the keyboard area (1a) which carries all the live keys, then a
+"playing" tree (1b) of frequently-used actions (previous, next, shuffle, each expandable to artist/album/track,
+plus play/pause whose label follows the state, and restart), whose leaves call the same act_* helpers the keys
+use, so a leaf and its key behave identically and sound the same. The Library tab holds the full "Music" tree
+(Section 2) of artist/album/track, where Enter or Space on a track leaf plays it via play_track() and the tree
+opens selected on the current track. The loop drives the form with monitor(); while the keyboard area is
+focused, handle_player_keys() (globals/music.nvgt) reads today's keys. No cancel button is created, so the
+form does not consume Escape and the app's own exit prompt still works. Later tabs are added in their own
+sections. */
 void show_player()
 {
 start_playback();
 f.create_window("music player, version "+version);
 int tabs = f.create_tab_panel("Category");
 f.add_list_item(tabs, "Player");
+f.add_list_item(tabs, "Library");
 int kbarea = f.create_keyboard_area("main");
 f.assign_to_tab(kbarea, tabs, 0);
-// The "Music" tree, on the Player tab after the keyboard area (artist > album > track). Track leaves carry "artist|album|file" ids; parents only expand.
+// The "Music" tree on the Library tab (artist > album > track). Track leaves carry "artist|album|file" ids; parents only expand.
 int musictree = f.create_tree_view("Music");
 int cur_track_node = -1;
 string[] libartists = find_directories("sounds/app/music/artists/*");
@@ -41,9 +42,9 @@ if(libartists[la]==artisttype and libalbums[lb]==albumtype and tf==tracktype) cu
 }
 }
 }
-f.assign_to_tab(musictree, tabs, 0);
+f.assign_to_tab(musictree, tabs, 1);
 if(cur_track_node >= 0) f.select_tree_item(musictree, cur_track_node);
-// The "playing" tree, after the Music tree. Leaf ids drive the dispatch below; parents have no id and only expand.
+// The "playing" tree on the Player tab, after the keyboard area. Leaf ids drive the dispatch below; parents have no id and only expand.
 int tree = f.create_tree_view("playing");
 int n_prev = f.add_tree_item(tree, -1, "previous");
 f.add_tree_item(tree, n_prev, "artist", "prev_artist");
