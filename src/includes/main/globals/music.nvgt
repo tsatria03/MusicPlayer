@@ -89,24 +89,11 @@ if (alt_is_down())
 {
     if (key_repeating(KEY_LEFT))
     {
-if(seekfeedback==1) pool.play_stationary_extended("sounds/main/misc/control/rewind.ogg",false,0,0,-5,100,false);
-        if (musicpool.sound_is_playing(musicslot))
-        {
-            float current = musicpool.items[musicslot].handle.position;
-            float newtime = max(0.0f, current - SEEK_AMOUNT);
-            musicpool.items[musicslot].handle.seek(newtime);
-        }
+act_seek_back();
     }
     if (key_repeating(KEY_RIGHT))
     {
-if(seekfeedback==1) pool.play_stationary_extended("sounds/main/misc/control/seek.ogg",false,0,0,-5,100,false);
-        if (musicpool.sound_is_playing(musicslot))
-        {
-            float current = musicpool.items[musicslot].handle.position;
-            float duration = musicpool.items[musicslot].handle.length;
-            float newtime = min(duration, current + SEEK_AMOUNT);
-            musicpool.items[musicslot].handle.seek(newtime);
-        }
+act_seek_forward();
     }
     if (key_repeating(KEY_R))
     {

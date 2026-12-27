@@ -1,7 +1,7 @@
 /* The main player form (Sections 1 and 2 of the forms rebuild). Builds the audio_form window and a Category
 tab panel. The Player tab holds, in Tab order, the keyboard area (1a) which carries all the live keys, then a
 "playing" tree (1b) of frequently-used actions (previous, next, shuffle, each expandable to artist/album/track,
-plus play/pause whose label follows the state, and restart), whose leaves call the same act_* helpers the keys
+plus play/pause whose label follows the state, rewind, restart and fast forward), whose leaves call the same act_* helpers the keys
 use, so a leaf and its key behave identically and sound the same. The Library tab holds the full "Music" tree
 (Section 2) of artist/album/track, where Enter or Space on a track leaf plays it via play_track() and the tree
 opens selected on the current track. The loop drives the form with monitor(); while the keyboard area is
@@ -57,7 +57,9 @@ int n_next = f.add_tree_item(tree, -1, "next");
 f.add_tree_item(tree, n_next, "artist", "next_artist");
 f.add_tree_item(tree, n_next, "album", "next_album");
 f.add_tree_item(tree, n_next, "track", "next_track");
+f.add_tree_item(tree, -1, "rewind", "seek_back");
 f.add_tree_item(tree, -1, "restart", "restart");
+f.add_tree_item(tree, -1, "fast forward", "seek_forward");
 int n_shuffle = f.add_tree_item(tree, -1, "shuffle");
 f.add_tree_item(tree, n_shuffle, "artist", "shuffle_artist");
 f.add_tree_item(tree, n_shuffle, "album", "shuffle_album");
@@ -98,6 +100,8 @@ else if(id == "shuffle_album") act_shuffle_album();
 else if(id == "shuffle_track") act_shuffle_track();
 else if(id == "play_pause") act_play_pause();
 else if(id == "restart") act_restart();
+else if(id == "seek_back") act_seek_back();
+else if(id == "seek_forward") act_seek_forward();
 }
 int mnode = f.get_tree_activated_item(musictree);
 if(mnode >= 0)

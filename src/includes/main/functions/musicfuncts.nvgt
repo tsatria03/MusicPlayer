@@ -234,6 +234,27 @@ void act_restart()
 if(seekfeedback==1) pool.play_stationary_extended("sounds/main/misc/control/rewind.ogg",false,0,0,-5,100,false);
 if(musicpool.sound_is_playing(musicslot)) musicpool.items[musicslot].handle.seek(0.0f);
 }
+void act_seek_back()
+{
+if(seekfeedback==1) pool.play_stationary_extended("sounds/main/misc/control/rewind.ogg",false,0,0,-5,100,false);
+if (musicpool.sound_is_playing(musicslot))
+{
+float current = musicpool.items[musicslot].handle.position;
+float newtime = max(0.0f, current - SEEK_AMOUNT);
+musicpool.items[musicslot].handle.seek(newtime);
+}
+}
+void act_seek_forward()
+{
+if(seekfeedback==1) pool.play_stationary_extended("sounds/main/misc/control/skip.ogg",false,0,0,-5,100,false);
+if (musicpool.sound_is_playing(musicslot))
+{
+float current = musicpool.items[musicslot].handle.position;
+float duration = musicpool.items[musicslot].handle.length;
+float newtime = min(duration, current + SEEK_AMOUNT);
+musicpool.items[musicslot].handle.seek(newtime);
+}
+}
 
 /* Play one specific track chosen from the Library tree (show_player in menus/menu.nvgt): set the
 artist/album/track selection to it and start it looping. */
