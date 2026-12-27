@@ -1,0 +1,64 @@
+/* The main player form (Section 1 of the forms rebuild). Builds the audio_form window and a Category tab
+panel whose only tab for now is Player. The Player tab holds the keyboard area (1a), which carries all the
+live keys, followed by a "playing" tree (1b) of frequently-used actions: previous, next and shuffle, each
+expandable to artist, album and track, plus play/pause (its label follows the state) and restart as
+leaves. Enter on a leaf calls the same act_* helper the keys use, so a leaf and its key behave identically
+and sound the same. The loop drives the form with monitor(); while the keyboard area is focused,
+handle_player_keys() (globals/music.nvgt) reads today's keys. No cancel button is created, so the form does
+not consume Escape and the app's own exit prompt still works. The other tabs are added in later sections. */
+void show_player()
+{
+start_playback();
+f.create_window("music player, version "+version);
+int tabs = f.create_tab_panel("Category");
+f.add_list_item(tabs, "Player");
+int kbarea = f.create_keyboard_area("main");
+f.assign_to_tab(kbarea, tabs, 0);
+// The "playing" tree, after the keyboard area. Leaf ids drive the dispatch below; parents have no id and only expand.
+int tree = f.create_tree_view("playing");
+int n_prev = f.add_tree_item(tree, -1, "previous");
+f.add_tree_item(tree, n_prev, "artist", "prev_artist");
+f.add_tree_item(tree, n_prev, "album", "prev_album");
+f.add_tree_item(tree, n_prev, "track", "prev_track");
+int n_playpause = f.add_tree_item(tree, -1, "pause", "play_pause");
+int n_next = f.add_tree_item(tree, -1, "next");
+f.add_tree_item(tree, n_next, "artist", "next_artist");
+f.add_tree_item(tree, n_next, "album", "next_album");
+f.add_tree_item(tree, n_next, "track", "next_track");
+f.add_tree_item(tree, -1, "restart", "restart");
+int n_shuffle = f.add_tree_item(tree, -1, "shuffle");
+f.add_tree_item(tree, n_shuffle, "artist", "shuffle_artist");
+f.add_tree_item(tree, n_shuffle, "album", "shuffle_album");
+f.add_tree_item(tree, n_shuffle, "track", "shuffle_track");
+f.assign_to_tab(tree, tabs, 0);
+f.focus(kbarea);
+bool last_playing = musicpool.sound_is_playing(musicslot); // the play/pause leaf's label follows the playing state
+while(true)
+{
+wait(5);
+f.monitor();
+if(f.get_current_focus() == kbarea) handle_player_keys();
+int node = f.get_tree_activated_item(tree);
+if(node >= 0)
+{
+string id = f.get_tree_item_id(tree, node);
+if(id == "prev_artist") act_prev_artist();
+else if(id == "prev_album") act_prev_album();
+else if(id == "prev_track") act_prev_track();
+else if(id == "next_artist") act_next_artist();
+else if(id == "next_album") act_next_album();
+else if(id == "next_track") act_next_track();
+else if(id == "shuffle_artist") act_shuffle_artist();
+else if(id == "shuffle_album") act_shuffle_album();
+else if(id == "shuffle_track") act_shuffle_track();
+else if(id == "play_pause") act_play_pause();
+else if(id == "restart") act_restart();
+}
+bool playing_now = musicpool.sound_is_playing(musicslot);
+if(playing_now != last_playing)
+{
+f.set_tree_item_text(tree, n_playpause, playing_now ? "pause" : "play");
+last_playing = playing_now;
+}
+}
+}

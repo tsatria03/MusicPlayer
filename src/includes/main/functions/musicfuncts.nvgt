@@ -165,3 +165,72 @@ musicpool.destroy_sound(musicslot);
 musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/" + tracktype, true);
 musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch);
 }
+
+/* Player actions shared by the keyboard keys (handle_player_keys in music.nvgt) and the Player tab buttons
+(show_player in menus/menu.nvgt), so a key and its button do exactly the same thing and the same feedback
+sound. Each plays its blip (gated by the matching feedback flag) then calls the underlying change, guarded on
+a playing track just as the keys were. */
+void act_prev_artist()
+{
+if(skipfeedback==1) pool.play_stationary("sounds/main/misc/control/choose.ogg",false);
+if(musicpool.sound_is_playing(musicslot)) change_artist(1);
+}
+void act_next_artist()
+{
+if(skipfeedback==1) pool.play_stationary("sounds/main/misc/control/choose.ogg",false);
+if(musicpool.sound_is_playing(musicslot)) change_artist(2);
+}
+void act_prev_album()
+{
+if(skipfeedback==1) pool.play_stationary("sounds/main/misc/control/choose.ogg",false);
+if(musicpool.sound_is_playing(musicslot)) change_album(1);
+}
+void act_next_album()
+{
+if(skipfeedback==1) pool.play_stationary("sounds/main/misc/control/choose.ogg",false);
+if(musicpool.sound_is_playing(musicslot)) change_album(2);
+}
+void act_prev_track()
+{
+if(skipfeedback==1) pool.play_stationary("sounds/main/misc/control/previous.ogg",false);
+if(musicpool.sound_is_playing(musicslot)) shuffle_current(1);
+}
+void act_next_track()
+{
+if(skipfeedback==1) pool.play_stationary("sounds/main/misc/control/next.ogg",false);
+if(musicpool.sound_is_playing(musicslot)) shuffle_current(2);
+}
+void act_shuffle_artist()
+{
+if(shufflefeedback==1) pool.play_stationary("sounds/main/misc/control/shake"+random(1,2)+".ogg",false);
+if(musicpool.sound_is_playing(musicslot)) change_artist(3);
+}
+void act_shuffle_album()
+{
+if(shufflefeedback==1) pool.play_stationary("sounds/main/misc/control/shake"+random(1,2)+".ogg",false);
+if(musicpool.sound_is_playing(musicslot)) change_album(3);
+}
+void act_shuffle_track()
+{
+if(shufflefeedback==1) pool.play_stationary("sounds/main/misc/control/shake"+random(1,2)+".ogg",false);
+if(musicpool.sound_is_playing(musicslot)) shuffle_current(3);
+}
+void act_play_pause()
+{
+if(musicpool.sound_is_playing(musicslot))
+{
+if(pausefeedback==1) pool.play_stationary("sounds/main/misc/control/pause.ogg",false);
+musicpool.pause_sound(musicslot);
+}
+else
+{
+if(resumefeedback==1) pool.play_stationary("sounds/main/misc/control/play.ogg",false);
+musicpool.resume_sound(musicslot);
+musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
+}
+}
+void act_restart()
+{
+if(seekfeedback==1) pool.play_stationary_extended("sounds/main/misc/control/rewind.ogg",false,0,0,-5,100,false);
+if(musicpool.sound_is_playing(musicslot)) musicpool.items[musicslot].handle.seek(0.0f);
+}

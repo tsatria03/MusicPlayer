@@ -5,7 +5,7 @@ metadata:
   type: project
 ---
 
-Status: DRAFT, settling (2026-12-26). Target version 2.8. This is the actionable build plan for the forms rebuild; it supersedes the actionable parts of [[project_forms_exploration_plan]], which stays as background (toolkit survey, the hybrid rationale, the effect_space evaluation). No code yet: the dev commits this plan before any section is built, one go-ahead per section (and per sub-section for 4 and 5), docks last. The dev runs and builds ([[feedback_dev_runs_and_builds]]).
+Status: IN PROGRESS (2026-12-26). Target version 2.8. This is the actionable build plan for the forms rebuild; it supersedes the actionable parts of [[project_forms_exploration_plan]], which stays as background (toolkit survey, the hybrid rationale, the effect_space evaluation). Section 1 (form shell plus Player tab) is built, as 1a then 1b (see below); next is Section 2 (Library). The dev commits each section, one go-ahead per section (and per sub-section for 4 and 5), docks last. The dev runs and builds ([[feedback_dev_runs_and_builds]]).
 
 ## Scope
 Rebuild the keyboard-only app into a non-visual audio_form (screen-reader and keyboard, no visuals or mouse) with five tabs, keeping every current live key working. Hybrid: forms for browsable controls, live hotkeys preserved inside a keyboard-area control. The audio core (sound_pool musicpool/pool/spool, the artist/album/track helpers in musicfuncts, the volume/pan/pitch math) is unchanged; only the control surface is added on top ([[project_code_map]], [[project_audio_model]], [[project_controls]]).
@@ -25,7 +25,7 @@ Rebuild the keyboard-only app into a non-visual audio_form (screen-reader and ke
 5. Preferences: a treebook (the foobar-style nested tree, formtree_book_nested pattern): an outer Sections tree whose nodes reveal per-category pages via assign_to_tree_node. Settings apply instantly. Six categories: General, Audio, Feedback, Playback, Speech, Window. Navigation and per-category controls are detailed in the "Preferences treebook" section below. Sub-sections below.
 
 ## Build sections (6; docks last)
-- Section 1: form shell plus Player tab. Build the audio_form window, the Category tab panel, Tab/Shift+Tab focus cycling, left/right tab switching, and escape handling, then move today's key-polling loop into a keyboard-area control as the Player tab. Milestone: the app behaves exactly as it does now, but inside a form. (This is the exploration plan's stated first increment.)
+- Section 1: form shell plus Player tab. DONE (2026-12-26), built as 1a then 1b. 1a: the audio_form window (global f), the Category tab panel (Player only for now), a keyboard area carrying all the live keys, and Tab/Shift+Tab focus cycling with left/right tab switching; musplay() was split into start_playback() and handle_player_keys(), and the form lives in show_player() (menus/menu.nvgt), called from main() in place of show_window+musplay. 1b: a "playing" tree on the Player tab after the keyboard area, top nodes previous, play/pause (label flips with the state), next, restart, shuffle, with previous/next/shuffle each expanding to artist/album/track; every leaf calls a shared act_* helper (musicfuncts.nvgt) that the keys use too, so a leaf, its key and the former buttons all route through one path with the same feedback sound. The app behaves exactly as before, now inside a form.
 - Section 2: Library tab. The Music tree (artist/album/track), Enter plays, opens on the current track, lazy-loaded per album node.
 - Section 3: Controls tab. Volume/pan/pitch sliders and reset buttons bound to the audio core.
 - Section 4: Effects tab (sub-sections):
@@ -58,7 +58,7 @@ Borrowed settings, translated from StrideRush's settings_menu and FlexRecorder's
 Four todo items are Playback-category settings that land in LATER versions, each adding its row to the Playback page that 2.8 builds: make the seek amount adjustable; start on the last album and track vs random; the track-end choice (repeat/next/random); and remember settings between sessions (which is really the savedata layer from 5b applied to the control and sound state). So 2.8 builds the Preferences home and the Playback category shell; those features fill it in afterward without rework.
 
 ## Open / to confirm when reached
-- Lock and exit under forms: how applock (the central gate) and the Escape exit menu behave once there is form focus and a keyboard area. Confirm when Section 1 is built. ([[project_globals_flags]], [[project_controls]])
+- Lock and exit under forms: RESOLVED in Section 1. The form has no cancel button, so it does not consume Escape; the app's escape exit prompt runs inside handle_player_keys() while the keyboard area is focused. The Y lock works the same way, since handle_player_keys only runs while the keyboard area is focused. ([[project_globals_flags]], [[project_controls]])
 - Effects stacking: DECLINED (single effect only); the tag mechanism would allow it, so a later version could add per-effect enables without redoing 4a.
 
 ## Decisions log
@@ -73,3 +73,4 @@ Four todo items are Playback-category settings that land in LATER versions, each
 - 2026-12-26: the output device is an embedded list on the Audio page (FlexRecorder style), not a button opening a separate chooser (StrideRush style).
 - 2026-12-26: control order within any form tab or page is sliders, lists, checkboxes, buttons ([[feedback_form_control_order]]); no input boxes in this app.
 - 2026-12-26: effect presets are stored at mpl/data/app/effects/<type>/<name>.mpf (.mpf, the dev's extension, not the source's .sif; a default.mpf per type is seeded), saved and loaded via savefuncts.nvgt (currently an empty stub) over savedata.nvgt.
+- 2026-12-26: Section 1 built as 1a (form shell plus the Player keyboard area) then 1b (the Player "playing" tree). 1b first used eleven buttons, then the dev replaced them with the tree (Option A: one tree, previous/next/shuffle expandable plus play/pause and restart as leaves). The act_* helpers in musicfuncts.nvgt are the shared path for the keys and the tree. Final top-node order: previous, play/pause, next, restart, shuffle.

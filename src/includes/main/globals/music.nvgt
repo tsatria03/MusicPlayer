@@ -1,4 +1,6 @@
-void musplay()
+/* Pick a random artist, then a random album within it, then a random track, and start it looping. Called
+once by show_player() (menus/menu.nvgt) before the form loop. Tolerant of empty folders. */
+void start_playback()
 {
 string[] artists = find_directories("sounds/app/music/artists/*");
 if(artists.length()>0) artisttype = artists[random(0, artists.length() - 1)];
@@ -12,9 +14,12 @@ tracktype = strip_directory(tracks[random(0, tracks.length() - 1)]);
 musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/" + tracktype, true);
 musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch);
 }
-while(true)
+}
+/* One frame of the live player keys. show_player() calls this each frame while the Player tab's keyboard
+area is focused, so these keys behave exactly as in the pre-forms app. Y and Escape are read first (they work
+while locked); then applock returns early to skip the rest while the keys are locked. */
+void handle_player_keys()
 {
-wait(5);
 /* Keyboard lock: Y toggles the lock. Y and Escape are both read above the applock gate below, so while
 locked only those two keys work (unlock and the exit prompt) and every other handler is skipped for the
 frame. The lock needs no per-key wiring and leaves the user's preferences untouched. */
@@ -79,7 +84,7 @@ if(key_pressed(KEY_ESCAPE))
 		speak("canceled");
 	}
 }
-if(applock==1) continue;
+if(applock==1) return;
 if (alt_is_down())
 {
     if (key_repeating(KEY_LEFT))
@@ -105,11 +110,7 @@ if(seekfeedback==1) pool.play_stationary_extended("sounds/main/misc/control/seek
     }
     if (key_repeating(KEY_R))
     {
-if(seekfeedback==1) pool.play_stationary_extended("sounds/main/misc/control/rewind.ogg",false,0,0,-5,100,false);
-        if (musicpool.sound_is_playing(musicslot))
-        {
-            musicpool.items[musicslot].handle.seek(0.0f);
-        }
+act_restart();
     }
 if (key_repeating(KEY_L))
 {
@@ -132,55 +133,31 @@ if(shift_is_down() and !control_is_down() and !alt_is_down())
 {
 if(key_repeating(KEY_LEFT))
 {
-if(skipfeedback==1) pool.play_stationary("sounds/main/misc/control/choose.ogg",false);
-if(musicpool.sound_is_playing(musicslot))
-{
-change_album(1);
-}
+act_prev_album();
 }
 if(key_repeating(KEY_RIGHT))
 {
-if(skipfeedback==1) pool.play_stationary("sounds/main/misc/control/choose.ogg",false);
-if(musicpool.sound_is_playing(musicslot))
-{
-change_album(2);
-}
+act_next_album();
 }
 }
 if(control_is_down() and !shift_is_down() and !alt_is_down())
 {
 if(key_repeating(KEY_LEFT))
 {
-if(skipfeedback==1) pool.play_stationary("sounds/main/misc/control/previous.ogg",false);
-if(musicpool.sound_is_playing(musicslot))
-{
-shuffle_current(1);
-}
+act_prev_track();
 }
 if(key_repeating(KEY_RIGHT))
 {
-if(skipfeedback==1) pool.play_stationary("sounds/main/misc/control/next.ogg",false);
-if(musicpool.sound_is_playing(musicslot))
-{
-shuffle_current(2);
-}
+act_next_track();
 }
 }
 if(key_repeating(KEY_LEFT) and !alt_is_down() and !control_is_down() and !shift_is_down())
 {
-if(skipfeedback==1) pool.play_stationary("sounds/main/misc/control/choose.ogg",false);
-if(musicpool.sound_is_playing(musicslot))
-{
-change_artist(1);
-}
+act_prev_artist();
 }
 if(key_repeating(KEY_RIGHT) and !alt_is_down() and !control_is_down() and !shift_is_down())
 {
-if(skipfeedback==1) pool.play_stationary("sounds/main/misc/control/choose.ogg",false);
-if(musicpool.sound_is_playing(musicslot))
-{
-change_artist(2);
-}
+act_next_artist();
 }
 if(key_repeating(KEY_UP) and !control_is_down() and !shift_is_down() and effectstime!=500)
 {
@@ -337,50 +314,19 @@ speak(albumtype);
 }
 if(key_repeating(KEY_G))
 {
-if(shufflefeedback==1)
-{
-pool.play_stationary("sounds/main/misc/control/shake"+random(1,2)+".ogg",false);
-}
-if(musicpool.sound_is_playing(musicslot))
-{
-shuffle_current(3);
-}
+act_shuffle_track();
 }
 if(key_repeating(KEY_R) and !alt_is_down())
 {
-if(shufflefeedback==1)
-{
-pool.play_stationary("sounds/main/misc/control/shake"+random(1,2)+".ogg",false);
-}
-if(musicpool.sound_is_playing(musicslot))
-{
-change_album(3);
-}
+act_shuffle_album();
 }
 if(key_repeating(KEY_O))
 {
-if(shufflefeedback==1)
-{
-pool.play_stationary("sounds/main/misc/control/shake"+random(1,2)+".ogg",false);
-}
-if(musicpool.sound_is_playing(musicslot))
-{
-change_artist(3);
-}
+act_shuffle_artist();
 }
 if(key_repeating(KEY_SPACE))
 {
-if(musicpool.sound_is_playing(musicslot))
-{
-if(pausefeedback==1)  pool.play_stationary("sounds/main/misc/control/pause.ogg",false);
-musicpool.pause_sound(musicslot);
-}
-else
-{
-if(resumefeedback==1)  pool.play_stationary("sounds/main/misc/control/play.ogg",false);
-musicpool.resume_sound(musicslot);
-musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
-}
+act_play_pause();
 }
 if(key_repeating(KEY_BACKSLASH))
 {
@@ -452,7 +398,6 @@ pool.play_stationary_extended("sounds/main/misc/global/toggleon.ogg",false,0,0,-
 speak("timer adjustments on");
 effectstime=250;
 timeadjust=1;
-}
 }
 }
 }

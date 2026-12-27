@@ -9,7 +9,7 @@ All code is under src/. The runtime reads assets from mpl/ ([[project_launcher_a
 
 ## Entry and include chain
 
-- src/mpl.nvgt: `void main()`. Initializes the reverb and sound pools, shows the window, guards against a second instance, then calls `musplay()`.
+- src/mpl.nvgt: `void main()`. Sets the pitch limits, initializes the sound pools, guards against a second instance, then calls `show_player()` (menus/menu.nvgt), which creates the form window.
 - src/includes/includes.nvgt: the one include the entry pulls in. It includes version.nvgt, then glob-includes main/deps/*, main/functions/*, main/globals/*, main/menus/* (a glob only reaches files directly in that folder). It also defines the typedefs `usmall` (uint8) and `small` (int8).
 - src/includes/version.nvgt: `string version`, the single version value, generated from build/version.txt and never hand-edited ([[feedback_commits_and_version]]).
 
@@ -21,17 +21,16 @@ main/deps/ holds NVGT/BGT library files copied in largely unmodified: bgt_compat
 
 main/functions/ holds two helper files, both pulled in by the glob; all game-coupled so they only compile inside the app:
 - extrafuncts.nvgt: general helpers `alt_is_down`/`control_is_down`/`shift_is_down`, `clamp`, `min`, `max` (these three are game-defined, not engine built-ins), `format_time` (ms to M:SS), `strip_extension`, `strip_directory`.
-- musicfuncts.nvgt: the library navigation helpers `get_new_album` and `get_new_track` (directional cycle over the library, direction 1 prev, 2 next, 3 random). Split out of extrafuncts by the dev on 2026-12-25 (commit e46b382); `find_sound` was removed in the same change.
+- musicfuncts.nvgt: the library helpers over sounds/app/music/artists ([[project_sound_layout]]). `get_new_artist`/`get_new_album`/`get_new_track` (directional cycle, 1 prev, 2 next, 3 random re-roll); `shuffle_current`/`change_album`/`change_artist` (destroy the current sound and play a new track/album/artist); and the `act_*` player-action helpers (prev/next/shuffle for artist/album/track, play/pause, restart) that play the feedback blip then call the change, shared by the keyboard keys and the Player tab's "playing" tree ([[project_controls]], [[project_forms_build_plan]]).
 
 ## globals
 
 main/globals/ holds the app state and behavior:
-- dec.nvgt: every global, including the many int toggle flags and the lock state ([[project_globals_flags.md]] / [[project_globals_flags]]), the `musicvolume`/`musicpan`/`musicpitch` values, the pools (`musicpool`, `pool`, `spool`), `effectstimer`, and the shared menu `m`.
+- dec.nvgt: every global, including the int toggle flags and the lock state ([[project_globals_flags]]), the `musicvolume`/`musicpan`/`musicpitch` values, the `artisttype`/`albumtype`/`tracktype` selection, the pools (`musicpool`, `pool`, `spool`), `effectstimer`, the shared menu `m`, the `audio_form f` (the forms rebuild's window), and `savedata st` with `preffsdir` for persistence.
 - decpool.nvgt: `initialize_sound_pools()` gives musicpool and pool a mixer.
-- music.nvgt: `musplay()`, the one big key-polling run loop and all playback/shuffle control ([[project_controls]]).
-- effects.nvgt: the volume, pan and pitch scroll/step/reset functions, with the semitone pitch math ([[project_audio_model]]).
-- reverb_space.nvgt: the `reverb_effect` class and the freeverb mixer wiring ([[project_audio_model]]).
+- music.nvgt: `start_playback()` (pick a random artist/album/track and play) and `handle_player_keys()` (one frame of the live keys, including the embedded escape exit prompt); both are called by `show_player()`. This was the old `musplay()` loop, split for the forms rebuild ([[project_controls]], [[project_forms_build_plan]]).
+- controls.nvgt: the volume, pan and pitch scroll/step/reset functions, with the semitone pitch math ([[project_audio_model]]). Renamed from the old effects.nvgt. (The reverb_space.nvgt reverb was removed in 2.7; DSP effects return as a new globals/effects.nvgt in the forms rebuild's Section 4, [[project_forms_build_plan]].)
 
 ## menus
 
-main/menus/menu.nvgt: `exitmenu()`, the escape confirmation built on the shared `m` via setupmenu().
+main/menus/menu.nvgt: `show_player()`, the main player form (the forms rebuild, [[project_forms_build_plan]]): the audio_form window, the Category tab panel, and the Player tab's keyboard area and "playing" action tree. The escape exit prompt is embedded in `handle_player_keys()` (music.nvgt), still built on the shared `m` via setupmenu().
