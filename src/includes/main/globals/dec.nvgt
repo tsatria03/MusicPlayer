@@ -4,7 +4,7 @@ float abloopstart=-1, abloopend=-1; // A-to-B loop points in milliseconds, -1 wh
 int abloopactive=0; // 1 while the A-to-B loop is running
 double musicvolume=0, musicpan=0, musicpitch=100;
 int musicslot, switchslot;
-int applock=0, pausefeedback=1, resumefeedback=1, seekfeedback=1, shufflefeedback=1, skipfeedback=1, timeadjust=0, adjusttime=500;
+int applock=0, pausefeedback=1, resumefeedback=1, seekfeedback=1, shufflefeedback=1, skipfeedback=1, adjusttime=250;
 int volsound=1, pansound=1, pitchsound=1;
 int spokenvalues=0, spokenvolume=1, spokenpan=1, spokenpitch=1;
 int askonquit=1;

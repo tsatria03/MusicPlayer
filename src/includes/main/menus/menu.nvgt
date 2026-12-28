@@ -136,9 +136,14 @@ int last_preset_pos = -1; // forces the first loop iteration to load the selecte
 prefs.create_window(); // activate the subform silently; it owns no window, it renders inside f on the Preferences tab
 int sectree = prefs.create_tree_view("Sections");
 int gennode = prefs.add_tree_item(sectree, -1, "General");
-// Adjustment timer on/off (2.9): the same timeadjust toggle as the U key, two-way synced below. Checked = on (interval 250 ms), unchecked = off (500 ms). Default off (timeadjust is 0 at startup). Placed first in General at the dev's request.
-int timercheck = prefs.create_checkbox("Enable the adjustment timer", timeadjust==1);
-prefs.assign_to_tree_node(timercheck, sectree, gennode);
+// Adjustment timer speed (2.9): a list of the ten 50-500 ms intervals, two-way synced with the Up/Down keys and persisted. The adjustment timer has no on/off any more (the U toggle was removed); it is always on at this speed, default 250. A list sits first in General per the control order.
+int[] speedvals = {50,100,150,200,250,300,350,400,450,500}; // ms; must match the Up/Down step range in handle_player_keys (globals/music.nvgt)
+int speedlist = prefs.create_list("Adjustment timer speed");
+for(uint pv=0; pv<speedvals.length(); pv++) prefs.add_list_item(speedlist, ""+speedvals[pv]+" milliseconds");
+int speedidx = 4; // default 250 ms; corrected to the current adjusttime (readpreffs ran first, honoring a saved value)
+for(uint pv=0; pv<speedvals.length(); pv++) { if(speedvals[pv]==adjusttime) { speedidx = pv; break; } }
+prefs.set_list_position(speedlist, speedidx, false);
+prefs.assign_to_tree_node(speedlist, sectree, gennode);
 int askcheck = prefs.create_checkbox("Ask to quit the app when pressing escape", askonquit==1);
 prefs.assign_to_tree_node(askcheck, sectree, gennode); // the General page shows only while the General node is selected
 int pauseesccheck = prefs.create_checkbox("Pause the music when pressing escape", pauseonescape==1);
@@ -197,8 +202,8 @@ bool last_playing = musicpool.sound_is_playing(musicslot); // the play/pause lea
 int last_adj = volsound, last_play = pausefeedback, last_shuf = shufflefeedback;
 // Seek-amount list shadows: the same change-detection, between the list and SEEK_AMOUNT (which the Shift+number keys also set).
 int last_seekpos = seekidx; float last_seek = SEEK_AMOUNT;
-// Adjustment-timer checkbox shadow: change-detection two-way sync with the U key (which also sets timeadjust).
-int last_timeadjust = timeadjust;
+// Adjustment-timer speed shadows: change-detection two-way sync between the General list and adjusttime (which the Up/Down keys also set).
+int last_speedpos = speedidx; int last_speed = adjusttime;
 while(true)
 {
 wait(5);
@@ -390,12 +395,11 @@ value; otherwise if SEEK_AMOUNT moved (a key), snap the list to it. */
 int seekpos = prefs.get_list_position(seeklist);
 if(seekpos >= 0 and seekpos != last_seekpos) { SEEK_AMOUNT = seekvals[seekpos]; last_seekpos = seekpos; last_seek = SEEK_AMOUNT; }
 else if(SEEK_AMOUNT != last_seek) { last_seek = SEEK_AMOUNT; for(uint sv=0; sv<seekvals.length(); sv++) { if(seekvals[sv]==int(SEEK_AMOUNT)) { prefs.set_list_position(seeklist, sv, false); last_seekpos = sv; break; } } }
-/* Adjustment-timer checkbox, two-way synced with the U key. If the checkbox moved, the user toggled it: set
-timeadjust and the matching interval (250 on / 500 off), as the U key does. Otherwise if the U key moved
-timeadjust, update the checkbox mark. */
-int ta_cb = prefs.is_checked(timercheck) ? 1 : 0;
-if(ta_cb != last_timeadjust) { timeadjust = ta_cb; adjusttime = (ta_cb==1) ? 250 : 500; last_timeadjust = ta_cb; }
-else if(timeadjust != last_timeadjust) { last_timeadjust = timeadjust; prefs.set_checkbox_mark(timercheck, timeadjust==1); }
+/* Adjustment-timer speed list, two-way synced with the Up/Down keys. If the list moved, the user picked a
+value; otherwise if adjusttime moved (an arrow key), snap the list to it. */
+int speedpos = prefs.get_list_position(speedlist);
+if(speedpos >= 0 and speedpos != last_speedpos) { adjusttime = speedvals[speedpos]; last_speedpos = speedpos; last_speed = adjusttime; }
+else if(adjusttime != last_speed) { last_speed = adjusttime; for(uint pv=0; pv<speedvals.length(); pv++) { if(speedvals[pv]==adjusttime) { prefs.set_list_position(speedlist, pv, false); last_speedpos = pv; break; } } }
 // Audio: switch the output device when the list selection changes; follow the master volume slider (but don't fight an active unfocus-mute).
 int dp = prefs.get_list_position(devlist);
 if(dp >= 0 and (dp+1) != sound_output_device)
