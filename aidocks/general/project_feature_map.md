@@ -31,7 +31,7 @@ Since 2.8 the app is a non-visual audio_form (screen reader plus keyboard, no vi
 - Per-type presets, saved/loaded/renamed/deleted as plain key=value .mpf files, via a preset list and Save/Rename/Delete buttons ([[project_forms_build_plan]] Section 4c).
 
 ## Preferences (Preferences tab: apply live, persisted by one Save settings button)
-- General: ask to quit on escape (off makes escape quit straight away).
+- General: ask to quit on escape (off makes escape quit straight away); pause the music when pressing escape (on by default; pauses the music while the exit prompt is open, off leaves it playing; only relevant while ask-to-quit is on). Added 2026-12-28.
 - Audio: master output volume (separate from the music volume), output device.
 - Feedback (2.9): three checkboxes, Adjustment / Playback / Shuffle sounds, two-way synced with the B/X/backslash keys (same flags), persisted on Save.
 - Playback (2.9): seek amount, a list of the nine 1-90 s jump sizes, two-way synced with the Shift+number keys (same SEEK_AMOUNT), persisted on Save. Only the seek amount is built so far.
