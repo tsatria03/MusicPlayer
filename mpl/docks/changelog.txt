@@ -1,4 +1,5 @@
 New in 2.9.
+Added a setting to pause the music when pressing escape, so you can choose whether the music pauses while the exit prompt is open or keeps playing. It's in the general category of the preferences tab, and is on by default, the way the app has already behaved in the passt.
 Made it so the adjustment wait timer is now called the adjustment timer. The app now says adjustment timer on or off when you toggle it with the letter U, and announces the adjustment timer value when you press M.
 Added a Playback category to the Preferences tab. Its seek amount setting lists the same nine jump sizes as the Shift plus number keys, from 1 to 90 seconds, and your choice is now kept with the Save settings button.
 Added a Feedback category to the Preferences tab, where you can turn the adjustment, playback and shuffle sounds on or off. These match the B, X and backslash keys, and your choices are kept with the Save settings button.
