@@ -16,13 +16,13 @@ First is the keyboard area, which keeps every live key described under "Keyboard
 
 Second is a list called "playing," a set of the most common actions you can arrow through and run with enter instead of remembering a key:
 
-an A B loop section, with set A loop, set B loop, lengthen loop, shorten loop and clear AB loop, for the loop feature covered under "A-to-B loop" in the keyboard commands below.
 previous, which opens into artist, album and track, to step back by that amount.
 play or pause, whose label follows what the music is doing.
 next, which also opens into artist, album and track.
 rewind, to seek backward in the track.
 restart, to start the current track over.
 fast forward, to seek forward in the track.
+an A B loop section, with set A loop, set B loop, lengthen loop, shorten loop and clear AB loop, for the loop feature covered under "A-to-B loop" in the keyboard commands below.
 shuffle, which opens into artist, album and track, to jump to a random one.
 
 Library tab
@@ -101,10 +101,10 @@ N: announce the current pan.
 
 Pitch:
 
-I: increase the pitch by 1 semitone, held to repeat.
-K: decrease the pitch by 1 semitone, held to repeat.
-J: increase the pitch by 5 semitones.
-F: decrease the pitch by 5 semitones.
+I: increase the pitch by 0.1 semitone, held to repeat.
+K: decrease the pitch by 0.1 semitone, held to repeat.
+J: increase the pitch by 1 semitone.
+F: decrease the pitch by 1 semitone.
 T: reset the pitch to its default.
 H: announce the current pitch.
 

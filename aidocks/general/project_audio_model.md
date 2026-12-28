@@ -1,6 +1,6 @@
 ---
 name: project_audio_model
-description: The three sound_pools (musicpool, feedbackpool, spool), the mixer-per-pool reverb wiring (freeverb via set_fx), the volume/pan/pitch value ranges and the semitone pitch math, and the fade-on-exit
+description: The three sound_pools (musicpool, feedbackpool, spool), the mixer-per-pool DSP effects (set_fx via globals/effects.nvgt), the volume/pan/pitch value ranges and the semitone pitch math, and the fade-on-exit
 metadata:
   type: project
 ---
@@ -12,11 +12,11 @@ All audio goes through sound_pool (deps/sound_pool.nvgt). Three pools are declar
 
 ## Pools and mixers
 
-`initialize_sound_pools()` (decpool.nvgt) gives musicpool and pool each a `mixer()`. spool gets none, so menu sounds stay dry. `initialize_reverb_pools()` (reverb_space.nvgt) also fills a module-global `pools = {musicpool, pool}` that the reverb loop drives. Both run at startup in main() before `musplay()`.
+`initialize_sound_pools()` (decpool.nvgt) gives musicpool and feedbackpool each a `mixer()`; spool gets none, so menu sounds stay dry. The effects system (globals/effects.nvgt) sets the FX on those two mixers. initialize_sound_pools runs at startup in main(), which then calls `show_player()` (menus/menu.nvgt). The old `initialize_reverb_pools()` and the single `musplay()` loop are gone, replaced in the forms rebuild by show_player() plus start_playback()/handle_player_keys() ([[project_code_map]]).
 
-## Reverb
+## Effects
 
-SUPERSEDED (reverb_space.nvgt was removed in 2.7; DSP effects now live in globals/effects.nvgt and the Effects tab, see [[project_forms_build_plan]] Section 4, with the master toggle on Alt+E): reverb_space.nvgt held a `reverb_effect` class (dry, wet, room size, damping, width, plus a random id token) and an array `reverb_effects`. `create_reverb_effect(...)` pushes one and sets every pool's mixer FX to a freeverb string `"$<id>:freeverb:<dry>:<wet>:<size>:<damp>:<width>"`. `destroy_all_reverb_effects()` sets the FX back to "$" (clear) and empties the array. `revfxloop()` runs every frame in the loop to keep the applied effect in sync. Alt+E toggles reverb on and off with default values from dec.nvgt (revdry/revwet 1.0, revsize/revdamp 0.5, revwidth 1.0; reverid is a random token).
+One DSP effect at a time runs on both the musicpool and feedbackpool mixers, driven by globals/effects.nvgt (Section 4 of the forms rebuild, [[project_forms_build_plan]]). `effectsenabled` (the Alt+E master toggle) plus `current_tag`/`current_fx` hold the state; `apply_music_fx()` is self-healing: for each of the eight fx tags it sets the active tag's fx string on both mixers when enabled, and clears every other tag, so switching type or turning effects off never leaves a stale effect. The eight types (echo/echo4, reverb/freeverb, lowpass, highpass, chorus, distortion, phaser, flanger) and their parameter defaults live in effects.nvgt and the Effects tab; per-type presets persist as plain .mpf files ([[project_forms_build_plan]] Section 4c). The old reverb_space.nvgt (a reverb_effect class and a per-frame revfxloop driving a freeverb string) was removed in 2.7; the Effects tab replaced it, and reverb is now just one of the eight types.
 
 ## Value ranges and math (controls.nvgt)
 
