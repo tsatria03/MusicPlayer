@@ -1,11 +1,11 @@
 ---
 name: project_feature_map
-description: What MusicPlayer does today, read from the code as of version 2.8 (the forms rebuild plus the A-to-B loop); the behavior, not the readme's wording
+description: What MusicPlayer does today, read from the code as of version 2.9 (the 2.8 forms rebuild and A-to-B loop, plus the 2.9 Feedback preferences category); the behavior, not the readme's wording
 metadata:
   type: project
 ---
 
-Compiled from the source, current to version 2.8. Key bindings and gating flags are in [[project_controls]]; value ranges and pitch math in [[project_audio_model]]; the form structure in [[project_code_map]] and [[project_forms_build_plan]]. Update this whenever a feature is added or changed ([[feedback_keep_readme_in_sync]]).
+Compiled from the source, current to version 2.9. Key bindings and gating flags are in [[project_controls]]; value ranges and pitch math in [[project_audio_model]]; the form structure in [[project_code_map]] and [[project_forms_build_plan]]. Update this whenever a feature is added or changed ([[feedback_keep_readme_in_sync]]).
 
 ## Shape
 Since 2.8 the app is a non-visual audio_form (screen reader plus keyboard, no visuals), built in show_player() (menus/menu.nvgt). A Category tab panel holds five tabs: Player, Library, Controls, Effects, Preferences. Left/right switch tabs; Tab and Shift+Tab move between a tab's controls. The Player tab holds a keyboard area carrying all the live keys below, plus a "playing" action tree (previous, play/pause, next, rewind, restart, fast forward, the A B loop node, then shuffle) whose leaves run the same act_* helpers the keys do.
@@ -33,12 +33,13 @@ Since 2.8 the app is a non-visual audio_form (screen reader plus keyboard, no vi
 ## Preferences (Preferences tab: apply live, persisted by one Save settings button)
 - General: ask to quit on escape (off makes escape quit straight away).
 - Audio: master output volume (separate from the music volume), output device.
+- Feedback (2.9): three checkboxes, Adjustment / Playback / Shuffle sounds, two-way synced with the B/X/backslash keys (same flags), persisted on Save.
 - Speech: configure and preview the text-to-speech voice.
 - Window: mute audio, mute speech, pause music, each when the window is unfocused.
-The Feedback and Playback categories, plus a few more General/Audio/Speech toggles, are planned for 2.9 ([[project_roadmap]]).
+The Playback category, plus a few more General/Audio/Speech toggles, is still planned for a later 2.9 entry ([[project_roadmap]]).
 
 ## Feedback, announcements, timing
-- Feedback sound toggles: B adjustment sounds, X playback sounds, Backslash shuffle sounds.
+- Feedback sound toggles: B adjustment sounds, X playback sounds (pause, resume, seek, skip), Backslash shuffle sounds. The same three groups are the Preferences Feedback category checkboxes, two-way synced (2.9).
 - Spoken numeric feedback is off by default (spokenvalues); the V/N/H labelled readouts always work. Slash/Semicolon/Apostrophe speak the artist/track/album, one name each.
 - Adjustment wait timer: U toggles it (250 ms on, 500 ms off), Up/Down change it by 50 ms, M speaks it; it paces the held scroll adjustments.
 

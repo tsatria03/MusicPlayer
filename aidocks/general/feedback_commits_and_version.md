@@ -18,5 +18,7 @@ build/version.txt is the single source of truth for the version. src/includes/ve
 - Write the message in the dev's style: a short sentence-case summary, or a feature's changelog line.
 - A Co-Authored-By line is allowed when this environment's attribution reminder provides one; it is allowed, not required, and never rewrite old commits to add one.
 - The working branch is main. Do not commit the gitignored music library or the local DLLs ([[project_build_pipeline]]).
+- When the uncommitted changes exceed 10 files, ask the dev whether they want the commit split before committing, and offer a grouping (dev, 2026-12-28). A natural split: feature code plus the version bump; the release pipeline (build/); the Claude docks (CLAUDE.md plus aidocks). The dev's seen groupings and summaries: "Major preference tab enhancements." (feature), "Major build enhancements." (build/pipeline), "Major dock enhancements." (the Claude docks).
+- Never commit the player docks (mpl/docks: changelog.txt, readme.txt, todo list.txt); the dev always commits those themselves (dev, 2026-12-28). Claude edits them as normal, then leaves them out of its commits for the dev to handle.
 
 Confirm with the dev how they tag and release MusicPlayer before assuming the sibling project's tag/release scheme applies.

@@ -3,7 +3,7 @@
 The [[name]] links across these memories resolve to aidocks/general/<name>.md or aidocks/plans/<name>.md. Add a one-line pointer here for every new memory. "Memory" always means this aidocks/ folder ([[feedback_memory_folder_layout]]).
 
 ## Project
-- [Overview](general/project_overview.md) — accessible, audio-only music player in legacy NVGT; code in src/, assets in mpl/, launched by mpl/mpl.py against C:\nvgt; offline, single instance; a five-tab audio_form since the 2.8 forms rebuild; version 2.8; aidocks created 2026-12-25
+- [Overview](general/project_overview.md) — accessible, audio-only music player in legacy NVGT; code in src/, assets in mpl/, launched by mpl/mpl.py against C:\nvgt; offline, single instance; a five-tab audio_form since the 2.8 forms rebuild; version 2.9; aidocks created 2026-12-25
 - [Code map](general/project_code_map.md) — entry mpl.nvgt, the includes.nvgt glob chain, deps (ported engine, incl. virtual_dialogs) vs functions (extrafuncts, savefuncts, musicfuncts) vs globals (dec, decpool, music, controls, effects, focus) vs menus
 - [Launcher and the cwd trick](general/project_launcher_and_cwd.md) — mpl.py runs src with cwd=mpl/ so data paths resolve under mpl/ and #include under src/; syncs version.txt into version.nvgt; captures compile errors to mpl/errors.txt
 - [Audio model](general/project_audio_model.md) — three pools (musicpool, feedbackpool, spool), mixer-per-pool DSP effects (effects.nvgt), volume/pan/pitch ranges and the semitone pitch math, fade-out on exit
@@ -11,9 +11,9 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Globals and flags](general/project_globals_flags.md) — dec.nvgt state, the int-as-boolean toggle flags, and how the Y lock flips them all (so a new control is a two-place edit)
 - [Sound layout](general/project_sound_layout.md) — mpl/sounds/app/music/artists/<artist>/<album>/music*.ext is the gitignored, unshipped user library; sounds/main/ui and misc are the shipped UI/feedback sounds; natural-number track sort
 - [Build pipeline](general/project_build_pipeline.md) — build/ tools (tools.py/.bat/.ini, site_updater.ps1, version.txt), app MusicPlayer, password TrackPlayer, portable 7z, assets shipped loose with an empty music folder; releases/, lib/ and music gitignored
-- [Version history](general/project_version_history.md) — the 1.0 to 2.8 arc; mpl/docks/changelog.txt is the player-facing source of truth; read it before changing a feature
-- [Feature map](general/project_feature_map.md) — what the app does today, at 2.8 (the five tabs, playback and the A-to-B loop, artist/album/track navigation, volume/pan/pitch, effects, preferences, feedback toggles, announcements, lock, exit)
-- [Roadmap](general/project_roadmap.md) — A-to-B loop shipped in 2.8; the remaining deferred settings (Feedback and Playback categories, plus General/Audio/Speech leftovers) batched for a settings-focused 2.9 (dev, 2026-12-27, tentative)
+- [Version history](general/project_version_history.md) — the 1.0 to 2.9 arc; mpl/docks/changelog.txt is the player-facing source of truth; read it before changing a feature
+- [Feature map](general/project_feature_map.md) — what the app does today, at 2.9 (the five tabs, playback and the A-to-B loop, artist/album/track navigation, volume/pan/pitch, effects, preferences incl. the 2.9 Feedback category, feedback toggles, announcements, lock, exit)
+- [Roadmap](general/project_roadmap.md) — A-to-B loop shipped in 2.8; 2.9 open, the Feedback category built; the rest of the deferred settings (Playback category, plus General/Audio/Speech leftovers) still to build (dev, 2026-12-28)
 - [Declined suggestions](general/project_declined_suggestions.md) — feature ideas Claude offered that the dev chose not to take (sleep timer, independent speed/tempo, type-to-find search); do not re-suggest unless the dev raises them
 
 ## Reference

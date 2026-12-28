@@ -1,13 +1,13 @@
 ---
 name: project_version_history
-description: MusicPlayer's version history lives in mpl/docks/changelog.txt (the player-facing source of truth), newest block on top, 1.0 through the current 2.8; this memory summarizes the arc and points at the changelog
+description: MusicPlayer's version history lives in mpl/docks/changelog.txt (the player-facing source of truth), newest block on top, 1.0 through the current 2.9; this memory summarizes the arc and points at the changelog
 metadata:
   type: project
 ---
 
 The authoritative, player-facing history is mpl/docks/changelog.txt. Read it before changing an existing feature, to see what was decided. Do not duplicate every entry here; this memory is the map. The changelog format (New in X. headers, newest on top, the Added / Made it so ... now / Fixed a bug where / Removed openings, a version-bump per block) is covered in [[feedback_changelog_rules]].
 
-Current version: 2.8 (build/version.txt), closed at its 10-entry cap: the forms rebuild, the A-to-B loop, the Shift-plus-number seek amount, and the docs updates. 2.7 is closed at its 10 entries. The next change starts a 2.9 block and a version.txt bump ([[feedback_commits_and_version]]).
+Current version: 2.9 (build/version.txt), block open with its first entry, the Feedback preferences category. 2.8 is closed at its 10-entry cap (the forms rebuild, the A-to-B loop, the Shift-plus-number seek amount, and the docs updates). 2.7 is closed at its 10 entries. The full 2.9 arc entry below is written when the block closes, per the refresh note in this file.
 
 ## The arc, oldest to newest
 

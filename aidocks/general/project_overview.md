@@ -13,7 +13,7 @@ Layout and the moving parts:
 - Code only in src/ (entry src/mpl.nvgt, includes under src/includes/), see [[project_code_map]].
 - Runtime assets in mpl/ (sounds/, docks/, lib/), read with cwd set to mpl/, see [[project_launcher_and_cwd]].
 - The music library lives in mpl/sounds/app/music/artists/<artist>/<album>/ and is gitignored and not shipped, see [[project_sound_layout]].
-- Version is build/version.txt (currently 2.8), mirrored into src/includes/version.nvgt at launch, see [[project_build_pipeline]] and [[feedback_commits_and_version]].
+- Version is build/version.txt (currently 2.9), mirrored into src/includes/version.nvgt at launch, see [[project_build_pipeline]] and [[feedback_commits_and_version]].
 - Player-facing docs (changelog.txt, readme.txt, todo list.txt) live in mpl/docks/ and ship as plain text files. The app has NO in-app dock viewer, so they are read outside the app (in a text editor); editing them changes nothing to launch or view in the program and never needs a relaunch. Player-facing history is mpl/docks/changelog.txt, see [[project_version_history]] and [[feedback_changelog_rules]].
 
 This project reuses the dev's StrideRush conventions and much of its ported engine code; StrideRush is the sibling to consult, see [[reference_striderush]]. The aidocks memory folder and this index were created on 2026-12-25 ([[feedback_memory_folder_layout]]).
