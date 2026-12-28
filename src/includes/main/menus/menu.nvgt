@@ -137,7 +137,9 @@ prefs.create_window(); // activate the subform silently; it owns no window, it r
 int sectree = prefs.create_tree_view("Sections");
 int gennode = prefs.add_tree_item(sectree, -1, "General");
 int askcheck = prefs.create_checkbox("Ask to quit the app when pressing escape", askonquit==1);
-prefs.assign_to_tree_node(askcheck, sectree, gennode); // the General page shows only while the General node is selected
+prefs.assign_to_tree_node(askcheck, sectree, gennode);
+int pauseesccheck = prefs.create_checkbox("Pause the music when pressing escape", pauseonescape==1);
+prefs.assign_to_tree_node(pauseesccheck, sectree, gennode); // the General page shows only while the General node is selected
 // Audio category: the output device list then the master volume slider (list before slider). Placed after General for the order General, Audio, Speech, Window.
 int audionode = prefs.add_tree_item(sectree, -1, "Audio");
 string[] devices = get_sound_output_devices(); // index 0 is a pseudo-entry, not a real device; real devices are 1..n, matching sound_output_device
@@ -358,6 +360,7 @@ else speak("Failed to delete the preset.");
 focus_check();
 // Preferences apply live so they can be tried out, but persist only via the Save settings button. Mirror each checkbox into its flag every frame so the effect is immediate.
 askonquit = prefs.is_checked(askcheck) ? 1 : 0;
+pauseonescape = prefs.is_checked(pauseesccheck) ? 1 : 0;
 muteaudiounfocused = prefs.is_checked(muteaudiocheck) ? 1 : 0;
 mutespeechunfocused = prefs.is_checked(mutespeechcheck) ? 1 : 0;
 pausemusicunfocused = prefs.is_checked(pausecheck) ? 1 : 0;

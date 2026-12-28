@@ -48,8 +48,8 @@ if(key_pressed(KEY_ESCAPE))
 		else wait(1000); // no music playing: let the exit sound be heard before quitting
 		exit();
 	}
-	bool was_playing = musicpool.sound_is_playing(musicslot); // pause the music while the prompt is up, no feedback sound
-	if (was_playing) musicpool.pause_sound(musicslot);
+	bool paused_for_prompt = (pauseonescape==1 and musicpool.sound_is_playing(musicslot)); // pause the music while the prompt is up, only when the General "pause on escape" preference is on
+	if (paused_for_prompt) musicpool.pause_sound(musicslot);
 	setupmenu();
 	m.focus_first_item = true;
 	m.automatic_intro = false; // we play the open sound and speak the prompt ourselves below
@@ -71,7 +71,7 @@ if(key_pressed(KEY_ESCAPE))
 	}
 	if (m.selected_item == 1) // yes
 	{
-		if (was_playing) // resume first so the exit fade has a playing sound to fade out
+		if (paused_for_prompt) // resume first so the exit fade has a playing sound to fade out
 		{
 			musicpool.resume_sound(musicslot);
 			musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
@@ -84,7 +84,7 @@ if(key_pressed(KEY_ESCAPE))
 	}
 	else // no, or escape
 	{
-		if (was_playing) // resume the music we paused, no feedback sound
+		if (paused_for_prompt) // resume the music we paused, no feedback sound
 		{
 			musicpool.resume_sound(musicslot);
 			musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
