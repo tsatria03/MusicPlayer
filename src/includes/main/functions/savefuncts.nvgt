@@ -4,6 +4,8 @@ st.load();
 // read each only when present, so the declared default survives first run
 if(st.d.exists("askonquit")) askonquit = st.read_int("askonquit");
 if(st.d.exists("pauseonescape")) pauseonescape = st.read_int("pauseonescape");
+if(st.d.exists("fademode")) fademode = st.read_int("fademode"); // Audio: quit fade style (2.9)
+if(st.d.exists("timeadjust")) { timeadjust = st.read_int("timeadjust"); adjusttime = (timeadjust==1) ? 250 : 500; } // General: adjustment timer on/off (2.9); keep the interval consistent with the saved state
 if(st.d.exists("muteaudiounfocused")) muteaudiounfocused = st.read_int("muteaudiounfocused");
 if(st.d.exists("mutespeechunfocused")) mutespeechunfocused = st.read_int("mutespeechunfocused");
 if(st.d.exists("pausemusicunfocused")) pausemusicunfocused = st.read_int("pausemusicunfocused");
@@ -34,6 +36,8 @@ void writepreffs()
 {
 st.add("askonquit", askonquit);
 st.add("pauseonescape", pauseonescape);
+st.add("fademode", fademode); // Audio: quit fade style (2.9)
+st.add("timeadjust", timeadjust); // General: adjustment timer on/off (2.9)
 st.add("muteaudiounfocused", muteaudiounfocused);
 st.add("mutespeechunfocused", mutespeechunfocused);
 st.add("pausemusicunfocused", pausemusicunfocused);

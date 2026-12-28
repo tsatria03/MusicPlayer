@@ -44,7 +44,7 @@ if(key_pressed(KEY_ESCAPE))
 	{
 		feedbackpool.play_stationary("sounds/main/misc/control/exit.ogg", false);
 		speak("exiting");
-		if (musicpool.sound_is_playing(musicslot)) fade_volume_pool({@musicpool}); // fade the music out first
+		if (musicpool.sound_is_playing(musicslot)) { if(fademode==1) fade_volume_pool({@musicpool}); else fade_pitch_pool({@musicpool}); } // fade the music out first, by volume or pitch per the fademode preference
 		else wait(1000); // no music playing: let the exit sound be heard before quitting
 		exit();
 	}
@@ -78,7 +78,7 @@ if(key_pressed(KEY_ESCAPE))
 		}
 		feedbackpool.play_stationary("sounds/main/misc/control/exit.ogg", false);
 		speak("exiting");
-		if (musicpool.sound_is_playing(musicslot)) fade_volume_pool({@musicpool}); // fade the music out first
+		if (musicpool.sound_is_playing(musicslot)) { if(fademode==1) fade_volume_pool({@musicpool}); else fade_pitch_pool({@musicpool}); } // fade the music out first, by volume or pitch per the fademode preference
 		else wait(1000); // no music playing: let the exit sound be heard before quitting
 		exit();
 	}

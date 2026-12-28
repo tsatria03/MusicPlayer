@@ -136,10 +136,13 @@ int last_preset_pos = -1; // forces the first loop iteration to load the selecte
 prefs.create_window(); // activate the subform silently; it owns no window, it renders inside f on the Preferences tab
 int sectree = prefs.create_tree_view("Sections");
 int gennode = prefs.add_tree_item(sectree, -1, "General");
+// Adjustment timer on/off (2.9): the same timeadjust toggle as the U key, two-way synced below. Checked = on (interval 250 ms), unchecked = off (500 ms). Default off (timeadjust is 0 at startup). Placed first in General at the dev's request.
+int timercheck = prefs.create_checkbox("Enable the adjustment timer", timeadjust==1);
+prefs.assign_to_tree_node(timercheck, sectree, gennode);
 int askcheck = prefs.create_checkbox("Ask to quit the app when pressing escape", askonquit==1);
-prefs.assign_to_tree_node(askcheck, sectree, gennode);
+prefs.assign_to_tree_node(askcheck, sectree, gennode); // the General page shows only while the General node is selected
 int pauseesccheck = prefs.create_checkbox("Pause the music when pressing escape", pauseonescape==1);
-prefs.assign_to_tree_node(pauseesccheck, sectree, gennode); // the General page shows only while the General node is selected
+prefs.assign_to_tree_node(pauseesccheck, sectree, gennode);
 // Audio category: the output device list then the master volume slider (list before slider). Placed after General for the order General, Audio, Speech, Window.
 int audionode = prefs.add_tree_item(sectree, -1, "Audio");
 string[] devices = get_sound_output_devices(); // index 0 is a pseudo-entry, not a real device; real devices are 1..n, matching sound_output_device
@@ -149,6 +152,9 @@ if(sound_output_device >= 1 and sound_output_device-1 < int(devices.length())) p
 int mastervolslider = prefs.create_slider("Master volume", mastervolume, -100, 0, "decibels", 1);
 prefs.assign_to_tree_node(devlist, sectree, audionode);
 prefs.assign_to_tree_node(mastervolslider, sectree, audionode);
+// Quit fade style (2.9), the StrideRush "global volume fading" port: checked = fade the music by volume on quit, unchecked = wind the pitch down (flag fademode, default 1). Checkbox after the slider per the control order.
+int fadecheck = prefs.create_checkbox("Enable global volume fading", fademode==1);
+prefs.assign_to_tree_node(fadecheck, sectree, audionode);
 // Feedback category (2.9): three checkboxes for the control-sound groups, mirroring the B/X/backslash keys and the same flags. Placed after Audio. Adjustment = volsound/pansound/pitchsound (B); Playback = pausefeedback/resumefeedback/seekfeedback/skipfeedback (X); Shuffle = shufflefeedback (backslash). Two-way synced in the loop so a key and a checkbox never fight.
 int feednode = prefs.add_tree_item(sectree, -1, "Feedback");
 int adjcheck = prefs.create_checkbox("Adjustment sounds", volsound==1);
@@ -191,6 +197,8 @@ bool last_playing = musicpool.sound_is_playing(musicslot); // the play/pause lea
 int last_adj = volsound, last_play = pausefeedback, last_shuf = shufflefeedback;
 // Seek-amount list shadows: the same change-detection, between the list and SEEK_AMOUNT (which the Shift+number keys also set).
 int last_seekpos = seekidx; float last_seek = SEEK_AMOUNT;
+// Adjustment-timer checkbox shadow: change-detection two-way sync with the U key (which also sets timeadjust).
+int last_timeadjust = timeadjust;
 while(true)
 {
 wait(5);
@@ -361,6 +369,7 @@ focus_check();
 // Preferences apply live so they can be tried out, but persist only via the Save settings button. Mirror each checkbox into its flag every frame so the effect is immediate.
 askonquit = prefs.is_checked(askcheck) ? 1 : 0;
 pauseonescape = prefs.is_checked(pauseesccheck) ? 1 : 0;
+fademode = prefs.is_checked(fadecheck) ? 1 : 0; // Audio quit-fade style; no key for it, so a plain one-way mirror
 muteaudiounfocused = prefs.is_checked(muteaudiocheck) ? 1 : 0;
 mutespeechunfocused = prefs.is_checked(mutespeechcheck) ? 1 : 0;
 pausemusicunfocused = prefs.is_checked(pausecheck) ? 1 : 0;
@@ -381,6 +390,12 @@ value; otherwise if SEEK_AMOUNT moved (a key), snap the list to it. */
 int seekpos = prefs.get_list_position(seeklist);
 if(seekpos >= 0 and seekpos != last_seekpos) { SEEK_AMOUNT = seekvals[seekpos]; last_seekpos = seekpos; last_seek = SEEK_AMOUNT; }
 else if(SEEK_AMOUNT != last_seek) { last_seek = SEEK_AMOUNT; for(uint sv=0; sv<seekvals.length(); sv++) { if(seekvals[sv]==int(SEEK_AMOUNT)) { prefs.set_list_position(seeklist, sv, false); last_seekpos = sv; break; } } }
+/* Adjustment-timer checkbox, two-way synced with the U key. If the checkbox moved, the user toggled it: set
+timeadjust and the matching interval (250 on / 500 off), as the U key does. Otherwise if the U key moved
+timeadjust, update the checkbox mark. */
+int ta_cb = prefs.is_checked(timercheck) ? 1 : 0;
+if(ta_cb != last_timeadjust) { timeadjust = ta_cb; adjusttime = (ta_cb==1) ? 250 : 500; last_timeadjust = ta_cb; }
+else if(timeadjust != last_timeadjust) { last_timeadjust = timeadjust; prefs.set_checkbox_mark(timercheck, timeadjust==1); }
 // Audio: switch the output device when the list selection changes; follow the master volume slider (but don't fight an active unfocus-mute).
 int dp = prefs.get_list_position(devlist);
 if(dp >= 0 and (dp+1) != sound_output_device)

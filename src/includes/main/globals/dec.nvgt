@@ -11,6 +11,7 @@ int askonquit=1;
 int pauseonescape=1; // General preference: 1 = pause the music while the exit prompt is open (the 2.8 behavior), 0 = leave it playing
 int muteaudiounfocused=0, mutespeechunfocused=0, pausemusicunfocused=0;
 int mastervolume=0; // Audio tab: the engine's global output level in decibels (-100..0), through sound_master_volume
+int fademode=1; // Audio preference (StrideRush "global volume fading"): 1 = fade the music by volume on quit (default), 0 = wind the pitch down instead
 string outputdevice=""; // Audio tab: the chosen output device's name, matched back to an index at launch
 string artisttype="default";
 string albumtype="3dyw";
