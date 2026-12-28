@@ -1,4 +1,5 @@
 New in 2.8.
+Added an A to B loop. You can mark a start point and an end point in a track and have the music repeat between them, then lengthen it, shorten it, hear its range, or clear it, using new keys or the A B loop section at the top of the playing list.
 Updated the readme file to cover the new tabbed layout, every setting, the full list of keyboard commands, and a guide to each effect.
 Updated the todo list file with the latest bug fix and feature improvements made to the app.
 Added a Preferences tab that holds your settings in four categories, General, Audio, Speech and Window, applied as you change them and kept with a Save settings button.

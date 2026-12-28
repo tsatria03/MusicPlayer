@@ -16,6 +16,7 @@ First is the keyboard area, which keeps every live key described under "Keyboard
 
 Second is a list called "playing," a set of the most common actions you can arrow through and run with enter instead of remembering a key:
 
+an A B loop section, with set A loop, set B loop, lengthen loop, shorten loop and clear AB loop, for the loop feature covered under "A-to-B loop" in the keyboard commands below.
 previous, which opens into artist, album and track, to step back by that amount.
 play or pause, whose label follows what the music is doing.
 next, which also opens into artist, album and track.
@@ -129,6 +130,15 @@ Alt plus R: restart the current track from the beginning.
 Alt plus left arrow: seek backward in the current track.
 Alt plus right arrow: seek forward in the current track.
 Alt plus L: announce your position in the current track.
+
+A-to-B loop:
+
+Dash: set loop point A at the current spot.
+Equals: set loop point B at the current spot and start the loop.
+Backspace: clear the loop.
+Shift plus equals: lengthen the loop, moving its end one second later.
+Shift plus dash: shorten the loop, moving its end one second earlier.
+Shift plus backspace: speak the loop's start and end points.
 
 Announcing the current selection:
 

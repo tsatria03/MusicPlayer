@@ -1,6 +1,5 @@
 ####These are the things that need to be finished for future versions of the app.
 
-****Unfinished. Add an A to B loop, where you set a start point and an end point in a track and the music repeats between them.
 ****Unfinished. Add a Feedback settings category to turn the adjustment, playback, shuffle, and seek and skip sounds on or off.
 ****Unfinished. Add a Playback settings category for the seek amount, whether to start on the last track or a random one, and what happens when a track ends.
 ****Unfinished. Add a setting to remember your volume, pan, pitch and sound settings between sessions.
@@ -11,6 +10,7 @@
 
 ##These are the things that are already finished from earlier versions of the app.
 
+**Finished. Add an A to B loop, where you set a start point and an end point in a track and the music repeats between them.
 **Finished. Rebuild the app around audio forms with browsable tabs instead of keyboard shortcuts only. The player tab keeps all the live keys.
 **Finished. Add a library tab with a music tree view you can browse by artist, album and track.
 **Finished. Add a controls tab for adjusting volume, pitch, and pan.
