@@ -59,7 +59,7 @@ The categories and their settings:
 
 General
 
-Enable the adjustment timer. When this is on, holding the volume, pan or pitch keys changes the value at a steady pace you can tune with the up and down arrows. When it is off, that pacing is fixed. This is the same as pressing the letter U.
+Adjustment timer speed. How fast holding the volume, pan or pitch keys changes the value, from 50 to 500 milliseconds in steps of 50. These are the same values the up and down arrows set, and the default is 250.
 Ask to quit the app when pressing escape. When this is on, escape opens a menu asking whether to exit. When it is off, escape exits straight away.
 Pause the music when pressing escape. When this is on, the music pauses while the exit menu is open and resumes when you close it. When it is off, the music keeps playing. This only matters while "ask to quit" is on, since that is when the menu appears.
 
@@ -172,9 +172,8 @@ Alt plus E: turn effects on or off.
 
 The adjustment timer:
 
-U: turn the adjustment timer on or off.
-Up arrow: increase the adjustment timer.
-Down arrow: decrease the adjustment timer.
+Up arrow: make adjustments slower, increasing the timer.
+Down arrow: make adjustments faster, decreasing the timer.
 M: announce the adjustment timer's value in milliseconds.
 
 Locking and exiting:
