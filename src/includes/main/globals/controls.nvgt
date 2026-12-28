@@ -1,6 +1,6 @@
 void volume_scroll_down()
 {
-if(musicvolume!=-50 and effectstimer.elapsed>=effectstime)
+if(musicvolume!=-50 and adjusttimer.elapsed>=adjusttime)
 {
 if(spokenvalues==1)
 {
@@ -9,7 +9,7 @@ speak(musicvolume-1);
 musicvolume-=1;
 feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
-effectstimer.restart();
+adjusttimer.restart();
 }
 else if(spokenvalues==0)
 {
@@ -17,13 +17,13 @@ if(volsound==1) switchslot=feedbackpool.play_stationary("sounds/main/misc/audio/
 musicvolume-=1;
 feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
-effectstimer.restart();
+adjusttimer.restart();
 }
 }
 }
 void volume_scroll_up()
 {
-if(musicvolume!=0 and effectstimer.elapsed>=effectstime)
+if(musicvolume!=0 and adjusttimer.elapsed>=adjusttime)
 {
 if(spokenvalues==1)
 {
@@ -32,7 +32,7 @@ speak(musicvolume+1);
 musicvolume+=1;
 feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
-effectstimer.restart();
+adjusttimer.restart();
 }
 else if(spokenvalues==0)
 {
@@ -40,7 +40,7 @@ if(volsound==1) switchslot=feedbackpool.play_stationary("sounds/main/misc/audio/
 musicvolume+=1;
 feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
-effectstimer.restart();
+adjusttimer.restart();
 }
 }
 }
@@ -88,7 +88,7 @@ musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
 }
 void pitch_scroll_down()
 {
-if(abs(musicpitch - 25.0) > 0.005 and effectstimer.elapsed>=effectstime)
+if(abs(musicpitch - 25.0) > 0.005 and adjusttimer.elapsed>=adjusttime)
 {
 if(spokenvalues==1)
 {
@@ -100,7 +100,7 @@ if (abs(semitones) < 0.005) semitones = 0.0;
 speak(round(semitones, 2));
 feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
-effectstimer.restart();
+adjusttimer.restart();
 }
 else if(spokenvalues==0)
 {
@@ -109,13 +109,13 @@ double targetPitch = musicpitch * pow(2.0, -0.1 / 12.0);
 musicpitch = clamp(targetPitch, 25.0, 400.0);
 feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
-effectstimer.restart();
+adjusttimer.restart();
 }
 }
 }
 void pitch_scroll_up()
 {
-if(abs(musicpitch - 400.0) > 0.005 and effectstimer.elapsed>=effectstime)
+if(abs(musicpitch - 400.0) > 0.005 and adjusttimer.elapsed>=adjusttime)
 {
 if(spokenvalues==1)
 {
@@ -127,7 +127,7 @@ if (abs(semitones) < 0.005) semitones = 0.0;
 speak(round(semitones, 2));
 feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
-effectstimer.restart();
+adjusttimer.restart();
 }
 else if(spokenvalues==0)
 {
@@ -136,7 +136,7 @@ double targetPitch = musicpitch * pow(2.0, 0.1 / 12.0);
 musicpitch = clamp(targetPitch, 25.0, 400.0);
 feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
-effectstimer.restart();
+adjusttimer.restart();
 }
 }
 }
@@ -192,7 +192,7 @@ musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
 }
 void pan_scroll_down()
 {
-if(musicpan!=-50 and effectstimer.elapsed>=effectstime)
+if(musicpan!=-50 and adjusttimer.elapsed>=adjusttime)
 {
 if(spokenvalues==1)
 {
@@ -201,7 +201,7 @@ speak(musicpan-1);
 musicpan-=1;
 feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
-effectstimer.restart();
+adjusttimer.restart();
 }
 else if(spokenvalues==0)
 {
@@ -209,13 +209,13 @@ if(pansound==1) switchslot=feedbackpool.play_stationary("sounds/main/misc/audio/
 musicpan-=1;
 feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
-effectstimer.restart();
+adjusttimer.restart();
 }
 }
 }
 void pan_scroll_up()
 {
-if(musicpan!=50 and effectstimer.elapsed>=effectstime)
+if(musicpan!=50 and adjusttimer.elapsed>=adjusttime)
 {
 if(spokenvalues==1)
 {
@@ -224,7 +224,7 @@ speak(musicpan+1);
 musicpan+=1;
 feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
-effectstimer.restart();
+adjusttimer.restart();
 }
 else if(spokenvalues==0)
 {
@@ -232,7 +232,7 @@ if(pansound==1) switchslot=feedbackpool.play_stationary("sounds/main/misc/audio/
 musicpan+=1;
 feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
-effectstimer.restart();
+adjusttimer.restart();
 }
 }
 }
