@@ -1,12 +1,13 @@
 ####These are the things that need to be finished for future versions of the app.
 
+****Unfinished. Add an A to B loop, where you set a start point and an end point in a track and the music repeats between them.
+****Unfinished. Add a Feedback settings category to turn the adjustment, playback, shuffle, and seek and skip sounds on or off.
+****Unfinished. Add a Playback settings category for the seek amount, whether to start on the last track or a random one, and what happens when a track ends.
+****Unfinished. Add a setting to remember your volume, pan, pitch and sound settings between sessions.
 ****Unfinished. Add a setting to make volume and pitch changes fade smoothly instead of jumping.
 ****Unfinished. Add a setting to choose how quickly volume, pan and pitch change when you hold the adjust keys.
-****Unfinished. Make the seek amount adjustable instead of a fixed one second.
-****Unfinished. Add a setting to start on the last album and track you were playing instead of a random one.
-****Unfinished. Make the app remember your volume, pan, pitch and sound settings between sessions.
-****Unfinished. Add a choice for what happens when a track ends: repeat it, play the next track, or play a random one, instead of always looping.
-****Unfinished. Add an A to B loop, where you set a start point and an end point in a track and the music repeats between them.
+****Unfinished. Add a setting to turn the spoken volume, pan and pitch readouts on or off.
+****Unfinished. Add a setting to turn the adjustment wait timer on or off.
 
 ##These are the things that are already finished from earlier versions of the app.
 
