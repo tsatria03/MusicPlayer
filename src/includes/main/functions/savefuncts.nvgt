@@ -7,6 +7,17 @@ if(st.d.exists("muteaudiounfocused")) muteaudiounfocused = st.read_int("muteaudi
 if(st.d.exists("mutespeechunfocused")) mutespeechunfocused = st.read_int("mutespeechunfocused");
 if(st.d.exists("pausemusicunfocused")) pausemusicunfocused = st.read_int("pausemusicunfocused");
 if(st.d.exists("tts_config")) tts_load_config(st.read_string("tts_config"), tts); // the Speech voice settings (deps/speech.nvgt)
+if(st.d.exists("mastervolume")) { mastervolume = st.read_int("mastervolume"); sound_master_volume = mastervolume; }
+if(st.d.exists("outputdevice")) // match the saved device name back to an index, since indices can shift between runs
+{
+outputdevice = st.read_string("outputdevice");
+if(outputdevice != "")
+{
+string[] devs = get_sound_output_devices();
+int idx = devs.find(outputdevice);
+if(idx > 0) sound_output_device = idx;
+}
+}
 }
 void writepreffs()
 {
@@ -15,6 +26,8 @@ st.add("muteaudiounfocused", muteaudiounfocused);
 st.add("mutespeechunfocused", mutespeechunfocused);
 st.add("pausemusicunfocused", pausemusicunfocused);
 st.add("tts_config", tts_dump_config(tts, true)); // voice, rate, pitch, volume and the use-screen-reader flag
+st.add("mastervolume", mastervolume);
+st.add("outputdevice", outputdevice);
 st.save();
 }
 

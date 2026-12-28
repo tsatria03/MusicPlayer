@@ -6,6 +6,8 @@ int volsound=1, pansound=1, pitchsound=1;
 int spokenvalues=0, spokenvolume=1, spokenpan=1, spokenpitch=1;
 int askonquit=1;
 int muteaudiounfocused=0, mutespeechunfocused=0, pausemusicunfocused=0;
+int mastervolume=0; // Audio tab: the engine's global output level in decibels (-100..0), through sound_master_volume
+string outputdevice=""; // Audio tab: the chosen output device's name, matched back to an index at launch
 string artisttype="default";
 string albumtype="3dyw";
 string tracktype="music1";

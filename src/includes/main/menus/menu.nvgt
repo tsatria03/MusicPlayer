@@ -132,7 +132,16 @@ int sectree = prefs.create_tree_view("Sections");
 int gennode = prefs.add_tree_item(sectree, -1, "General");
 int askcheck = prefs.create_checkbox("Ask to quit the app when pressing escape", askonquit==1);
 prefs.assign_to_tree_node(askcheck, sectree, gennode); // the General page shows only while the General node is selected
-// Speech category: buttons to configure and preview the text-to-speech voice (tts_config in deps/speech.nvgt). Placed before Window to keep the category order General, (Audio), Speech, Window.
+// Audio category: the output device list then the master volume slider (list before slider). Placed after General for the order General, Audio, Speech, Window.
+int audionode = prefs.add_tree_item(sectree, -1, "Audio");
+string[] devices = get_sound_output_devices(); // index 0 is a pseudo-entry, not a real device; real devices are 1..n, matching sound_output_device
+int devlist = prefs.create_list("Output device");
+for(uint di=1; di<devices.length(); di++) prefs.add_list_item(devlist, devices[di]);
+if(sound_output_device >= 1 and sound_output_device-1 < int(devices.length())) prefs.set_list_position(devlist, sound_output_device-1, false);
+int mastervolslider = prefs.create_slider("Master volume", mastervolume, -100, 0, "decibels", 1);
+prefs.assign_to_tree_node(devlist, sectree, audionode);
+prefs.assign_to_tree_node(mastervolslider, sectree, audionode);
+// Speech category: buttons to configure and preview the text-to-speech voice (tts_config in deps/speech.nvgt). Placed before Window for the order General, Audio, Speech, Window.
 int speechnode = prefs.add_tree_item(sectree, -1, "Speech");
 int configurebtn = prefs.create_button("Configure voice");
 int previewbtn = prefs.create_button("Preview voice");
@@ -319,6 +328,19 @@ askonquit = prefs.is_checked(askcheck) ? 1 : 0;
 muteaudiounfocused = prefs.is_checked(muteaudiocheck) ? 1 : 0;
 mutespeechunfocused = prefs.is_checked(mutespeechcheck) ? 1 : 0;
 pausemusicunfocused = prefs.is_checked(pausecheck) ? 1 : 0;
+// Audio: switch the output device when the list selection changes; follow the master volume slider (but don't fight an active unfocus-mute).
+int dp = prefs.get_list_position(devlist);
+if(dp >= 0 and (dp+1) != sound_output_device)
+{
+sound_output_device = dp + 1;
+if(dp+1 < int(devices.length())) outputdevice = devices[dp+1];
+}
+int mv_now = int(prefs.get_slider(mastervolslider));
+if(mv_now != mastervolume)
+{
+mastervolume = mv_now;
+if(!focus_muted) sound_master_volume = mastervolume;
+}
 // Speech category buttons: open the voice config (applies live), or speak a preview with the current voice.
 if(prefs.is_pressed(configurebtn)) tts_config(tts, true);
 if(prefs.is_pressed(previewbtn)) speak("This is a preview of the current voice.");

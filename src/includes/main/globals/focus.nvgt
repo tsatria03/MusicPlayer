@@ -7,14 +7,14 @@ declared in dec.nvgt alongside the other preference flags. */
 bool focus_muted = false; // whether focus_mute_check() currently has the output muted
 bool focus_paused = false; // whether focus_pause_check() auto-paused the music on losing focus
 
-/* Drop the master output to silent while unfocused (if set) and restore it on return. Restores to 0 (full) for
-now; when the Audio category's master-volume setting lands, restore to that value instead. */
+/* Drop the master output to silent while unfocused (if set) and restore it on return. Restores to mastervolume,
+the Audio tab's master-volume setting (default 0). */
 void focus_mute_check()
 {
 bool want = muteaudiounfocused==1 and !is_window_active();
 if(want == focus_muted) return;
 focus_muted = want;
-sound_master_volume = want ? -100 : 0;
+sound_master_volume = want ? -100 : mastervolume;
 }
 
 /* speak() (deps/speech.nvgt) calls this and says nothing while it returns true. */
