@@ -3,7 +3,7 @@
 ****Unfinished. Add a setting for whether to start on the last track you played or a random one.
 ****Unfinished. Add a setting for what happens when a track ends, such as repeating it, playing the next one, or a random one.
 ****Unfinished. Add a setting to remember your volume, pan, pitch and sound settings between sessions.
-****Unfinished. Add a setting to make volume and pitch changes fade smoothly instead of jumping.
+****Unfinished. Add a setting to choose how the music fades when you quit, either a volume fade or a pitch wind down.
 ****Unfinished. Add a setting to choose how quickly volume, pan and pitch change when you hold the adjust keys.
 ****Unfinished. Add a setting to turn the spoken volume, pan and pitch readouts on or off.
 ****Unfinished. Add a setting to turn the adjustment wait timer on or off.
