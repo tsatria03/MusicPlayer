@@ -132,6 +132,12 @@ int sectree = prefs.create_tree_view("Sections");
 int gennode = prefs.add_tree_item(sectree, -1, "General");
 int askcheck = prefs.create_checkbox("Ask to quit the app when pressing escape", askonquit==1);
 prefs.assign_to_tree_node(askcheck, sectree, gennode); // the General page shows only while the General node is selected
+// Speech category: buttons to configure and preview the text-to-speech voice (tts_config in deps/speech.nvgt). Placed before Window to keep the category order General, (Audio), Speech, Window.
+int speechnode = prefs.add_tree_item(sectree, -1, "Speech");
+int configurebtn = prefs.create_button("Configure voice");
+int previewbtn = prefs.create_button("Preview voice");
+prefs.assign_to_tree_node(configurebtn, sectree, speechnode);
+prefs.assign_to_tree_node(previewbtn, sectree, speechnode);
 // Window category: three checkboxes that mute or pause when another window has the focus (globals/focus.nvgt). All default off.
 int winnode = prefs.add_tree_item(sectree, -1, "Window");
 int muteaudiocheck = prefs.create_checkbox("Mute the audio when the window is not focused", muteaudiounfocused==1);
@@ -140,6 +146,8 @@ int pausecheck = prefs.create_checkbox("Pause the music when the window is not f
 prefs.assign_to_tree_node(muteaudiocheck, sectree, winnode);
 prefs.assign_to_tree_node(mutespeechcheck, sectree, winnode);
 prefs.assign_to_tree_node(pausecheck, sectree, winnode);
+// One Save settings button for the whole Preferences tab. It is NOT assigned to a tree node, so it stays visible on every category page; created last, it sits at the end of the Tab order. Settings apply live; only this button persists them.
+int savebtn = prefs.create_button("Save settings");
 prefs.select_tree_item(sectree, gennode); // open on General so its page is visible
 int prefsub = f.create_subform("Preferences", prefs);
 f.assign_to_tab(prefsub, tabs, 4);
@@ -306,18 +314,19 @@ else speak("Failed to delete the preset.");
 }
 // Window focus behavior: mute or pause while another window has the focus (globals/focus.nvgt).
 focus_check();
-// Preferences: auto-save any changed Preferences checkbox the instant it changes (apply is instant, no Save button).
-int ask_now = prefs.is_checked(askcheck) ? 1 : 0;
-int ma_now = prefs.is_checked(muteaudiocheck) ? 1 : 0;
-int ms_now = prefs.is_checked(mutespeechcheck) ? 1 : 0;
-int pm_now = prefs.is_checked(pausecheck) ? 1 : 0;
-if(ask_now != askonquit or ma_now != muteaudiounfocused or ms_now != mutespeechunfocused or pm_now != pausemusicunfocused)
+// Preferences apply live so they can be tried out, but persist only via the Save settings button. Mirror each checkbox into its flag every frame so the effect is immediate.
+askonquit = prefs.is_checked(askcheck) ? 1 : 0;
+muteaudiounfocused = prefs.is_checked(muteaudiocheck) ? 1 : 0;
+mutespeechunfocused = prefs.is_checked(mutespeechcheck) ? 1 : 0;
+pausemusicunfocused = prefs.is_checked(pausecheck) ? 1 : 0;
+// Speech category buttons: open the voice config (applies live), or speak a preview with the current voice.
+if(prefs.is_pressed(configurebtn)) tts_config(tts, true);
+if(prefs.is_pressed(previewbtn)) speak("This is a preview of the current voice.");
+// Save settings: persist all preferences and the voice config to disk (the only thing that writes; everything above is live only).
+if(prefs.is_pressed(savebtn))
 {
-askonquit = ask_now;
-muteaudiounfocused = ma_now;
-mutespeechunfocused = ms_now;
-pausemusicunfocused = pm_now;
 writepreffs();
+speak("Settings saved.");
 }
 bool playing_now = musicpool.sound_is_playing(musicslot);
 if(playing_now != last_playing)

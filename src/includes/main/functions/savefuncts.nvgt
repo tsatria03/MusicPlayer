@@ -6,6 +6,7 @@ if(st.d.exists("askonquit")) askonquit = st.read_int("askonquit");
 if(st.d.exists("muteaudiounfocused")) muteaudiounfocused = st.read_int("muteaudiounfocused");
 if(st.d.exists("mutespeechunfocused")) mutespeechunfocused = st.read_int("mutespeechunfocused");
 if(st.d.exists("pausemusicunfocused")) pausemusicunfocused = st.read_int("pausemusicunfocused");
+if(st.d.exists("tts_config")) tts_load_config(st.read_string("tts_config"), tts); // the Speech voice settings (deps/speech.nvgt)
 }
 void writepreffs()
 {
@@ -13,6 +14,7 @@ st.add("askonquit", askonquit);
 st.add("muteaudiounfocused", muteaudiounfocused);
 st.add("mutespeechunfocused", mutespeechunfocused);
 st.add("pausemusicunfocused", pausemusicunfocused);
+st.add("tts_config", tts_dump_config(tts, true)); // voice, rate, pitch, volume and the use-screen-reader flag
 st.save();
 }
 
