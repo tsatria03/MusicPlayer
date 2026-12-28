@@ -59,6 +59,7 @@ The categories and their settings:
 
 General
 
+Enable the adjustment timer. When this is on, holding the volume, pan or pitch keys changes the value at a steady pace you can tune with the up and down arrows. When it is off, that pacing is fixed. This is the same as pressing the letter U.
 Ask to quit the app when pressing escape. When this is on, escape opens a menu asking whether to exit. When it is off, escape exits straight away.
 Pause the music when pressing escape. When this is on, the music pauses while the exit menu is open and resumes when you close it. When it is off, the music keeps playing. This only matters while "ask to quit" is on, since that is when the menu appears.
 
@@ -66,6 +67,7 @@ Audio
 
 Output device: which sound device the music plays through.
 Master volume: the overall output level of the whole app, in decibels, separate from the music volume on the Controls tab.
+Enable global volume fading. When this is on, the music fades out by lowering its volume as you quit. When it is off, the music winds its pitch down instead.
 
 Feedback
 
