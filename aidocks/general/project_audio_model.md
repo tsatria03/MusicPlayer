@@ -28,4 +28,4 @@ One DSP effect at a time runs on both the musicpool and feedbackpool mixers, dri
 
 ## Fade on exit
 
-On confirmed exit ([[project_controls]] escape menu), if music is playing it fades out with `fade_volume_pool({@musicpool})` (deps/fade_pool.nvgt) before `exit()`; if nothing is playing it waits so the exit sound is heard.
+On confirmed exit ([[project_controls]] escape menu), if music is playing it fades out before `exit()`; if nothing is playing it waits so the exit sound is heard. Since 2.9 the fade style follows the Audio preference `fademode`: 1 (default) fades by volume with `fade_volume_pool({@musicpool})`, 0 winds the pitch down with `fade_pitch_pool({@musicpool})` (both in deps/fade_pool.nvgt). The "Enable global volume fading" checkbox is the StrideRush port; it persists on Save.

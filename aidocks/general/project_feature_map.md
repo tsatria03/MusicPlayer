@@ -31,8 +31,8 @@ Since 2.8 the app is a non-visual audio_form (screen reader plus keyboard, no vi
 - Per-type presets, saved/loaded/renamed/deleted as plain key=value .mpf files, via a preset list and Save/Rename/Delete buttons ([[project_forms_build_plan]] Section 4c).
 
 ## Preferences (Preferences tab: apply live, persisted by one Save settings button)
-- General: ask to quit on escape (off makes escape quit straight away); pause the music when pressing escape (on by default; pauses the music while the exit prompt is open, off leaves it playing; only relevant while ask-to-quit is on). Added 2026-12-28.
-- Audio: master output volume (separate from the music volume), output device.
+- General: ask to quit on escape (off makes escape quit straight away); pause the music when pressing escape (on by default; pauses the music while the exit prompt is open, off leaves it playing; only relevant while ask-to-quit is on); enable the adjustment timer (2.9, the `timeadjust` on/off, default off, two-way synced with the U key). Added 2026-12-28.
+- Audio: master output volume (separate from the music volume), output device, and "enable global volume fading" (2.9, flag `fademode`, default on): on fades the music out by volume on quit, off winds the pitch down (fade_volume_pool vs fade_pitch_pool, the StrideRush port).
 - Feedback (2.9): three checkboxes, Adjustment / Playback / Shuffle sounds, two-way synced with the B/X/backslash keys (same flags), persisted on Save.
 - Playback (2.9): seek amount, a list of the nine 1-90 s jump sizes, two-way synced with the Shift+number keys (same SEEK_AMOUNT), persisted on Save. Only the seek amount is built so far.
 - Speech: configure and preview the text-to-speech voice.
