@@ -55,6 +55,12 @@ f.assign_to_tab(musictree, tabs, 1);
 if(cur_track_node >= 0) f.select_tree_item(musictree, cur_track_node);
 // The "playing" tree on the Player tab, after the keyboard area. Leaf ids drive the dispatch below; parents have no id and only expand.
 int tree = f.create_tree_view("playing");
+int n_abloop = f.add_tree_item(tree, -1, "A B loop");
+f.add_tree_item(tree, n_abloop, "set A loop", "abloop_set_a");
+f.add_tree_item(tree, n_abloop, "set B loop", "abloop_set_b");
+f.add_tree_item(tree, n_abloop, "lengthen loop", "abloop_grow");
+f.add_tree_item(tree, n_abloop, "shorten loop", "abloop_shrink");
+f.add_tree_item(tree, n_abloop, "clear AB loop", "abloop_clear");
 int n_prev = f.add_tree_item(tree, -1, "previous");
 f.add_tree_item(tree, n_prev, "artist", "prev_artist");
 f.add_tree_item(tree, n_prev, "album", "prev_album");
@@ -167,6 +173,7 @@ while(true)
 wait(5);
 f.monitor();
 if(f.get_current_focus() == kbarea) handle_player_keys();
+enforce_abloop(); // keep the A-to-B loop running every frame, on any tab
 int node = f.get_tree_activated_item(tree);
 if(node >= 0)
 {
@@ -184,6 +191,11 @@ else if(id == "play_pause") act_play_pause();
 else if(id == "restart") act_restart();
 else if(id == "seek_back") act_seek_back();
 else if(id == "seek_forward") act_seek_forward();
+else if(id == "abloop_set_a") act_abloop_set_a();
+else if(id == "abloop_clear") act_abloop_clear();
+else if(id == "abloop_set_b") act_abloop_set_b();
+else if(id == "abloop_grow") act_abloop_grow();
+else if(id == "abloop_shrink") act_abloop_shrink();
 }
 int mnode = f.get_tree_activated_item(musictree);
 if(mnode >= 0)

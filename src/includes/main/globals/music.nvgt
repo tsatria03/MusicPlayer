@@ -93,6 +93,20 @@ if(key_pressed(KEY_ESCAPE))
 	}
 }
 if(applock==1) return;
+/* A-to-B loop (helpers in musicfuncts.nvgt). Plain: dash sets A, equals sets B and starts the loop, backspace
+clears. With shift: dash shrinks the loop end, equals grows it, backspace speaks the range. Each key is read
+once into a local first: key_pressed reports true only on its first read in a frame, so reading the same key in
+two separate if conditions would make the second always false (the read-a-key-once-per-frame rule). */
+bool abdash = key_pressed(KEY_MINUS);
+bool abeq = key_pressed(KEY_EQUALS);
+bool abback = key_pressed(KEY_BACK);
+bool abshift = shift_is_down();
+if(abdash and !abshift) act_abloop_set_a();
+if(abdash and abshift) act_abloop_shrink();
+if(abeq and !abshift) act_abloop_set_b();
+if(abeq and abshift) act_abloop_grow();
+if(abback and !abshift) act_abloop_clear();
+if(abback and abshift) act_abloop_announce();
 if (alt_is_down())
 {
     if (key_repeating(KEY_LEFT))

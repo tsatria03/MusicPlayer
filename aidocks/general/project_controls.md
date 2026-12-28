@@ -5,7 +5,7 @@ metadata:
   type: project
 ---
 
-Every control is polled each frame in `musplay()` (globals/music.nvgt) with a 5 ms wait. Keys read as held use `key_repeating`/`key_down`; one-shots use `key_pressed`. Modifier state comes from `alt_is_down`/`control_is_down`/`shift_is_down` (extrafuncts.nvgt). The player-facing list is mpl/docks/readme.txt; keep that readme and this memory in step after any key change ([[feedback_changelog_rules]]).
+Every control is polled each frame in `handle_player_keys()` (globals/music.nvgt) with a 5 ms wait. Keys read as held use `key_repeating`/`key_down`; one-shots use `key_pressed`. Modifier state comes from `alt_is_down`/`control_is_down`/`shift_is_down` (extrafuncts.nvgt). The player-facing list is mpl/docks/readme.txt; keep that readme and this memory in step after any key change ([[feedback_changelog_rules]]).
 
 The library is three levels, artist/album/track ([[project_sound_layout]], [[project_artist_support_plan]]); the current selection is held in `artisttype`/`albumtype`/`tracktype` ([[project_globals_flags]]). Every navigation and shuffle action auto-plays, and a move up a level resets the levels below to their first item (artist move -> first album, first track; album move -> first track).
 
@@ -21,7 +21,8 @@ The library is three levels, artist/album/track ([[project_sound_layout]], [[pro
 - G: shuffle to a random track in the current album (shuffle_current(3)). R: shuffle to a random album within the current artist, first track (change_album(3)). O: shuffle to a random artist, first album and first track (change_artist(3)). O is the only shuffle that crosses artists.
 - Slash: speak the artist. Semicolon: speak the track (extension stripped). Apostrophe: speak the album. Each speaks that one name only, no lead-in.
 - B: toggle adjustment sounds. X: toggle playback sounds. U: toggle the wait-timer feature. M: speak the timer value. Backslash: toggle shuffle sounds.
-- Y: lock / unlock the keys (see below). Escape: open the exit confirmation menu ([[project_code_map]], menu.nvgt).
+- Y: lock / unlock the keys (see below). Escape: open the exit confirmation menu, or quit straight away when the ask-to-quit preference is off ([[project_code_map]], menu.nvgt).
+- Dash / Equals / Backspace: the A-to-B loop. Dash sets loop point A, Equals sets B and starts looping, Backspace clears it. Each is read once per frame and then split by Shift (the read-a-key-once rule, [[project_nvgt_gotchas]]). State in dec.nvgt, helpers in musicfuncts.nvgt ([[project_ab_loop_plan]]).
 
 ## Modifier combos
 
@@ -29,9 +30,11 @@ The library is three levels, artist/album/track ([[project_sound_layout]], [[pro
 - Alt+R: restart the track from 0. Alt+L: speak track position as "M:SS of M:SS".
 - Shift+Left / Shift+Right: previous / next album within the current artist (change_album).
 - Control+Left / Control+Right: previous / next track within the current album (shuffle_current).
+- Alt+E: toggle the audio effects on or off (globals/effects.nvgt).
+- Shift+Dash / Shift+Equals: shorten / lengthen the A-to-B loop end by SEEK_AMOUNT. Shift+Backspace: speak the loop range.
 
 The three arrow blocks are mutually exclusive: each guards against the other modifiers (and Alt) so plain, Shift and Control never overlap. The shuffle keys mirror the ladder: O artist, R album, G track.
 
 ## Feedback flags and the lock
 
-Each feedback sound is gated by its own int flag, 1 on / 0 off (`pausefeedback`, `resumefeedback`, `seekfeedback`, `skipfeedback`, `shufflefeedback`, `volsound`, `pansound`, `pitchsound`, and the `spoken*` readout toggles); a handler checks its flag before playing the blip ([[project_globals_flags]]). The keyboard lock is a central gate, not per-flag: the loop reads Y and Escape first, then `if(applock==1) continue;` skips every other handler while locked, so only unlock (Y) and the exit prompt (Escape) work. Adding a control therefore needs no Y-block wiring; the gate covers it automatically. (The old Tab/Enter/Backspace jump-to-folder keys and the Alt+E reverb toggle were removed; do not re-add them to the readme.)
+Each feedback sound is gated by its own int flag, 1 on / 0 off (`pausefeedback`, `resumefeedback`, `seekfeedback`, `skipfeedback`, `shufflefeedback`, `volsound`, `pansound`, `pitchsound`, and the `spoken*` readout toggles); a handler checks its flag before playing the blip ([[project_globals_flags]]). The keyboard lock is a central gate, not per-flag: the loop reads Y and Escape first, then `if(applock==1) continue;` skips every other handler while locked, so only unlock (Y) and the exit prompt (Escape) work. Adding a control therefore needs no Y-block wiring; the gate covers it automatically. (The old Tab/Enter/Backspace jump-to-folder keys were removed in 2.7; Backspace is now the A-to-B loop clear. Alt+E, once the removed reverb toggle, is now the effects on/off toggle.)

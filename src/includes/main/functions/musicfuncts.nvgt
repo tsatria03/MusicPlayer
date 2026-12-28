@@ -130,6 +130,7 @@ first album, first track. */
 
 void shuffle_current(int direction)
 {
+clear_abloop_silent();
 musicpool.destroy_sound(musicslot);
 tracktype = get_new_track(tracktype, direction);
 musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/" + tracktype, true);
@@ -137,6 +138,7 @@ musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch
 }
 void change_album(int direction)
 {
+clear_abloop_silent();
 albumtype = get_new_album(albumtype, direction);
 string[] tracks = find_files("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/music*");
 tracks.sort(natural_number_sort);
@@ -150,6 +152,7 @@ musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch
 }
 void change_artist(int direction)
 {
+clear_abloop_silent();
 artisttype = get_new_artist(artisttype, direction);
 string[] albums = find_directories("sounds/app/music/artists/" + artisttype + "/*");
 albums.sort(natural_number_sort);
@@ -260,10 +263,85 @@ musicpool.items[musicslot].handle.seek(newtime);
 artist/album/track selection to it and start it looping. */
 void play_track(string artist, string album, string track)
 {
+clear_abloop_silent();
 artisttype = artist;
 albumtype = album;
 tracktype = track;
 musicpool.destroy_sound(musicslot);
 musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/" + tracktype, true);
 musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch);
+}
+
+/* A-to-B loop (globals abloopstart/abloopend/abloopactive in dec.nvgt). The listener marks A (dash) and B
+(equals) as positions in the current track; enforce_abloop seeks from B back to A each pass while the loop is
+on. Shared by the keys (handle_player_keys) and the Player tab's "A B loop" tree node. A track change clears the
+loop via clear_abloop_silent (called in shuffle_current/change_album/change_artist/play_track), since the points
+only fit the track they were set in. */
+void clear_abloop_silent()
+{
+abloopstart=-1;
+abloopend=-1;
+abloopactive=0;
+}
+void act_abloop_set_a()
+{
+if(!musicpool.sound_is_playing(musicslot)) return;
+abloopstart=musicpool.items[musicslot].handle.position;
+speak("loop A set to "+format_time(abloopstart));
+}
+void act_abloop_set_b()
+{
+if(!musicpool.sound_is_playing(musicslot)) return;
+if(abloopstart<0)
+{
+speak("set loop A first");
+return;
+}
+float pos=musicpool.items[musicslot].handle.position;
+if(pos<=abloopstart)
+{
+speak("loop B must come after loop A");
+return;
+}
+abloopend=pos;
+abloopactive=1;
+speak("loop B set to "+format_time(abloopend));
+}
+void act_abloop_clear()
+{
+if(abloopactive==1)
+{
+clear_abloop_silent();
+speak("loop cleared");
+}
+else
+{
+clear_abloop_silent();
+speak("no loop to clear");
+}
+}
+void enforce_abloop()
+{
+if(abloopactive==1 and musicpool.sound_is_playing(musicslot) and musicpool.items[musicslot].handle.position >= abloopend)
+musicpool.items[musicslot].handle.seek(abloopstart);
+}
+/* Resize an active loop by moving its end B one seek-step (Shift+equals grows, Shift+dash shrinks); growing lets
+you extend past where the trapped playhead can reach. Grow caps at the track length; shrink never crosses A. */
+void act_abloop_grow()
+{
+if(abloopactive!=1) { speak("no loop set"); return; }
+if(!musicpool.sound_is_playing(musicslot)) return;
+abloopend = min(musicpool.items[musicslot].handle.length, abloopend + SEEK_AMOUNT);
+speak("loop B "+format_time(abloopend));
+}
+void act_abloop_shrink()
+{
+if(abloopactive!=1) { speak("no loop set"); return; }
+if(abloopend - SEEK_AMOUNT > abloopstart) abloopend -= SEEK_AMOUNT; // stop at A, never cross it
+speak("loop B "+format_time(abloopend));
+}
+void act_abloop_announce()
+{
+if(abloopactive==1) speak("looping from "+format_time(abloopstart)+" to "+format_time(abloopend));
+else speak("no loop set");
 }
