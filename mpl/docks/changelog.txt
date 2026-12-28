@@ -1,3 +1,5 @@
+New in 2.9.
+Added a Feedback category to the Preferences tab, where you can turn the adjustment, playback and shuffle sounds on or off. These match the B, X and backslash keys, and your choices are kept with the Save settings button.
 New in 2.8.
 Added the ability to change how far the seek keys jump, using Shift plus the number keys 1 through 9 for 1, 5, 10, 15, 20, 30, 45, 60 or 90 seconds. The app speaks the new amount, and the chosen amount is used by the Alt plus left and right arrows and the rewind and fast forward items in the playing list. The default is now 5 seconds instead of 1.
 Added an A to B loop. You can mark a start point and an end point in a track and have the music repeat between them, then lengthen it, shorten it, hear its range, or clear it, using new keys or the A B loop section at the top of the playing list.

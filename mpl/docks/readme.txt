@@ -66,6 +66,12 @@ Audio
 Output device: which sound device the music plays through.
 Master volume: the overall output level of the whole app, in decibels, separate from the music volume on the Controls tab.
 
+Feedback
+
+Adjustment sounds: the blips when you change volume, pan or pitch. Same as the B key.
+Playback sounds: the blips for pausing, resuming, seeking and skipping. Same as the X key.
+Shuffle sounds: the sound played when you shuffle. Same as the backslash key.
+
 Speech
 
 Configure voice: opens a dialog to choose whether to use your screen reader or a specific voice, and to set that voice's rate, pitch and volume. It has its own Save and Cancel buttons.
