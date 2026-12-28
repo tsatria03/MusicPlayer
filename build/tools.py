@@ -24,11 +24,15 @@ ASSETS_DIR   = os.path.join(REPO_DIR, "mpl")    # the runtime assets (docks, lib
 BUNDLE       = os.path.join(SRC_DIR, NVGT_OUT)  # nvgt -c (run from src) produces this bundle folder
 VERSION_NVGT = os.path.join(SRC_DIR, "includes", "version.nvgt")  # generated mirror of version.txt (the source of truth)
 # MusicPlayer ships its assets loose (no encrypted sound packs): the whole of each of these folders goes into
-# the release as-is. lib holds the runtime DLLs and merges with whatever nvgt -c already placed there.
-ASSET_FOLDERS = ["docks", "lib", "sounds"]
+# the release as-is. lib holds the runtime DLLs and merges with whatever nvgt -c already placed there. data
+# holds the seeded effect presets (data/app/effects/<type>/default.mpf) that the Effects tab expects to find.
+ASSET_FOLDERS = ["docks", "lib", "sounds", "data"]
 # The album folders under sounds/app/music are the user's music library and are NOT shipped in the release
 # (they are gitignored too). When bundling the sounds tree we leave sounds/app/music present but empty.
 MUSIC_DIR = os.path.join(ASSETS_DIR, "sounds", "app", "music")
+# options.plr (under data/main/config) is the user's saved preferences, written at runtime; it is gitignored and
+# must not ship, so the data copy skips it while still bundling the seeded effect presets.
+OPTIONS_FILE = "options.plr"
 
 SITE_HTML    = _cfg["site"]["html"]
 SITE_REPO    = _cfg["site"]["repo"]
@@ -57,6 +61,11 @@ def skip_music(folder, names):
     if os.path.normcase(os.path.abspath(folder)) == os.path.normcase(os.path.abspath(MUSIC_DIR)):
         return list(names)
     return []
+
+def skip_user_state(folder, names):
+    # copytree ignore callback for the data tree: ship the seeded effect presets but never the user's saved
+    # preferences (options.plr), which is runtime state. Matched by name so it is dropped wherever it sits.
+    return [n for n in names if n == OPTIONS_FILE]
 
 def ask(prompt, enter_yes=False):
     # With enter_yes, a bare Enter counts as Y, and the prompt says so in words, since a screen reader doesn't voice capitals.
@@ -441,15 +450,21 @@ def run_release(skip_compile, skip_package, skip_release, skip_website, skip_emp
         print("Compilation successful.\n")
         print("Copying assets into the compiled bundle...")
         # The assets live in mpl/; copy them into the bundle so they sit cwd-relative beside the exe. There are no
-        # encrypted packs: each asset folder (docks, lib, sounds) is copied whole, exactly as it ships loose.
+        # encrypted packs: each asset folder (docks, lib, sounds, data) is copied whole, exactly as it ships loose,
+        # except sounds skips the music library and data skips the user's options.plr.
         for folder in ASSET_FOLDERS:
             asset_src = os.path.join(ASSETS_DIR, folder)
             if not os.path.isdir(asset_src):
                 print(f"ERROR: missing asset folder: {asset_src}")
                 return
-            ignore = skip_music if folder == "sounds" else None
+            if folder == "sounds":
+                ignore = skip_music
+            elif folder == "data":
+                ignore = skip_user_state
+            else:
+                ignore = None
             shutil.copytree(asset_src, os.path.join(BUNDLE, folder), dirs_exist_ok=True, ignore=ignore)
-        print("Copied docks, lib and sounds into the bundle.")
+        print("Copied docks, lib, sounds and data into the bundle.")
         print("Replacing compiled output in release folder...")
         cst_dest = os.path.join(RELEASE_DIR, NVGT_OUT)
         if os.path.exists(cst_dest):

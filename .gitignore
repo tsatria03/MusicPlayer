@@ -4,3 +4,6 @@ New File*.txt
 lib/
 releases/
 mpl/sounds/app/music/
+
+# User state written at runtime (saved preferences), not a shipped asset
+mpl/data/main/config/options.plr
