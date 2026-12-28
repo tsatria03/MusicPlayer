@@ -1,4 +1,5 @@
-float SEEK_AMOUNT = 1000.0;
+float SEEK_AMOUNT = 5000.0; // seek step for the Alt arrows and the playing-tree rewind/fast forward; set by the number row (1-9), default 5 seconds
+float ABLOOP_STEP = 1000.0; // fixed 1-second step for the A-to-B loop lengthen/shorten, kept separate from SEEK_AMOUNT so the user's seek amount never changes loop tuning
 float abloopstart=-1, abloopend=-1; // A-to-B loop points in milliseconds, -1 when unset
 int abloopactive=0; // 1 while the A-to-B loop is running
 double musicvolume=0, musicpan=0, musicpitch=100;

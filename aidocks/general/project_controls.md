@@ -26,12 +26,13 @@ The library is three levels, artist/album/track ([[project_sound_layout]], [[pro
 
 ## Modifier combos
 
-- Alt+Left / Alt+Right: seek back / forward by SEEK_AMOUNT (1000 ms).
-- Alt+R: restart the track from 0. Alt+L: speak track position as "M:SS of M:SS".
+- Alt+Left / Alt+Right: seek back / forward by SEEK_AMOUNT (a mutable global, default 5000 ms, set by the number row 1-9).
+- Alt+R: restart the track from 0 (also the "restart" leaf in the playing tree). Alt+L: speak track position as "M:SS of M:SS".
 - Shift+Left / Shift+Right: previous / next album within the current artist (change_album).
 - Control+Left / Control+Right: previous / next track within the current album (shuffle_current).
 - Alt+E: toggle the audio effects on or off (globals/effects.nvgt).
-- Shift+Dash / Shift+Equals: shorten / lengthen the A-to-B loop end by SEEK_AMOUNT. Shift+Backspace: clear the loop.
+- Shift+number row 1-9: set the seek amount (SEEK_AMOUNT, ms) to 1/5/10/15/20/30/45/60/90 seconds; speaks "seeking set to X". One-shot, guarded with shift_is_down() and !alt_is_down(). Does not require playback. The amount drives the Alt arrows and the tree rewind/fast forward (act_set_seek_amount in musicfuncts.nvgt). Plain digits and 0 are unbound.
+- Shift+Dash / Shift+Equals: shorten / lengthen the A-to-B loop end by ABLOOP_STEP (a fixed 1000 ms, deliberately independent of the user-settable SEEK_AMOUNT so the seek amount never coarsens loop tuning). Shift+Backspace: clear the loop.
 
 The three arrow blocks are mutually exclusive: each guards against the other modifiers (and Alt) so plain, Shift and Control never overlap. The shuffle keys mirror the ladder: O artist, R album, G track.
 

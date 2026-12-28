@@ -258,6 +258,16 @@ float newtime = min(duration, current + SEEK_AMOUNT);
 musicpool.items[musicslot].handle.seek(newtime);
 }
 }
+/* Set the seek amount (SEEK_AMOUNT, in ms) used by the Alt arrows and the playing-tree rewind/fast forward.
+Bound to the number row 1-9 (handle_player_keys); does not need a track playing. Speaks "seeking set to X",
+singular "second" for 1000 ms. */
+void act_set_seek_amount(float ms)
+{
+SEEK_AMOUNT = ms;
+int secs = int(ms / 1000.0);
+if(secs == 1) speak("seeking set to 1 second");
+else speak("seeking set to " + secs + " seconds");
+}
 
 /* Play one specific track chosen from the Library tree (show_player in menus/menu.nvgt): set the
 artist/album/track selection to it and start it looping. */
@@ -325,19 +335,20 @@ void enforce_abloop()
 if(abloopactive==1 and musicpool.sound_is_playing(musicslot) and musicpool.items[musicslot].handle.position >= abloopend)
 musicpool.items[musicslot].handle.seek(abloopstart);
 }
-/* Resize an active loop by moving its end B one seek-step (Shift+equals grows, Shift+dash shrinks); growing lets
-you extend past where the trapped playhead can reach. Grow caps at the track length; shrink never crosses A. */
+/* Resize an active loop by moving its end B one ABLOOP_STEP (Shift+equals grows, Shift+dash shrinks); growing lets
+you extend past where the trapped playhead can reach. Grow caps at the track length; shrink never crosses A. Uses
+the fixed 1-second ABLOOP_STEP, not SEEK_AMOUNT, so changing the seek amount never coarsens loop tuning. */
 void act_abloop_grow()
 {
 if(abloopactive!=1) { speak("no loop set"); return; }
 if(!musicpool.sound_is_playing(musicslot)) return;
-abloopend = min(musicpool.items[musicslot].handle.length, abloopend + SEEK_AMOUNT);
+abloopend = min(musicpool.items[musicslot].handle.length, abloopend + ABLOOP_STEP);
 speak("loop B "+format_time(abloopend));
 }
 void act_abloop_shrink()
 {
 if(abloopactive!=1) { speak("no loop set"); return; }
-if(abloopend - SEEK_AMOUNT > abloopstart) abloopend -= SEEK_AMOUNT; // stop at A, never cross it
+if(abloopend - ABLOOP_STEP > abloopstart) abloopend -= ABLOOP_STEP; // stop at A, never cross it
 speak("loop B "+format_time(abloopend));
 }
 void act_abloop_announce()

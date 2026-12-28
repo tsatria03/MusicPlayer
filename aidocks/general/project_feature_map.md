@@ -12,8 +12,8 @@ Since 2.8 the app is a non-visual audio_form (screen reader plus keyboard, no vi
 
 ## Playback
 - Launches into a random artist, album and track, looping (start_playback).
-- Pause/resume Space; seek back/forward Alt+Left/Right (SEEK_AMOUNT 1 s); restart Alt+R; speak position Alt+L.
-- A-to-B loop: dash sets A, equals sets B and starts looping, backspace clears; Shift+dash/Shift+equals shrink/grow the end, Shift+backspace speaks the range ([[project_ab_loop_plan]]). Clears on any track change.
+- Pause/resume Space; restart Alt+R (and the "restart" tree leaf); seek back/forward Alt+Left/Right by SEEK_AMOUNT; speak position Alt+L. Shift plus the number row 1-9 sets SEEK_AMOUNT to 1/5/10/15/20/30/45/60/90 s (default 5 s), driving both the Alt arrows and the tree rewind/fast forward (new in 2.8). A persistent seek amount is the queued 2.9 Playback item; for now it resets to 5 s each launch.
+- A-to-B loop: dash sets A, equals sets B and starts looping, backspace speaks the range; Shift+dash/Shift+equals shrink/grow the end, Shift+backspace clears ([[project_ab_loop_plan]]). Clears on any track change.
 - Window-focus behaviors (Preferences, Window category, all off by default): mute audio, mute speech, or pause the music while another window has the focus (globals/focus.nvgt).
 
 ## Library and navigation

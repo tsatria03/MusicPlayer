@@ -107,6 +107,21 @@ if(abeq and !abshift) act_abloop_set_b();
 if(abeq and abshift) act_abloop_grow();
 if(abback and !abshift) act_abloop_announce();
 if(abback and abshift) act_abloop_clear();
+/* Shift plus the number row 1-9 sets the seek amount (SEEK_AMOUNT) that the Alt arrows and the tree rewind/fast
+forward use. One-shot (key_pressed), guarded on Shift and off the Alt block. The nine values are 1, 5, 10, 15, 20,
+30, 45, 60, 90 seconds; helper speaks "seeking set to X" (act_set_seek_amount, musicfuncts.nvgt). */
+if(shift_is_down() and !alt_is_down())
+{
+if(key_pressed(KEY_1)) act_set_seek_amount(1000.0);
+if(key_pressed(KEY_2)) act_set_seek_amount(5000.0);
+if(key_pressed(KEY_3)) act_set_seek_amount(10000.0);
+if(key_pressed(KEY_4)) act_set_seek_amount(15000.0);
+if(key_pressed(KEY_5)) act_set_seek_amount(20000.0);
+if(key_pressed(KEY_6)) act_set_seek_amount(30000.0);
+if(key_pressed(KEY_7)) act_set_seek_amount(45000.0);
+if(key_pressed(KEY_8)) act_set_seek_amount(60000.0);
+if(key_pressed(KEY_9)) act_set_seek_amount(90000.0);
+}
 if (alt_is_down())
 {
     if (key_repeating(KEY_LEFT))

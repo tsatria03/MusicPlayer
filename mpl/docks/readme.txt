@@ -127,8 +127,9 @@ Playback and seeking:
 
 Space: pause or resume the music.
 Alt plus R: restart the current track from the beginning.
-Alt plus left arrow: seek backward in the current track.
-Alt plus right arrow: seek forward in the current track.
+Shift plus a number key, 1 through 9: set how far the seek keys jump. In order the amounts are 1, 5, 10, 15, 20, 30, 45, 60 and 90 seconds, so Shift plus 1 is 1 second and Shift plus 9 is 90 seconds. The app speaks the new amount, and it starts at 5 seconds. This affects the Alt plus left and right arrows and the rewind and fast forward items in the playing list.
+Alt plus left arrow: seek backward in the current track by the seek amount.
+Alt plus right arrow: seek forward in the current track by the seek amount.
 Alt plus L: announce your position in the current track.
 
 A-to-B loop:
