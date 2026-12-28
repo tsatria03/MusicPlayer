@@ -17,10 +17,10 @@ The library is three levels, artist/album/track ([[project_sound_layout]], [[pro
 - L: reset volume. P: reset pan. T: reset pitch.
 - Space: pause / resume.
 - Left / Right (no modifier): previous / next artist (change_artist, lands on that artist's first album and first track).
-- Up / Down: raise / lower the adjustment timer by 50 ms (only when the adjustment timer is on).
+- Up / Down: raise / lower the adjustment timer speed by 50 ms (50-500; always active since the on/off was removed 2026-12-28).
 - G: shuffle to a random track in the current album (shuffle_current(3)). R: shuffle to a random album within the current artist, first track (change_album(3)). O: shuffle to a random artist, first album and first track (change_artist(3)). O is the only shuffle that crosses artists.
 - Slash: speak the artist. Semicolon: speak the track (extension stripped). Apostrophe: speak the album. Each speaks that one name only, no lead-in.
-- B: toggle adjustment sounds. X: toggle playback sounds. U: toggle the adjustment timer (speaks "adjustment timer on/off"; the old name was "wait timer", renamed 2026-12-28). M: speak the adjustment timer value ("adjustment timer, X ms"). Backslash: toggle shuffle sounds. Since 2.9 the U on/off is two-way synced with the General "Enable the adjustment timer" checkbox (timeadjust) and persists on Save.
+- B: toggle adjustment sounds. X: toggle playback sounds. M: speak the adjustment timer value ("adjustment timer, X ms"). Backslash: toggle shuffle sounds. (The adjustment timer's on/off and its U key were removed 2026-12-28; it is always on, and its speed is the General "Adjustment timer speed" list, 50-500 ms, two-way synced with Up/Down and persisted. The old name was "wait timer", renamed 2026-12-28.)
 - Y: lock / unlock the keys (see below). Escape: open the exit confirmation menu, or quit straight away when the ask-to-quit preference is off. While the prompt is open the music pauses and resumes, unless the "pause on escape" General preference (`pauseonescape`, default 1) is off ([[project_code_map]], menu.nvgt).
 - Dash / Equals / Backspace: the A-to-B loop. Dash sets loop point A, Equals sets B and starts looping, Backspace speaks the loop range. Each is read once per frame and then split by Shift (the read-a-key-once rule, [[project_nvgt_gotchas]]). State in dec.nvgt, helpers in musicfuncts.nvgt ([[project_ab_loop_plan]]).
 

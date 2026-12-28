@@ -31,7 +31,7 @@ Since 2.8 the app is a non-visual audio_form (screen reader plus keyboard, no vi
 - Per-type presets, saved/loaded/renamed/deleted as plain key=value .mpf files, via a preset list and Save/Rename/Delete buttons ([[project_forms_build_plan]] Section 4c).
 
 ## Preferences (Preferences tab: apply live, persisted by one Save settings button)
-- General: ask to quit on escape (off makes escape quit straight away); pause the music when pressing escape (on by default; pauses the music while the exit prompt is open, off leaves it playing; only relevant while ask-to-quit is on); enable the adjustment timer (2.9, the `timeadjust` on/off, default off, two-way synced with the U key). Added 2026-12-28.
+- General: ask to quit on escape (off makes escape quit straight away); pause the music when pressing escape (on by default; pauses the music while the exit prompt is open, off leaves it playing; only relevant while ask-to-quit is on); adjustment timer speed (2.9, a list of the ten 50-500 ms intervals, `adjusttime`, default 250, two-way synced with the Up/Down keys, persisted). Added 2026-12-28.
 - Audio: master output volume (separate from the music volume), output device, and "enable global volume fading" (2.9, flag `fademode`, default on): on fades the music out by volume on quit, off winds the pitch down (fade_volume_pool vs fade_pitch_pool, the StrideRush port).
 - Feedback (2.9): three checkboxes, Adjustment / Playback / Shuffle sounds, two-way synced with the B/X/backslash keys (same flags), persisted on Save.
 - Playback (2.9): seek amount, a list of the nine 1-90 s jump sizes, two-way synced with the Shift+number keys (same SEEK_AMOUNT), persisted on Save. Only the seek amount is built so far.
@@ -42,7 +42,7 @@ The rest of the Playback category (start on last vs random track, track-end beha
 ## Feedback, announcements, timing
 - Feedback sound toggles: B adjustment sounds, X playback sounds (pause, resume, seek, skip), Backslash shuffle sounds. The same three groups are the Preferences Feedback category checkboxes, two-way synced (2.9).
 - Spoken numeric feedback is off by default (spokenvalues); the V/N/H labelled readouts always work. Slash/Semicolon/Apostrophe speak the artist/track/album, one name each.
-- Adjustment timer (renamed from "wait timer" 2026-12-28): U toggles it (250 ms on and adjustable, 500 ms off and fixed), Up/Down change it by 50 ms, M speaks it; it paces the held scroll adjustments. Speech: "adjustment timer on/off", "adjustment timer, X ms".
+- Adjustment timer (renamed from "wait timer" 2026-12-28; its on/off and U key removed 2026-12-28): always on, pacing the held scroll adjustments at `adjusttime` (default 250 ms). Up/Down change the speed by 50 ms (50-500), M speaks it ("adjustment timer, X ms"), and the General "Adjustment timer speed" list sets it too (two-way synced, persisted).
 
 ## App and session
 - Offline, single instance (a second launch alerts and exits).

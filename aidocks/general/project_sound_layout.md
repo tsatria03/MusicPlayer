@@ -19,6 +19,6 @@ Reorganized and renamed on 2026-12-26, all now .ogg (some were .wav). The code's
 - sounds/main/ui/menu/: the menu sounds setupmenu() uses (click.ogg, enter.ogg, open.ogg; edge reuses click, close reuses enter, no wrap sound). UNCHANGED.
 - sounds/main/misc/audio/: parameter-adjust blips: volume.ogg (was voluchange), pan.ogg (panchange), pitch.ogg (pitchchange).
 - sounds/main/misc/control/: play.ogg, pause.ogg, next.ogg, previous.ogg (was prev), choose.ogg (artist and album change, was foldchange), skip.ogg (Alt+Right / the fast-forward seek; renamed from seek.ogg 2026-12-27), rewind.ogg (Alt+Left seek back AND Alt+R restart; old code used seekback for both), shake1.ogg/shake2.ogg (shuffle), lock.ogg, unlock.ogg, exit.ogg.
-- sounds/main/misc/global/: switchon.ogg/switchoff.ogg (X and B toggles), toggleon.ogg/toggleoff.ogg (U adjustment-timer toggle), medalbutton1.ogg/medalbutton2.ogg/medalbutton3.ogg (adjustment-timer adjust).
+- sounds/main/misc/global/: switchon.ogg/switchoff.ogg (X and B toggles), toggleon.ogg/toggleoff.ogg (were the U adjustment-timer toggle; unused since that toggle was removed 2026-12-28, files kept), medalbutton1.ogg/medalbutton2.ogg/medalbutton3.ogg (adjustment-timer speed change, Up/Down).
 
 Several of these were taken from other apps and games (Spotify skip sounds, an old iOS sounds folder, Survive the Wild timer sounds), per the changelog ([[project_version_history]]).
