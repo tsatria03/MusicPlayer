@@ -22,7 +22,7 @@ The library is three levels, artist/album/track ([[project_sound_layout]], [[pro
 - Slash: speak the artist. Semicolon: speak the track (extension stripped). Apostrophe: speak the album. Each speaks that one name only, no lead-in.
 - B: toggle adjustment sounds. X: toggle playback sounds. U: toggle the wait-timer feature. M: speak the timer value. Backslash: toggle shuffle sounds.
 - Y: lock / unlock the keys (see below). Escape: open the exit confirmation menu, or quit straight away when the ask-to-quit preference is off ([[project_code_map]], menu.nvgt).
-- Dash / Equals / Backspace: the A-to-B loop. Dash sets loop point A, Equals sets B and starts looping, Backspace clears it. Each is read once per frame and then split by Shift (the read-a-key-once rule, [[project_nvgt_gotchas]]). State in dec.nvgt, helpers in musicfuncts.nvgt ([[project_ab_loop_plan]]).
+- Dash / Equals / Backspace: the A-to-B loop. Dash sets loop point A, Equals sets B and starts looping, Backspace speaks the loop range. Each is read once per frame and then split by Shift (the read-a-key-once rule, [[project_nvgt_gotchas]]). State in dec.nvgt, helpers in musicfuncts.nvgt ([[project_ab_loop_plan]]).
 
 ## Modifier combos
 
@@ -31,7 +31,7 @@ The library is three levels, artist/album/track ([[project_sound_layout]], [[pro
 - Shift+Left / Shift+Right: previous / next album within the current artist (change_album).
 - Control+Left / Control+Right: previous / next track within the current album (shuffle_current).
 - Alt+E: toggle the audio effects on or off (globals/effects.nvgt).
-- Shift+Dash / Shift+Equals: shorten / lengthen the A-to-B loop end by SEEK_AMOUNT. Shift+Backspace: speak the loop range.
+- Shift+Dash / Shift+Equals: shorten / lengthen the A-to-B loop end by SEEK_AMOUNT. Shift+Backspace: clear the loop.
 
 The three arrow blocks are mutually exclusive: each guards against the other modifiers (and Alt) so plain, Shift and Control never overlap. The shuffle keys mirror the ladder: O artist, R album, G track.
 

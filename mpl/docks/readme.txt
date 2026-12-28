@@ -135,10 +135,10 @@ A-to-B loop:
 
 Dash: set loop point A at the current spot.
 Equals: set loop point B at the current spot and start the loop.
-Backspace: clear the loop.
+Backspace: speak the loop's start and end points.
 Shift plus equals: lengthen the loop, moving its end one second later.
 Shift plus dash: shorten the loop, moving its end one second earlier.
-Shift plus backspace: speak the loop's start and end points.
+Shift plus backspace: clear the loop.
 
 Announcing the current selection:
 
