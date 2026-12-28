@@ -72,6 +72,10 @@ Adjustment sounds: the blips when you change volume, pan or pitch. Same as the B
 Playback sounds: the blips for pausing, resuming, seeking and skipping. Same as the X key.
 Shuffle sounds: the sound played when you shuffle. Same as the backslash key.
 
+Playback
+
+Seek amount: how far the Alt plus left and right arrows, and the rewind and fast forward items, jump. The choices are 1, 5, 10, 15, 20, 30, 45, 60 and 90 seconds. This is the same setting as Shift plus the number keys, and it starts at 5 seconds.
+
 Speech
 
 Configure voice: opens a dialog to choose whether to use your screen reader or a specific voice, and to set that voice's rate, pitch and volume. It has its own Save and Cancel buttons.

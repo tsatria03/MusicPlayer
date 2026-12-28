@@ -1,6 +1,6 @@
 ---
 name: project_feature_map
-description: What MusicPlayer does today, read from the code as of version 2.9 (the 2.8 forms rebuild and A-to-B loop, plus the 2.9 Feedback preferences category); the behavior, not the readme's wording
+description: What MusicPlayer does today, read from the code as of version 2.9 (the 2.8 forms rebuild and A-to-B loop, plus the 2.9 Feedback and Playback preferences categories); the behavior, not the readme's wording
 metadata:
   type: project
 ---
@@ -12,7 +12,7 @@ Since 2.8 the app is a non-visual audio_form (screen reader plus keyboard, no vi
 
 ## Playback
 - Launches into a random artist, album and track, looping (start_playback).
-- Pause/resume Space; restart Alt+R (and the "restart" tree leaf); seek back/forward Alt+Left/Right by SEEK_AMOUNT; speak position Alt+L. Shift plus the number row 1-9 sets SEEK_AMOUNT to 1/5/10/15/20/30/45/60/90 s (default 5 s), driving both the Alt arrows and the tree rewind/fast forward (new in 2.8). A persistent seek amount is the queued 2.9 Playback item; for now it resets to 5 s each launch.
+- Pause/resume Space; restart Alt+R (and the "restart" tree leaf); seek back/forward Alt+Left/Right by SEEK_AMOUNT; speak position Alt+L. Shift plus the number row 1-9 sets SEEK_AMOUNT to 1/5/10/15/20/30/45/60/90 s (default 5 s), driving both the Alt arrows and the tree rewind/fast forward (new in 2.8). The same value is the Preferences Playback category's seek-amount list and is persisted on Save (2.9), so it survives a restart.
 - A-to-B loop: dash sets A, equals sets B and starts looping, backspace speaks the range; Shift+dash/Shift+equals shrink/grow the end, Shift+backspace clears ([[project_ab_loop_plan]]). Clears on any track change.
 - Window-focus behaviors (Preferences, Window category, all off by default): mute audio, mute speech, or pause the music while another window has the focus (globals/focus.nvgt).
 
@@ -34,9 +34,10 @@ Since 2.8 the app is a non-visual audio_form (screen reader plus keyboard, no vi
 - General: ask to quit on escape (off makes escape quit straight away).
 - Audio: master output volume (separate from the music volume), output device.
 - Feedback (2.9): three checkboxes, Adjustment / Playback / Shuffle sounds, two-way synced with the B/X/backslash keys (same flags), persisted on Save.
+- Playback (2.9): seek amount, a list of the nine 1-90 s jump sizes, two-way synced with the Shift+number keys (same SEEK_AMOUNT), persisted on Save. Only the seek amount is built so far.
 - Speech: configure and preview the text-to-speech voice.
 - Window: mute audio, mute speech, pause music, each when the window is unfocused.
-The Playback category, plus a few more General/Audio/Speech toggles, is still planned for a later 2.9 entry ([[project_roadmap]]).
+The rest of the Playback category (start on last vs random track, track-end behavior), plus a few more General/Audio/Speech toggles, is still planned for later 2.9 entries ([[project_roadmap]]).
 
 ## Feedback, announcements, timing
 - Feedback sound toggles: B adjustment sounds, X playback sounds (pause, resume, seek, skip), Backslash shuffle sounds. The same three groups are the Preferences Feedback category checkboxes, two-way synced (2.9).

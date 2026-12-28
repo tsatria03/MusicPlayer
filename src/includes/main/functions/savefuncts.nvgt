@@ -27,6 +27,7 @@ if(st.d.exists("resumefeedback")) resumefeedback = st.read_int("resumefeedback")
 if(st.d.exists("seekfeedback")) seekfeedback = st.read_int("seekfeedback");
 if(st.d.exists("skipfeedback")) skipfeedback = st.read_int("skipfeedback");
 if(st.d.exists("shufflefeedback")) shufflefeedback = st.read_int("shufflefeedback");
+if(st.d.exists("seekamount")) SEEK_AMOUNT = st.read_int("seekamount"); // Playback category (2.9): the seek step
 }
 void writepreffs()
 {
@@ -45,6 +46,7 @@ st.add("resumefeedback", resumefeedback);
 st.add("seekfeedback", seekfeedback);
 st.add("skipfeedback", skipfeedback);
 st.add("shufflefeedback", shufflefeedback);
+st.add("seekamount", int(SEEK_AMOUNT)); // Playback category (2.9)
 st.save();
 }
 

@@ -155,7 +155,16 @@ int shufcheck = prefs.create_checkbox("Shuffle sounds", shufflefeedback==1);
 prefs.assign_to_tree_node(adjcheck, sectree, feednode);
 prefs.assign_to_tree_node(playcheck, sectree, feednode);
 prefs.assign_to_tree_node(shufcheck, sectree, feednode);
-// Speech category: buttons to configure and preview the text-to-speech voice (tts_config in deps/speech.nvgt). Placed before Window for the order General, Audio, Feedback, Speech, Window.
+// Playback category (2.9): the seek amount, as a list of the nine Shift+1-9 jump sizes, two-way synced with those keys and persisted. Placed after Feedback. More Playback settings (start track, track-end) are planned.
+int[] seekvals = {1000,5000,10000,15000,20000,30000,45000,60000,90000}; // ms; must match the Shift+number values in handle_player_keys (globals/music.nvgt)
+int playbacknode = prefs.add_tree_item(sectree, -1, "Playback");
+int seeklist = prefs.create_list("Seek amount");
+for(uint sv=0; sv<seekvals.length(); sv++) { int secs = seekvals[sv]/1000; prefs.add_list_item(seeklist, secs==1 ? "1 second" : ""+secs+" seconds"); }
+int seekidx = 1; // default 5 seconds; corrected to the current SEEK_AMOUNT (readpreffs ran first, so this honors a saved value)
+for(uint sv=0; sv<seekvals.length(); sv++) { if(seekvals[sv]==int(SEEK_AMOUNT)) { seekidx = sv; break; } }
+prefs.set_list_position(seeklist, seekidx, false);
+prefs.assign_to_tree_node(seeklist, sectree, playbacknode);
+// Speech category: buttons to configure and preview the text-to-speech voice (tts_config in deps/speech.nvgt). Placed before Window for the order General, Audio, Feedback, Playback, Speech, Window.
 int speechnode = prefs.add_tree_item(sectree, -1, "Speech");
 int configurebtn = prefs.create_button("Configure voice");
 int previewbtn = prefs.create_button("Preview voice");
@@ -178,6 +187,8 @@ f.focus(kbarea);
 bool last_playing = musicpool.sound_is_playing(musicslot); // the play/pause leaf's label follows the playing state
 // Feedback-checkbox shadows: last-seen checkbox state per group. Change-detection drives a two-way sync with the keys (below), without relying on subform focus.
 int last_adj = volsound, last_play = pausefeedback, last_shuf = shufflefeedback;
+// Seek-amount list shadows: the same change-detection, between the list and SEEK_AMOUNT (which the Shift+number keys also set).
+int last_seekpos = seekidx; float last_seek = SEEK_AMOUNT;
 while(true)
 {
 wait(5);
@@ -362,6 +373,11 @@ else if(pausefeedback != last_play) { last_play = pausefeedback; prefs.set_check
 int shuf_cb = prefs.is_checked(shufcheck) ? 1 : 0;
 if(shuf_cb != last_shuf) { shufflefeedback = shuf_cb; last_shuf = shuf_cb; }
 else if(shufflefeedback != last_shuf) { last_shuf = shufflefeedback; prefs.set_checkbox_mark(shufcheck, shufflefeedback==1); }
+/* Playback seek-amount list, two-way synced with the Shift+number keys. If the list moved, the user picked a
+value; otherwise if SEEK_AMOUNT moved (a key), snap the list to it. */
+int seekpos = prefs.get_list_position(seeklist);
+if(seekpos >= 0 and seekpos != last_seekpos) { SEEK_AMOUNT = seekvals[seekpos]; last_seekpos = seekpos; last_seek = SEEK_AMOUNT; }
+else if(SEEK_AMOUNT != last_seek) { last_seek = SEEK_AMOUNT; for(uint sv=0; sv<seekvals.length(); sv++) { if(seekvals[sv]==int(SEEK_AMOUNT)) { prefs.set_list_position(seeklist, sv, false); last_seekpos = sv; break; } } }
 // Audio: switch the output device when the list selection changes; follow the master volume slider (but don't fight an active unfocus-mute).
 int dp = prefs.get_list_position(devlist);
 if(dp >= 0 and (dp+1) != sound_output_device)

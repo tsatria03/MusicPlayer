@@ -7,7 +7,7 @@ metadata:
 
 The authoritative, player-facing history is mpl/docks/changelog.txt. Read it before changing an existing feature, to see what was decided. Do not duplicate every entry here; this memory is the map. The changelog format (New in X. headers, newest on top, the Added / Made it so ... now / Fixed a bug where / Removed openings, a version-bump per block) is covered in [[feedback_changelog_rules]].
 
-Current version: 2.9 (build/version.txt), block open with its first entry, the Feedback preferences category. 2.8 is closed at its 10-entry cap (the forms rebuild, the A-to-B loop, the Shift-plus-number seek amount, and the docs updates). 2.7 is closed at its 10 entries. The full 2.9 arc entry below is written when the block closes, per the refresh note in this file.
+Current version: 2.9 (build/version.txt), block open with its first two entries, the Feedback preferences category and the Playback category's seek-amount setting. 2.8 is closed at its 10-entry cap (the forms rebuild, the A-to-B loop, the Shift-plus-number seek amount, and the docs updates). 2.7 is closed at its 10 entries. The full 2.9 arc entry below is written when the block closes, per the refresh note in this file.
 
 ## The arc, oldest to newest
 

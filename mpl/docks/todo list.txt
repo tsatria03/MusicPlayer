@@ -1,6 +1,7 @@
 ####These are the things that need to be finished for future versions of the app.
 
-****Unfinished. Add a Playback settings category for the seek amount, whether to start on the last track or a random one, and what happens when a track ends.
+****Unfinished. Add a setting for whether to start on the last track you played or a random one.
+****Unfinished. Add a setting for what happens when a track ends, such as repeating it, playing the next one, or a random one.
 ****Unfinished. Add a setting to remember your volume, pan, pitch and sound settings between sessions.
 ****Unfinished. Add a setting to make volume and pitch changes fade smoothly instead of jumping.
 ****Unfinished. Add a setting to choose how quickly volume, pan and pitch change when you hold the adjust keys.
@@ -9,6 +10,7 @@
 
 ##These are the things that are already finished from earlier versions of the app.
 
+**Finished. Add a Playback settings category with a setting for choosing the seek amount.
 **Finished. Add a Feedback settings category to turn the adjustment, playback and shuffle sounds on or off.
 **Finished. Add an A to B loop, where you set a start point and an end point in a track and the music repeats between them.
 **Finished. Rebuild the app around audio forms with browsable tabs instead of keyboard shortcuts only. The player tab keeps all the live keys.
