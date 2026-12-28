@@ -1,4 +1,11 @@
 New in 2.8.
+Updated the readme file to cover the new tabbed layout, every setting, the full list of keyboard commands, and a guide to each effect.
+Updated the todo list file with the latest bug fix and feature improvements made to the app.
+Added a Preferences tab that holds your settings in four categories, General, Audio, Speech and Window, applied as you change them and kept with a Save settings button.
+Added an Effects tab where you can turn on an audio effect such as reverb or echo, adjust its settings live, and save, rename and delete your own presets for each effect.
+Added a Controls tab with sliders for volume, pitch and pan, each with a button to reset it to its default.
+Added a Library tab with a tree of your whole music collection that you can browse by artist, then album, then track, and press enter or space on a track to play it.
+Made it so the app is now organized into tabs that you move between with the left and right arrows. The first is the Player tab, which keeps all of the playback keys and adds a list of common actions: previous, play or pause, next, rewind, restart, fast forward, and shuffling by artist, album or track.
 Made it so pressing escape now pauses the music while the exit menu is open, and resumes it when you close the menu.
 New in 2.7.
 Added artist support. Your music is now organized by artist, then album, then track, instead of a single list of folders.

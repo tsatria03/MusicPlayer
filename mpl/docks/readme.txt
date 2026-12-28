@@ -1,53 +1,256 @@
 Welcome to music player!
 
-This app is not anything fancy, although it does come with a few features to customize your playing experience.
-This program is for those who want to listen to music of different types, mainly games.
-I made this because sometimes other apps get a bit too complicated to use to control audio files being played. This is especially true when I want to adjust certain parameters, such as speed and pitch, but apps like foobar aren't so good at doing this because of its lack of accessibility in the DS effects panel. That's where my simple music player comes in. It's simplistic, easy to use, and very flexible.
+Music player is a simple, fully accessible music player for your own collection, made for screen reader users. Everything is spoken and the whole app runs from the keyboard, so you can use it with your eyes closed; there are no visuals and nothing to point at. When you open it, it picks a random track from a random album and artist, starts playing, and loops it while you explore.
+
+Moving around the app
+
+The app is laid out as a row of tabs: Player, Library, Controls, Effects and Preferences. Move between the tabs with the left and right arrow keys. Within a tab, press Tab to step forward through that tab's controls and Shift plus Tab to step back.
+
+The Player tab is special. It holds a keyboard area that captures all of the live playback keys listed later in this file, so while you are in that keyboard area the arrow keys and letters control the music rather than the form, exactly like the older versions of the app. Step out of it with Tab to reach the rest of the controls.
+
+Player tab
+
+The Player tab has two parts.
+
+First is the keyboard area, which keeps every live key described under "Keyboard commands" below. This is where you control playback, volume, pan, pitch, seeking, shuffling, the spoken readouts, the feedback sounds, the keys lock and the exit prompt.
+
+Second is a list called "playing," a set of the most common actions you can arrow through and run with enter instead of remembering a key:
+
+previous, which opens into artist, album and track, to step back by that amount.
+play or pause, whose label follows what the music is doing.
+next, which also opens into artist, album and track.
+rewind, to seek backward in the track.
+restart, to start the current track over.
+fast forward, to seek forward in the track.
+shuffle, which opens into artist, album and track, to jump to a random one.
+
+Library tab
+
+The Library tab holds a tree called "Music" containing your whole collection, arranged by artist, then album, then track. Expand an artist to see its albums, expand an album to see its tracks, and press enter or space on a track to play it. The tree opens with the track you are currently playing already selected, so you always know where you are.
+
+Controls tab
+
+The Controls tab has three sliders, then three reset buttons:
+
+Volume, in decibels, how loud the music plays.
+Pitch, in semitones, how high or low it sounds. Lower is deeper and slower; higher is brighter and faster.
+Pan, how far the sound sits to the left or right, with center balanced in both ears.
+
+The sliders and the keyboard keys stay in step, so whichever you use, the other follows. After the sliders, Reset volume, Reset pitch and Reset pan each snap their value back to its default.
+
+Effects tab
+
+The Effects tab lets you apply one audio effect to the music and shape it. Its controls, in order:
+
+An effect type list: none, echo, reverb, lowpass, highpass, chorus, distortion, phaser or flanger. Choosing one loads its settings; choosing none selects no effect.
+A preset list for the chosen effect, starting with "default" and any presets you have saved, and ending with "custom."
+
+A set of sliders for the chosen effect, which you can adjust as you listen. See the effect reference at the end of this file for what each slider does.
+Delete preset, Rename preset and Save preset buttons, for managing your own presets of the current effect.
+
+Effects are turned on and off as a whole by holding alt and pressing E. A chosen effect is only audible while effects are on.
+
+Preferences tab
+
+The Preferences tab holds your settings. You first reach a tree of categories called Sections; choose one and press Tab to step into its page of settings. Settings take effect as soon as you change them, so you can try them out, and a Save settings button, reachable from any category, keeps them for next time. If you change settings and do not save, they return to their last saved state the next time you open the app.
+
+The categories and their settings:
+
+General
+
+Ask to quit the app when pressing escape. When this is on, escape opens a menu asking whether to exit. When it is off, escape exits straight away.
+
+Audio
+
+Output device: which sound device the music plays through.
+Master volume: the overall output level of the whole app, in decibels, separate from the music volume on the Controls tab.
+
+Speech
+
+Configure voice: opens a dialog to choose whether to use your screen reader or a specific voice, and to set that voice's rate, pitch and volume. It has its own Save and Cancel buttons.
+Preview voice: speaks a short line so you can hear the current voice.
+
+Window
+
+Mute the audio when the window is not focused: while another window has the focus the app goes silent, and the sound returns when you switch back to it.
+Mute speech when the window is not focused: while another window has the focus the app stops speaking, and speech resumes when you switch back.
+Pause the music when the window is not focused: while another window has the focus the music pauses, and it picks up from the same spot when you switch back.
 
 Keyboard commands
 
-Letter, E: Increase music volume by 1 decibel, if pressed/held down.
-Letter, Q: Decrease music volume by 1 decibel, if pressed/held down.
-Letter, W: Increase music volume by 5 decibels, if pressed.
-Letter, S: Decrease music volume by 5 decibels, if pressed.
-Letter, D: Increase pan by 1 step, if pressed/held down.
-Letter, A: Decrease pan by 1 step, if pressed/held down.
-Letter, C: Increase pan by 5 steps, if pressed.
-Letter, Z: Decrease pan by 5 steps, if pressed.
-Letter, I: Increase pitch by 1 semitone, if pressed/held down.
-Letter, K: Decrease pitch by 1 semitone, if pressed/held down.
-Letter, J: Increase pitch by 5 semitones, if pressed.
-Letter, F: Increase pitch by 5 semitones, if pressed.
-Letter, G: Shuffles to a random track in the current album, if pressed.
-Letter, R: Shuffles to a random album within the current artist, if pressed.
-Letter, O: Shuffles to a random artist, if pressed.
-Letter, V: Announce current music volume, if pressed.
-Letter, N: Announce current music pan, if pressed.
-Letter, H: Announce current music pitch, if pressed.
-Letter, L: Resets music volume back to default, if pressed.
-Letter, P: Resets music pan back to default, if pressed.
-Letter, T: Resets music pitch back to default, if pressed.
-Letter, M: Announce the wait timer's value in ms, if pressed.
-Letter, B: Turns the adjustment sounds on or off, if pressed.
-Letter, X: Turns the playback sounds on or off, if pressed.
-Letter, U: Turns on or off the wait timer for adjusting effects, if pressed.
-Spacebar: Pause/resume music, if pressed.
-Left arrow: Cycles backward through the artists, if pressed.
-Right arrow: Cycles forward through the artists, if pressed.
-Up arrow: Increase the wait timer for adjusting effects, if pressed.
-Down arrow: Decrease the wait timer for adjusting effects, if pressed.
-Shift plus Left arrow: Cycles backward through the albums in the current artist, if pressed.
-Shift plus Right arrow: Cycles forward through the albums in the current artist, if pressed.
-Control plus Left arrow: Cycles backward through the tracks in the current album, if pressed.
-Control plus Right arrow: Cycles forward through the tracks in the current album, if pressed.
-Alt plus Letter R: Restarts the currently playing track, if pressed.
-Alt plus Letter L: Announce the position of the currently playing track, if pressed.
-Alt plus Left arrow: Seeks backward in the currently playing track, if pressed.
-Alt plus Right arrow: Seeks forward in the currently playing track, if pressed.
-Slash: Announce the current artist, if pressed.
-Semicolon: Announce the current track, if pressed.
-Apostrophe: Announce the current album, if pressed.
-Backslash: Turns the shuffle sounds on or off, if pressed.
-Escape: Exit the program, if pressed.
+These work while the Player tab's keyboard area is focused.
+
+Volume:
+
+E: increase the music volume by 1 decibel, held to repeat.
+Q: decrease the music volume by 1 decibel, held to repeat.
+W: increase the music volume by 5 decibels.
+S: decrease the music volume by 5 decibels.
+L: reset the music volume to its default.
+V: announce the current music volume.
+
+Pan:
+
+D: move the pan toward the right by 1, held to repeat.
+A: move the pan toward the left by 1, held to repeat.
+C: move the pan toward the right by 5.
+Z: move the pan toward the left by 5.
+P: reset the pan to center.
+N: announce the current pan.
+
+Pitch:
+
+I: increase the pitch by 1 semitone, held to repeat.
+K: decrease the pitch by 1 semitone, held to repeat.
+J: increase the pitch by 5 semitones.
+F: decrease the pitch by 5 semitones.
+T: reset the pitch to its default.
+H: announce the current pitch.
+
+Browsing your music:
+
+Left arrow: go to the previous artist.
+Right arrow: go to the next artist.
+Shift plus left arrow: go to the previous album in the current artist.
+Shift plus right arrow: go to the next album in the current artist.
+Control plus left arrow: go to the previous track in the current album.
+Control plus right arrow: go to the next track in the current album.
+
+Shuffle:
+
+O: shuffle to a random artist.
+R: shuffle to a random album within the current artist.
+G: shuffle to a random track in the current album.
+
+Playback and seeking:
+
+Space: pause or resume the music.
+Alt plus R: restart the current track from the beginning.
+Alt plus left arrow: seek backward in the current track.
+Alt plus right arrow: seek forward in the current track.
+Alt plus L: announce your position in the current track.
+
+Announcing the current selection:
+
+Slash: announce the current artist.
+Apostrophe: announce the current album.
+Semicolon: announce the current track.
+
+Sounds and feedback:
+
+B: turn the adjustment sounds on or off.
+X: turn the playback sounds on or off.
+Backslash: turn the shuffle sounds on or off.
+
+Effects:
+
+Alt plus E: turn effects on or off.
+
+The adjustment wait timer:
+
+U: turn the wait timer for adjustments on or off.
+Up arrow: increase the wait timer.
+Down arrow: decrease the wait timer.
+M: announce the wait timer's value in milliseconds.
+
+Locking and exiting:
+
+Y: lock or unlock the keys. While locked, only Y and escape work.
+Escape: open the exit menu, or exit straight away if you have turned off "ask to quit" in Preferences. Escape works even while the keys are locked.
+
+Effect reference
+
+Here is what each effect on the Effects tab does and what its sliders control. Only one effect can be active at a time, and switching to a different effect starts its sliders at their defaults.
+
+Echo
+
+Repeats the sound after a short delay, like a shout bouncing back in a canyon or an empty warehouse.
+
+dry mix: the volume of the original, untouched sound. Turning it down pushes the sound off into the distance.
+wet mix: the volume of the echoed repeats layered on top.
+
+feedback: how many times the echo repeats. Low values give a single clean bounce; high values give many repeats that slowly fade.
+delay: how long before the first echo is heard. Short delays feel like a small room; long delays feel like a wide open space.
+
+Reverb
+
+Blends many tiny reflections into a smooth tail to recreate the natural ambience of a room. This is the most natural-sounding effect for indoor spaces.
+
+dry mix: the volume of the original, untouched sound.
+wet mix: the volume of the reverb tail mixed in. This one goes higher than on other effects so the reverb can fully wash over the music.
+
+room size: how big the space feels, from a small closet up to a cathedral.
+damping: how soft the walls are. Low values give a bright, reflective room; high values give a soft, muffled one.
+
+width: how far the reverb spreads between your ears. Low keeps it centered; high spreads it wide.
+
+Lowpass
+
+Removes the high frequencies and lets the low ones through, for a muffled, dark sound, as if the music is distant or underwater.
+
+frequency: the cutoff point. Sounds above it are reduced, so lower values muffle more heavily.
+bandwidth: how gradually the cutoff kicks in, from a gentle fade to a sharper edge.
+quality: a slight emphasis right at the cutoff. Low values stay flat and natural; higher ones add a touch of color.
+
+Highpass
+
+The opposite of lowpass: it removes the low frequencies and lets the high ones through, for a thin, hollow, telephone-like sound.
+
+frequency: the cutoff point. Sounds below it are reduced, so higher values thin the sound out more.
+bandwidth: how gradually the cutoff kicks in, from a gentle fade to a sharper edge.
+quality: a slight emphasis right at the cutoff. Low values stay flat and natural; higher ones add a touch of color.
+
+Chorus
+
+Layers several slightly detuned copies of the sound together for a thick, shimmering, wide quality. Good for a magical, underwater or dreamlike feel.
+
+dry mix: the volume of the original, untouched sound.
+wet mix: the volume of the chorused layers mixed in.
+
+feedback: how strong the effect is. Low values give a subtle shimmer; high values give a denser, swirling sound.
+
+min sweep: the shortest point of the wobble.
+max sweep: the longest point of the wobble. A bigger gap between min and max gives a wider sweep.
+
+rate: how fast the wobble moves. Lower values undulate gently; higher values wobble faster.
+
+Distortion
+
+Roughens and saturates the sound for a gritty, aggressive texture, well suited to anything that should feel harsh or electrical.
+
+drive: how hard the sound is pushed. Low values add mild warmth; high values give heavy, grinding distortion.
+
+dry mix: the volume of the original, untouched sound.
+wet mix: the volume of the distorted sound mixed in.
+
+feedback: feeds the distortion back into itself for a more extreme, unstable sound.
+volume: the overall level after distortion. Since distortion tends to get louder, use this to bring the level back down.
+
+Phaser
+
+Sweeps a filter across the sound and mixes it back with the original, for a swirling, jet-like whoosh. Good for a supernatural or otherworldly feel.
+
+dry mix: the volume of the original, untouched sound.
+wet mix: the volume of the swept sound mixed in.
+
+rate: how fast the swirl moves, from a slow creep to a rapid flutter.
+depth: how wide the swirl is, from subtle to dramatic.
+
+feedback: sharpens the effect, making it more metallic and resonant.
+phase: where in the sweep the effect starts. The default works well for most uses.
+
+Flanger
+
+Similar to the phaser but with a more hollow, metallic, jet-engine-like sweep. For the classic flanger sound, keep both delay sliders low.
+
+dry mix: the volume of the original, untouched sound.
+wet mix: the volume of the flanged sound mixed in.
+
+feedback: makes the sweep more hollow and metallic; high values give the most extreme character.
+
+min delay: the shortest point of the sweep. Keep it low for a true flanger sound.
+max delay: the longest point of the sweep. Keep it low too; a bigger gap between min and max gives a wider sweep.
+
+rate: how fast the sweep moves, from a slow glide to a faster mechanical wobble.
 
 Enjoy, and happy listening!
