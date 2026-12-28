@@ -167,12 +167,12 @@ Effects:
 
 Alt plus E: turn effects on or off.
 
-The adjustment wait timer:
+The adjustment timer:
 
-U: turn the wait timer for adjustments on or off.
-Up arrow: increase the wait timer.
-Down arrow: decrease the wait timer.
-M: announce the wait timer's value in milliseconds.
+U: turn the adjustment timer on or off.
+Up arrow: increase the adjustment timer.
+Down arrow: decrease the adjustment timer.
+M: announce the adjustment timer's value in milliseconds.
 
 Locking and exiting:
 

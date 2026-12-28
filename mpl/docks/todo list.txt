@@ -6,7 +6,7 @@
 ****Unfinished. Add a setting to choose how the music fades when you quit, either a volume fade or a pitch wind down.
 ****Unfinished. Add a setting to choose how quickly volume, pan and pitch change when you hold the adjust keys.
 ****Unfinished. Add a setting to turn the spoken volume, pan and pitch readouts on or off.
-****Unfinished. Add a setting to turn the adjustment wait timer on or off.
+****Unfinished. Add a setting to turn the adjustment timer on or off.
 
 ##These are the things that are already finished from earlier versions of the app.
 
