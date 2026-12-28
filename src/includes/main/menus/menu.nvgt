@@ -147,7 +147,15 @@ if(sound_output_device >= 1 and sound_output_device-1 < int(devices.length())) p
 int mastervolslider = prefs.create_slider("Master volume", mastervolume, -100, 0, "decibels", 1);
 prefs.assign_to_tree_node(devlist, sectree, audionode);
 prefs.assign_to_tree_node(mastervolslider, sectree, audionode);
-// Speech category: buttons to configure and preview the text-to-speech voice (tts_config in deps/speech.nvgt). Placed before Window for the order General, Audio, Speech, Window.
+// Feedback category (2.9): three checkboxes for the control-sound groups, mirroring the B/X/backslash keys and the same flags. Placed after Audio. Adjustment = volsound/pansound/pitchsound (B); Playback = pausefeedback/resumefeedback/seekfeedback/skipfeedback (X); Shuffle = shufflefeedback (backslash). Two-way synced in the loop so a key and a checkbox never fight.
+int feednode = prefs.add_tree_item(sectree, -1, "Feedback");
+int adjcheck = prefs.create_checkbox("Adjustment sounds", volsound==1);
+int playcheck = prefs.create_checkbox("Playback sounds", pausefeedback==1);
+int shufcheck = prefs.create_checkbox("Shuffle sounds", shufflefeedback==1);
+prefs.assign_to_tree_node(adjcheck, sectree, feednode);
+prefs.assign_to_tree_node(playcheck, sectree, feednode);
+prefs.assign_to_tree_node(shufcheck, sectree, feednode);
+// Speech category: buttons to configure and preview the text-to-speech voice (tts_config in deps/speech.nvgt). Placed before Window for the order General, Audio, Feedback, Speech, Window.
 int speechnode = prefs.add_tree_item(sectree, -1, "Speech");
 int configurebtn = prefs.create_button("Configure voice");
 int previewbtn = prefs.create_button("Preview voice");
@@ -168,6 +176,8 @@ int prefsub = f.create_subform("Preferences", prefs);
 f.assign_to_tab(prefsub, tabs, 4);
 f.focus(kbarea);
 bool last_playing = musicpool.sound_is_playing(musicslot); // the play/pause leaf's label follows the playing state
+// Feedback-checkbox shadows: last-seen checkbox state per group. Change-detection drives a two-way sync with the keys (below), without relying on subform focus.
+int last_adj = volsound, last_play = pausefeedback, last_shuf = shufflefeedback;
 while(true)
 {
 wait(5);
@@ -340,6 +350,18 @@ askonquit = prefs.is_checked(askcheck) ? 1 : 0;
 muteaudiounfocused = prefs.is_checked(muteaudiocheck) ? 1 : 0;
 mutespeechunfocused = prefs.is_checked(mutespeechcheck) ? 1 : 0;
 pausemusicunfocused = prefs.is_checked(pausecheck) ? 1 : 0;
+/* Feedback checkboxes, two-way synced with the B/X/backslash keys. Each group shares a representative flag.
+If the checkbox changed, the user toggled it: write the whole group. Otherwise, if a key moved the flag, update
+the checkbox mark. A group's flags only ever move together, so one representative is enough. */
+int adj_cb = prefs.is_checked(adjcheck) ? 1 : 0;
+if(adj_cb != last_adj) { volsound = adj_cb; pansound = adj_cb; pitchsound = adj_cb; last_adj = adj_cb; }
+else if(volsound != last_adj) { last_adj = volsound; prefs.set_checkbox_mark(adjcheck, volsound==1); }
+int play_cb = prefs.is_checked(playcheck) ? 1 : 0;
+if(play_cb != last_play) { pausefeedback = play_cb; resumefeedback = play_cb; seekfeedback = play_cb; skipfeedback = play_cb; last_play = play_cb; }
+else if(pausefeedback != last_play) { last_play = pausefeedback; prefs.set_checkbox_mark(playcheck, pausefeedback==1); }
+int shuf_cb = prefs.is_checked(shufcheck) ? 1 : 0;
+if(shuf_cb != last_shuf) { shufflefeedback = shuf_cb; last_shuf = shuf_cb; }
+else if(shufflefeedback != last_shuf) { last_shuf = shufflefeedback; prefs.set_checkbox_mark(shufcheck, shufflefeedback==1); }
 // Audio: switch the output device when the list selection changes; follow the master volume slider (but don't fight an active unfocus-mute).
 int dp = prefs.get_list_position(devlist);
 if(dp >= 0 and (dp+1) != sound_output_device)

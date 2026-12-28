@@ -18,6 +18,15 @@ int idx = devs.find(outputdevice);
 if(idx > 0) sound_output_device = idx;
 }
 }
+// Feedback category (2.9): the control-sound flags. Stored per flag so the groups can diverge later if needed.
+if(st.d.exists("volsound")) volsound = st.read_int("volsound");
+if(st.d.exists("pansound")) pansound = st.read_int("pansound");
+if(st.d.exists("pitchsound")) pitchsound = st.read_int("pitchsound");
+if(st.d.exists("pausefeedback")) pausefeedback = st.read_int("pausefeedback");
+if(st.d.exists("resumefeedback")) resumefeedback = st.read_int("resumefeedback");
+if(st.d.exists("seekfeedback")) seekfeedback = st.read_int("seekfeedback");
+if(st.d.exists("skipfeedback")) skipfeedback = st.read_int("skipfeedback");
+if(st.d.exists("shufflefeedback")) shufflefeedback = st.read_int("shufflefeedback");
 }
 void writepreffs()
 {
@@ -28,6 +37,14 @@ st.add("pausemusicunfocused", pausemusicunfocused);
 st.add("tts_config", tts_dump_config(tts, true)); // voice, rate, pitch, volume and the use-screen-reader flag
 st.add("mastervolume", mastervolume);
 st.add("outputdevice", outputdevice);
+st.add("volsound", volsound); // Feedback category (2.9)
+st.add("pansound", pansound);
+st.add("pitchsound", pitchsound);
+st.add("pausefeedback", pausefeedback);
+st.add("resumefeedback", resumefeedback);
+st.add("seekfeedback", seekfeedback);
+st.add("skipfeedback", skipfeedback);
+st.add("shufflefeedback", shufflefeedback);
 st.save();
 }
 
