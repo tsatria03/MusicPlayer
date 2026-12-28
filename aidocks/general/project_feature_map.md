@@ -22,7 +22,7 @@ Since 2.8 the app is a non-visual audio_form (screen reader plus keyboard, no vi
 - The Library tab's "Music" tree browses the whole collection; Enter or Space on a track plays it.
 
 ## Volume, pan, pitch (keys plus the Controls tab sliders, two-way bound)
-- Volume 0 to -50 dB: E/Q scroll by 1 (held, wait-timer throttled), W/S step by 5, L reset, V speak a label.
+- Volume 0 to -50 dB: E/Q scroll by 1 (held, adjustment-timer throttled), W/S step by 5, L reset, V speak a label.
 - Pan -50 to 50: D/A scroll by 1, C/Z step by 5, P reset, N speak a label.
 - Pitch 25 to 400 percent, worked in semitones: I/K scroll by 0.1 semitone, J/F step by 1 semitone, T reset, H speak. The Controls tab's pitch slider reads in semitones (-24..+24).
 
@@ -42,7 +42,7 @@ The rest of the Playback category (start on last vs random track, track-end beha
 ## Feedback, announcements, timing
 - Feedback sound toggles: B adjustment sounds, X playback sounds (pause, resume, seek, skip), Backslash shuffle sounds. The same three groups are the Preferences Feedback category checkboxes, two-way synced (2.9).
 - Spoken numeric feedback is off by default (spokenvalues); the V/N/H labelled readouts always work. Slash/Semicolon/Apostrophe speak the artist/track/album, one name each.
-- Adjustment wait timer: U toggles it (250 ms on, 500 ms off), Up/Down change it by 50 ms, M speaks it; it paces the held scroll adjustments.
+- Adjustment timer (renamed from "wait timer" 2026-12-28): U toggles it (250 ms on and adjustable, 500 ms off and fixed), Up/Down change it by 50 ms, M speaks it; it paces the held scroll adjustments. Speech: "adjustment timer on/off", "adjustment timer, X ms".
 
 ## App and session
 - Offline, single instance (a second launch alerts and exits).

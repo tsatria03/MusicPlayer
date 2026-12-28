@@ -23,7 +23,7 @@ One DSP effect at a time runs on both the musicpool and feedbackpool mixers, dri
 - Volume `musicvolume`: 0 (loudest) down to -50 decibels. 1 per scroll (E/Q), 5 per step (W/S). Reset (L) returns to 0.
 - Pan `musicpan`: -50 to 50 balance. 1 per scroll (A/D), 5 per step (Z/C). Reset (P) returns to 0.
 - Pitch `musicpitch`: a percentage internally, clamped 25 to 400, but adjusted and spoken in semitones. Scroll (I/K) moves 0.1 semitone, step (J/F) moves 1 semitone, via `musicpitch * pow(2.0, n/12.0)`. Spoken value is `12 * log2(musicpitch/100)`. Reset (T) returns to 100 (0 semitones).
-- `effectstimer` plus `effectstime` throttles the held scroll adjustments (default 500 ms; the U toggle drops it to 250 for faster adjustment). Steps (W/S/J/F/Z/C) ignore the throttle.
+- `adjusttimer` plus `adjusttime` throttles the held scroll adjustments (default 500 ms; the U toggle drops it to 250 for faster adjustment). Steps (W/S/J/F/Z/C) ignore the throttle. (Renamed 2026-12-28 from effectstimer/effectstime, part of the "wait timer" to "adjustment timer" rename; the on/off flag stays `timeadjust`, which the dev kept.)
 - `spokenvalues` (default 0) decides whether each scroll/step speaks the new number; the V/N/H keys always speak a labelled description of the current value.
 
 ## Fade on exit

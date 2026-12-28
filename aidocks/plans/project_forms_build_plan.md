@@ -48,7 +48,7 @@ Navigation. The app's Category tab panel holds the five tabs; left/right switch 
 Control order on each page follows [[feedback_form_control_order]]: lists, then sliders, then checkboxes, then buttons (no inputs in this app).
 
 The six categories and their controls (2.8 shows only General, Audio, Speech and Window; the per-item 2.8-vs-later split below is the dev's pick of 2026-12-27):
-- General (shown in 2.8): a checkbox, "Ask to quit the app when pressing escape" (governs the existing exit menu; off quits straight away), ships in 2.8. The adjustment wait-timer toggle and its speed (effectstime) are deferred.
+- General (shown in 2.8): a checkbox, "Ask to quit the app when pressing escape" (governs the existing exit menu; off quits straight away), ships in 2.8. The adjustment timer toggle and its speed (adjusttime, formerly effectstime) are deferred.
 - Audio (shown in 2.8): a Select output device list (embedded on the page, FlexRecorder style, not a button-to-submenu) then a Master volume slider (the engine's global output, sound_master_volume, distinct from the Controls tab's music volume) ship in 2.8; by the control order (lists before sliders) the list comes first. The "Enable global volume fading" checkbox (the fade_pool behavior, [[project_audio_model]]) is deferred.
 - Feedback (renamed from "Sound") (NOT shown in 2.8): checkboxes for adjustment sounds, playback sounds, shuffle sounds, and seek and skip feedback. Whole category deferred.
 - Playback (NOT shown in 2.8): start on the last track vs random, seek amount, and track-end behavior (repeat/next/random). Whole category deferred.
