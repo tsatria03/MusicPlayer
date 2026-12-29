@@ -32,13 +32,13 @@ shuffle, which opens into artist, album and track, to jump to a random one.
 
 Controls tab
 
-The Controls tab has three sliders, then three reset buttons:
+The Controls tab has three spin boxes, then three reset buttons:
 
 Volume, in decibels, how loud the music plays.
 Pitch, in semitones, how high or low it sounds. Lower is deeper and slower; higher is brighter and faster.
 Pan, how far the sound sits to the left or right, with center balanced in both ears.
 
-The sliders and the keyboard keys stay in step, so whichever you use, the other follows. After the sliders, Reset volume, Reset pitch and Reset pan each snap their value back to its default.
+Each one is a spin box, so you can use the arrows or type a value and press enter. Pitch accepts decimals like 6.5, while volume and pan take whole numbers; all three accept a negative, typed with the minus first. The spin boxes and the keyboard keys stay in step, so whichever you use, the other follows. After them, Reset volume, Reset pitch and Reset pan each snap their value back to its default.
 
 Effects tab
 

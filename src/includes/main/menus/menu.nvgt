@@ -83,9 +83,9 @@ f.add_tree_item(tree, n_shuffle, "album", "shuffle_album");
 f.add_tree_item(tree, n_shuffle, "track", "shuffle_track");
 f.assign_to_tab(tree, tabs, 2);
 // Controls tab: volume, pitch (in semitones) and pan sliders, two-way bound to the live values in the loop, then reset buttons.
-int volslider = f.create_slider("Volume", musicvolume, -50, 0, "decibels", 1);
-int pitchslider = f.create_slider("Pitch", round(12.0*(log(musicpitch/100.0)/log(2.0)), 0), -24, 24, "semitones", 1);
-int panslider = f.create_slider("Pan", musicpan, -50, 50, "", 1);
+int volslider = f.create_slider("Volume", musicvolume, -50, 0, "decibels", 1, true); // typable spin box (3.0): type a value and Enter, whole decibels
+int pitchslider = f.create_slider("Pitch", round(12.0*(log(musicpitch/100.0)/log(2.0)), 1), -24, 24, "semitones", 0.1, true); // typable, 0.1 step so decimals are accepted, matching the 0.1-semitone I/K keys
+int panslider = f.create_slider("Pan", musicpan, -50, 50, "", 1, true); // typable, whole pan units
 f.assign_to_tab(volslider, tabs, 3);
 f.assign_to_tab(pitchslider, tabs, 3);
 f.assign_to_tab(panslider, tabs, 3);
@@ -346,7 +346,7 @@ if(f.get_current_focus() == pitchslider)
 musicpitch = clamp(100.0 * pow(2.0, f.get_slider(pitchslider)/12.0), 25.0, 400.0);
 musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch);
 }
-else f.set_slider(pitchslider, round(12.0*(log(musicpitch/100.0)/log(2.0)), 0));
+else f.set_slider(pitchslider, round(12.0*(log(musicpitch/100.0)/log(2.0)), 1)); // one decimal, so the spin box shows tenths of a semitone
 if(f.get_current_focus() == panslider)
 {
 musicpan = f.get_slider(panslider);

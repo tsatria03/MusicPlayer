@@ -21,10 +21,10 @@ Since 2.8 the app is a non-visual audio_form (screen reader plus keyboard, no vi
 - Shuffle: G a random track, R a random album within the artist, O a random artist.
 - The Library tab's "Music" tree browses the whole collection; Enter or Space on a track plays it.
 
-## Volume, pan, pitch (keys plus the Controls tab sliders, two-way bound)
+## Volume, pan, pitch (keys plus the Controls tab spin boxes, two-way bound)
 - Volume 0 to -50 dB: E/Q scroll by 1 (held, adjustment-timer throttled), W/S step by 5, L reset, V speak a label.
 - Pan -50 to 50: D/A scroll by 1, C/Z step by 5, P reset, N speak a label.
-- Pitch 25 to 400 percent, worked in semitones: I/K scroll by 0.1 semitone, J/F step by 1 semitone, T reset, H speak. The Controls tab's pitch slider reads in semitones (-24..+24).
+- Pitch 25 to 400 percent, worked in semitones: I/K scroll by 0.1 semitone, J/F step by 1 semitone, T reset, H speak. The Controls tab's pitch control reads in semitones (-24..+24). As of 3.0 the three Controls sliders are typable spin boxes: type a value and Enter or use the arrows; pitch has a 0.1 step so it accepts decimals (e.g. 6.5), volume and pan are whole numbers, and all three accept a leading minus. form.nvgt was patched so a typed minus and decimal point speak as "dash" and "dot" ([[project_code_map]]).
 
 ## Effects (Effects tab)
 - One DSP effect at a time: echo, reverb, lowpass, highpass, chorus, distortion, phaser, flanger; "none" turns it off. Alt+E is the master on/off (also the Audio "enable global audio effects" checkbox, two-way synced, 2.9), so a chosen type is audible only while effects are on. Applied to both the music and feedback pools ([[project_audio_model]], globals/effects.nvgt).
