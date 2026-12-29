@@ -1,4 +1,5 @@
 New in 3.0.
+Added three more switches to the Speech category's Announcements section: announce artist changes, announce album changes and announce track changes. When on, the app speaks the new name as you move between artists with the left and right arrows, between albums with shift and the arrows, or between tracks with control and the arrows. All three are off by default.
 Added the ability to have the app speak the new value aloud as you change the volume, pan or pitch with the adjustment keys. In the Speech category there is now an Announcements section with a separate switch for each of the three, and all are off by default. The V, N and H keys that read the current value on demand still work as always.
 Made it so the Library tab now comes first, before the Player tab, so your collection is one step closer when you open the app. It still opens on the Player tab, ready for the playback keys.
 Made it so the list of common actions has moved to its own tab, called Actions, which sits just before the Controls tab. The Player tab is now only the keyboard area, and the list itself is now called shortcuts instead of playing.

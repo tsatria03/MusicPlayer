@@ -91,9 +91,12 @@ Preview voice: speaks a short line so you can hear the current voice.
 
 Announcements:
 Announce volume changes: when on, the app speaks the new volume as you change it with the keys. Off by default.
-Announce pan changes: the same for pan.
 Announce pitch changes: the same for pitch.
-These three are separate from the V, N and H keys, which read the current volume, pan and pitch on demand and always work regardless of these settings.
+Announce pan changes: the same for pan.
+Announce artist changes: when on, speaks the new artist as you move between artists with the left and right arrows. Off by default.
+Announce album changes: the same for albums, which you move between with shift and the arrows.
+Announce track changes: the same for tracks, which you move between with control and the arrows.
+The first three are separate from the V, N and H keys, which read the current volume, pan and pitch on demand and always work regardless of these settings.
 
 Window
 
