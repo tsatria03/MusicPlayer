@@ -335,19 +335,19 @@ if(key_repeating(KEY_T))
 {
 reset_pitch();
 }
-/* Readouts: each key speaks one name only, no lead-in. Slash = artist, Semicolon = track, Apostrophe = album.
-Changing artist, album or track plays it immediately, so the current selection is always what is heard. */
+/* Readouts: each key speaks a short label then the name. Slash = artist, Semicolon = track (extension stripped),
+Apostrophe = album. Changing artist, album or track plays it immediately, so the current selection is always what is heard. */
 if(key_repeating(KEY_SLASH))
 {
-speak(artisttype);
+speak("Music artist, " + artisttype);
 }
 if(key_repeating(KEY_SEMICOLON))
 {
-speak(strip_extension(tracktype));
+speak("Music track, " + strip_extension(tracktype));
 }
 if(key_repeating(KEY_APOSTROPHE))
 {
-speak(albumtype);
+speak("Music album, " + albumtype);
 }
 if(key_repeating(KEY_G))
 {

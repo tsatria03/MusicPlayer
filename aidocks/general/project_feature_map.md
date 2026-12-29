@@ -41,7 +41,7 @@ The rest of the Playback category (start on last vs random track, track-end beha
 
 ## Feedback, announcements, timing
 - Feedback sound toggles: B adjustment sounds, X playback sounds (pause, resume, seek, skip), Backslash shuffle sounds. The same three groups are the Preferences Feedback category checkboxes, two-way synced (2.9).
-- Spoken numeric feedback is off by default (spokenvalues); the V/N/H labelled readouts always work. Slash/Semicolon/Apostrophe speak the artist/track/album, one name each.
+- Spoken numeric feedback is off by default (spokenvalues); the V/N/H labelled readouts always work. Slash/Semicolon/Apostrophe speak the artist/track/album, each as a short label plus the name ("Music artist, "/"Music track, "/"Music album, ").
 - Adjustment timer (renamed from "wait timer" 2026-12-28; its on/off and U key removed 2026-12-28): always on, pacing the held scroll adjustments at `adjusttime` (default 250 ms). Up/Down change the speed by 50 ms (50-500), M speaks it ("adjustment timer, X ms"), and the General "Adjustment timer speed" list sets it too (two-way synced, persisted).
 
 ## App and session

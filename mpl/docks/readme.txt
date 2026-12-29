@@ -165,9 +165,9 @@ The app opens on your last saved session each time you launch it. Saving is manu
 
 Announcing the current selection:
 
-Slash: announce the current artist.
-Apostrophe: announce the current album.
-Semicolon: announce the current track.
+Slash: announce the current artist, spoken as "Music artist," then the name.
+Apostrophe: announce the current album, spoken as "Music album," then the name.
+Semicolon: announce the current track, spoken as "Music track," then the name.
 
 Sounds and feedback:
 
