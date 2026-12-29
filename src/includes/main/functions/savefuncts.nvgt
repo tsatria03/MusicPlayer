@@ -15,6 +15,7 @@ if(sd.d.exists("pitch")) musicpitch = sd.read_double("pitch");
 if(sd.d.exists("effecton")) effectsenabled = sd.read_int("effecton"); // Section 3: the active effect (on/off, type, and its full fx-string)
 if(sd.d.exists("effecttag")) current_tag = sd.read_string("effecttag");
 if(sd.d.exists("effectfx")) current_fx = sd.read_string("effectfx");
+if(sd.d.exists("effectpreset")) current_preset = sd.read_string("effectpreset"); // the preset list selection, re-selected by name at launch
 }
 void writedata()
 {
@@ -27,6 +28,7 @@ sd.add("pitch", musicpitch);
 sd.add("effecton", effectsenabled); // Section 3: the active effect
 sd.add("effecttag", current_tag);
 sd.add("effectfx", current_fx);
+sd.add("effectpreset", current_preset);
 sd.save();
 }
 

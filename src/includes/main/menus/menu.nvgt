@@ -20,7 +20,7 @@ readdata(); // load the saved session state (artist/album/track) from app.plr be
 // Capture the saved/default session state before start_playback resolves the track; the loop below persists any change (including a graceful fallback at launch).
 string last_artist = artisttype, last_album = albumtype, last_track = tracktype;
 double last_volume = musicvolume, last_pan = musicpan, last_pitch = musicpitch; // Section 2: player controls, also persisted to app.plr on change
-int last_effecton = effectsenabled; string last_tag = current_tag, last_fx = current_fx; // Section 3: the active effect, also persisted on change
+int last_effecton = effectsenabled; string last_tag = current_tag, last_fx = current_fx, last_preset = current_preset; // Section 3: the active effect and its preset-list selection, also persisted on change
 start_playback();
 f.create_window("music player, version "+version);
 int tabs = f.create_tab_panel("Category");
@@ -148,6 +148,10 @@ for(uint i=0; i<keys.length() and i+2 < vals.length(); i++) f.set_slider(esarr[i
 string[] cur_presets = fill_effect_presets(presetlist, starteff); // custom first and selected
 int last_epos = starteff; // a change from this triggers reconfigure + refill
 int last_preset_pos = f.get_list_position(presetlist); // on "custom", so the loop's first pass loads no preset over the sliders
+if(sd.d.exists("effectfx") and starteff >= 1 and current_preset != "custom") // re-select the remembered preset by name, if it still exists, so the list shows it and not "custom"; last_preset_pos set to it so the loop does not reload over the restored values
+{
+for(uint i=0; i<cur_presets.length(); i++) { if(cur_presets[i]==current_preset) { f.set_list_position(presetlist, i, false); last_preset_pos = i; break; } }
+}
 apply_music_fx(); // make a restored "on" effect audible now (clears both mixers if off)
 // Preferences tab (Section 5a): a nested subform holds a Sections treebook. Hosting it in a subform keeps its node-assigned page controls off the other tabs (a control belongs to a tab or a tree node, not both). Only the General category is built for now; more categories are added later as more nodes and pages.
 prefs.create_window(); // activate the subform silently; it owns no window, it renders inside f on the Preferences tab
@@ -302,6 +306,7 @@ else if(epos >= 1)
 if(cur_presets.length() > 0)
 {
 int pp = f.get_list_position(presetlist);
+if(pp >= 0 and pp < int(cur_presets.length())) current_preset = cur_presets[pp]; // track the list selection so it persists and restores by name
 if(pp >= 0 and pp != last_preset_pos)
 {
 last_preset_pos = pp;
@@ -446,11 +451,11 @@ f.set_tree_item_text(tree, n_playpause, playing_now ? "pause" : "play");
 last_playing = playing_now;
 }
 // Persist the session state to app.plr whenever it changes: the selection (any key, shuffle or Library pick, or a launch fallback), the player controls volume/pan/pitch, or the active effect (on/off, type, slider values).
-if(artisttype != last_artist or albumtype != last_album or tracktype != last_track or musicvolume != last_volume or musicpan != last_pan or musicpitch != last_pitch or effectsenabled != last_effecton or current_tag != last_tag or current_fx != last_fx)
+if(artisttype != last_artist or albumtype != last_album or tracktype != last_track or musicvolume != last_volume or musicpan != last_pan or musicpitch != last_pitch or effectsenabled != last_effecton or current_tag != last_tag or current_fx != last_fx or current_preset != last_preset)
 {
 last_artist = artisttype; last_album = albumtype; last_track = tracktype;
 last_volume = musicvolume; last_pan = musicpan; last_pitch = musicpitch;
-last_effecton = effectsenabled; last_tag = current_tag; last_fx = current_fx;
+last_effecton = effectsenabled; last_tag = current_tag; last_fx = current_fx; last_preset = current_preset;
 writedata();
 }
 }
