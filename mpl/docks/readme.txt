@@ -1,6 +1,6 @@
 Welcome to music player!
 
-Music player is a simple, fully accessible music player for your own collection, made for screen reader users. Everything is spoken and the whole app runs from the keyboard, so you can use it with your eyes closed; there are no visuals and nothing to point at. When you open it, it picks up where you left off: the same track, volume, pan, pitch and effect as last time, playing and looping while you explore. The very first time you run it, or if that track is no longer there, it starts on a random one instead.
+Music player is a simple, fully accessible music player for your own collection, made for screen reader users. Everything is spoken and the whole app runs from the keyboard, so you can use it with your eyes closed; there are no visuals and nothing to point at. When you open it, it picks up where you left off: the track, volume, pan, pitch and effect from your last saved session, playing and looping while you explore. The very first time you run it, before you have saved a session, or if that track is no longer there, it starts on a random one instead.
 
 Moving around the app
 
@@ -23,6 +23,7 @@ rewind, to seek backward in the track.
 restart, to start the current track over.
 fast forward, to seek forward in the track.
 an A B loop section, with set A loop, set B loop, lengthen loop, shorten loop and clear AB loop, for the loop feature covered under "A-to-B loop" in the keyboard commands below.
+reload session and save session, to return to or store your saved session, covered under "Saving your session" in the keyboard commands below.
 shuffle, which opens into artist, album and track, to jump to a random one.
 
 Library tab
@@ -154,6 +155,13 @@ Backspace: speak the loop's start and end points.
 Shift plus equals: lengthen the loop, moving its end one second later.
 Shift plus dash: shorten the loop, moving its end one second earlier.
 Shift plus backspace: clear the loop.
+
+Saving your session:
+
+Control plus S: save your session, the artist, album and track you're on, your volume, pan and pitch, and your current effect. The app says session saved.
+Control plus L: reload your last saved session, returning to that track, those settings and that effect. The app says session reloaded.
+
+The app opens on your last saved session each time you launch it. Saving is manual, so what is stored changes only when you press Control plus S or choose save session in the playing list.
 
 Announcing the current selection:
 
