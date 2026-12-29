@@ -54,7 +54,7 @@ Effects are turned on and off as a whole by holding alt and pressing E. A chosen
 
 Preferences tab
 
-The Preferences tab holds your settings. You first reach a tree of categories called Sections; choose one and press Tab to step into its page of settings. Settings take effect as soon as you change them, so you can try them out, and a Save settings button, reachable from any category, keeps them for next time. If you change settings and do not save, they return to their last saved state the next time you open the app.
+The Preferences tab holds your settings. You first reach a tree of categories called Sections; choose one and press Tab to step into its page of settings. Settings take effect as soon as you change them, so you can try them out, and a Save settings button, reachable from any category, keeps them for next time. If you change settings and do not save, they return to their last saved state the next time you open the app. You can also do that on demand: Shift plus S saves your settings, the same as the Save settings button, and Shift plus L, or the Reload settings button, reloads them, returning everything to the last saved state right away.
 
 The categories and their settings:
 
@@ -171,6 +171,11 @@ Control plus S: save your session, the artist, album and track you're on, your v
 Control plus L: reload your last saved session, returning to that track, those settings and that effect. The app says session reloaded.
 
 The app opens on your last saved session each time you launch it. Saving is manual, so what is stored changes only when you press Control plus S or choose save session in the shortcuts list on the Actions tab.
+
+Saving your settings:
+
+Shift plus S: save your Preferences settings, the same as the Save settings button. The app says settings saved.
+Shift plus L: reload your Preferences settings, the same as the Reload settings button, returning every setting to its last saved state and undoing anything you changed without saving. The app says settings reloaded.
 
 Announcing the current selection:
 

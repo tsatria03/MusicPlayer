@@ -11,6 +11,7 @@ dec.nvgt is the single declaration file (included early via the globals glob, [[
 - The pools (`musicpool`, `feedbackpool`, `spool`), `adjusttimer`, the shared menu `m`, and the `instance appstence("mpl")`.
 - `startuptab` (string, default "Player", 3.0): the General "Startup tab" preference, the tab name the app opens on; stored by name (not index) so a tab reorder cannot mis-select it, persisted via readpreffs/writepreffs. Read once at launch to set the visible tab and focus its main control ([[project_feature_map]]).
 - `reload_requested` (bool, 2.9): a transient one-shot, not a toggle flag and not a preference. Control+L and the playing-tree "reload session" leaf set it; show_player's loop reloads the saved session the frame it sees it set, then clears it. It needs no lock wiring because the keys that set it sit below the applock gate ([[project_remember_state_plan]]).
+- `reloadsettings_requested` (bool, 3.0): the same pattern for settings. Shift+L and the Preferences "Reload settings" button set it; show_player's loop re-reads settings.plr and resyncs every Preferences control the frame it sees it set, then clears it ([[project_settings_save_reload_plan]]).
 
 ## The toggle-flag pattern
 
