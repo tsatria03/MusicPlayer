@@ -11,7 +11,7 @@ Compiled from the source, current to version 2.9. Key bindings and gating flags 
 Since 2.8 the app is a non-visual audio_form (screen reader plus keyboard, no visuals), built in show_player() (menus/menu.nvgt). A Category tab panel holds five tabs: Player, Library, Controls, Effects, Preferences. Left/right switch tabs; Tab and Shift+Tab move between a tab's controls. The Player tab holds a keyboard area carrying all the live keys below, plus a "playing" action tree (previous, play/pause, next, rewind, restart, fast forward, the A B loop node, then shuffle) whose leaves run the same act_* helpers the keys do.
 
 ## Playback
-- Launches into a random artist, album and track, looping (start_playback).
+- Launches by resuming the last session from app.plr (artist/album/track, volume/pan/pitch, the active effect and its state), looping (start_playback + readdata); a graceful fallback picks random for any part that no longer exists, and a first run with no app.plr is fully random. The live state is written back to app.plr on change ([[project_remember_state_plan]], new in 2.9).
 - Pause/resume Space; restart Alt+R (and the "restart" tree leaf); seek back/forward Alt+Left/Right by SEEK_AMOUNT; speak position Alt+L. Shift plus the number row 1-9 sets SEEK_AMOUNT to 1/5/10/15/20/30/45/60/90 s (default 5 s), driving both the Alt arrows and the tree rewind/fast forward (new in 2.8). The same value is the Preferences Playback category's seek-amount list and is persisted on Save (2.9), so it survives a restart.
 - A-to-B loop: dash sets A, equals sets B and starts looping, backspace speaks the range; Shift+dash/Shift+equals shrink/grow the end, Shift+backspace clears ([[project_ab_loop_plan]]). Clears on any track change.
 - Window-focus behaviors (Preferences, Window category, all off by default): mute audio, mute speech, or pause the music while another window has the focus (globals/focus.nvgt).
@@ -28,7 +28,7 @@ Since 2.8 the app is a non-visual audio_form (screen reader plus keyboard, no vi
 
 ## Effects (Effects tab)
 - One DSP effect at a time: echo, reverb, lowpass, highpass, chorus, distortion, phaser, flanger; "none" turns it off. Alt+E is the master on/off, so a chosen type is audible only while effects are on. Applied to both the music and feedback pools ([[project_audio_model]], globals/effects.nvgt).
-- Per-type presets, saved/loaded/renamed/deleted as plain key=value .mpf files, via a preset list and Save/Rename/Delete buttons ([[project_forms_build_plan]] Section 4c).
+- Per-type presets, saved/loaded/renamed/deleted as plain key=value .mpf files, via a preset list and Save/Rename/Delete buttons ([[project_forms_build_plan]] Section 4c). The preset list opens on "custom" (first + focused, 2.9), which loads nothing, so switching types no longer reloads the default and a restored effect keeps its values. The active effect (on/off, type, slider values, and the selected preset name) persists in app.plr ([[project_remember_state_plan]]).
 
 ## Preferences (Preferences tab: apply live, persisted by one Save settings button)
 - General: ask to quit on escape (off makes escape quit straight away); pause the music when pressing escape (on by default; pauses the music while the exit prompt is open, off leaves it playing; only relevant while ask-to-quit is on); adjustment timer speed (2.9, a list of the ten 50-500 ms intervals, `adjusttime`, default 250, two-way synced with the Up/Down keys, persisted). Added 2026-12-28.

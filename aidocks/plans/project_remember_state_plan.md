@@ -5,7 +5,7 @@ metadata:
   type: project
 ---
 
-Status: IN PROGRESS (2026-12-28). Section 1 (the artist/album/track foundation) is built and passed (dev confirmed 2026-12-28). Section 2 (docks plus this memory) is pending. The remaining app.plr items (volume/pan/pitch and every effect's settings) and the two Playback settings that build on this (start-on-last, track-end) are planned, not built. The dev runs and builds ([[feedback_dev_runs_and_builds]]).
+Status: COMPLETE (2026-12-28). All four sections built and passed: Section 1 artist/album/track, Section 2 volume/pan/pitch, Section 3 the active effect (preset list reorder, persist/restore, and preset-name re-selection), Section 4 the docks (one combined changelog entry, the readme welcome line, this memory). Shipped in the 2.9 block. The remaining app.plr items (volume/pan/pitch and every effect's settings) and the two Playback settings that build on this (start-on-last, track-end) are planned, not built. The dev runs and builds ([[feedback_dev_runs_and_builds]]).
 
 ## Two savedata stores
 - options.plr (`st`, readpreffs/writepreffs in savefuncts.nvgt): the Preferences-tab settings. Written by the Save settings button.
@@ -28,7 +28,7 @@ Status: IN PROGRESS (2026-12-28). Section 1 (the artist/album/track foundation) 
 - Section 1 (code): the artist/album/track foundation. DONE and PASSED (2026-12-28). savefuncts readdata/writedata for artist/album/track; menu.nvgt readdata call plus the shadows and the loop write; music.nvgt graceful start_playback.
 - Section 2 (code): remember the player controls, volume/pan/pitch. DONE and PASSED (2026-12-28). savefuncts reads/writes musicvolume/musicpan/musicpitch (doubles); readdata (already called at startup) restores them before start_playback applies them, and the Controls sliders init from them; the loop change-detection extended to persist them on change.
 - Section 3 (code): remember the ACTIVE effect only (dev chose active-only over per-type 2026-12-28, since named presets already cover curated per-effect setups). Two parts: (a) the preset-list reorder, "custom" first and focused so the sliders are never auto-reloaded (PASSED 2026-12-28); (b) persist/restore effectsenabled, current_tag and current_fx in app.plr, restoring the saved type with its slider values (parsed from current_fx) and applying it at launch (PASSED 2026-12-28); (c) also persist the preset-list selection by name (current_preset) and re-select it at launch when it still exists, falling back to "custom" if it was deleted, so a cleanly loaded preset does not misleadingly come back as "custom" (dev, 2026-12-28; PASSED). Section 3 fully done and passed.
-- Section 4 (docks plus memory): ONE combined changelog entry covering the whole remember feature, the readme welcome line (resume, not random), and the memory refresh. PENDING.
+- Section 4 (docks plus memory): DONE (2026-12-28). One combined changelog entry covering the whole remember feature (and noting the preset-list-opens-on-custom change), the readme welcome line rewritten to resume-not-random, the readme Effects preset-list line updated to custom-first, the todo item moved to Finished, and this memory refresh.
 
 ## Related todo items (all build on app.plr)
 - Remember the playing artist/album/track: this foundation.

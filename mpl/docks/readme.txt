@@ -1,6 +1,6 @@
 Welcome to music player!
 
-Music player is a simple, fully accessible music player for your own collection, made for screen reader users. Everything is spoken and the whole app runs from the keyboard, so you can use it with your eyes closed; there are no visuals and nothing to point at. When you open it, it picks a random track from a random album and artist, starts playing, and loops it while you explore.
+Music player is a simple, fully accessible music player for your own collection, made for screen reader users. Everything is spoken and the whole app runs from the keyboard, so you can use it with your eyes closed; there are no visuals and nothing to point at. When you open it, it picks up where you left off: the same track, volume, pan, pitch and effect as last time, playing and looping while you explore. The very first time you run it, or if that track is no longer there, it starts on a random one instead.
 
 Moving around the app
 
@@ -44,7 +44,7 @@ Effects tab
 The Effects tab lets you apply one audio effect to the music and shape it. Its controls, in order:
 
 An effect type list: none, echo, reverb, lowpass, highpass, chorus, distortion, phaser or flanger. Choosing one loads its settings; choosing none selects no effect.
-A preset list for the chosen effect, starting with "default" and any presets you have saved, and ending with "custom."
+A preset list for the chosen effect, starting with "custom", then "default", then any presets you have saved. It opens on "custom", which keeps whatever is in the sliders; pick "default" or one of your own to load those settings.
 
 A set of sliders for the chosen effect, which you can adjust as you listen. See the effect reference at the end of this file for what each slider does.
 Delete preset, Rename preset and Save preset buttons, for managing your own presets of the current effect.
