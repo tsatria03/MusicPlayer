@@ -27,7 +27,7 @@ Status: IN PROGRESS (2026-12-28). Section 1 (the artist/album/track foundation) 
 ## Build sections (dev's scheme 2026-12-28, one commit per section, docks last, [[feedback_docks_section_last]])
 - Section 1 (code): the artist/album/track foundation. DONE and PASSED (2026-12-28). savefuncts readdata/writedata for artist/album/track; menu.nvgt readdata call plus the shadows and the loop write; music.nvgt graceful start_playback.
 - Section 2 (code): remember the player controls, volume/pan/pitch. DONE and PASSED (2026-12-28). savefuncts reads/writes musicvolume/musicpan/musicpitch (doubles); readdata (already called at startup) restores them before start_playback applies them, and the Controls sliders init from them; the loop change-detection extended to persist them on change.
-- Section 3 (code): remember the effects, every effect type's sliders plus the active type and on/off. PENDING.
+- Section 3 (code): remember the ACTIVE effect only (dev chose active-only over per-type 2026-12-28, since named presets already cover curated per-effect setups). Two parts: (a) the preset-list reorder, "custom" first and focused so the sliders are never auto-reloaded (PASSED 2026-12-28); (b) persist/restore effectsenabled, current_tag and current_fx in app.plr, restoring the saved type with its slider values (parsed from current_fx) and applying it at launch. DONE and PASSED (2026-12-28).
 - Section 4 (docks plus memory): ONE combined changelog entry covering the whole remember feature, the readme welcome line (resume, not random), and the memory refresh. PENDING.
 
 ## Related todo items (all build on app.plr)

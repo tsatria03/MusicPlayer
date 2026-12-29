@@ -20,6 +20,7 @@ readdata(); // load the saved session state (artist/album/track) from app.plr be
 // Capture the saved/default session state before start_playback resolves the track; the loop below persists any change (including a graceful fallback at launch).
 string last_artist = artisttype, last_album = albumtype, last_track = tracktype;
 double last_volume = musicvolume, last_pan = musicpan, last_pitch = musicpitch; // Section 2: player controls, also persisted to app.plr on change
+int last_effecton = effectsenabled; string last_tag = current_tag, last_fx = current_fx; // Section 3: the active effect, also persisted on change
 start_playback();
 f.create_window("music player, version "+version);
 int tabs = f.create_tab_panel("Category");
@@ -132,10 +133,22 @@ f.assign_to_tab(btn_ren, tabs, 3);
 f.assign_to_tab(btn_save, tabs, 3);
 effects_panel = tabs; // tell effects.nvgt where the Effects tab lives, for show/hide via tab assignment
 effects_tab_pos = 3;
-configure_effect_sliders(2, es1, es2, es3, es4, es5, es6); // lay out reverb's sliders at startup
-string[] cur_presets = fill_effect_presets(presetlist, 2); // reverb's presets: default, then custom
-int last_epos = 2; // the effect-type list starts on reverb; a change from this triggers reconfigure + refill
-int last_preset_pos = -1; // forces the first loop iteration to load the selected preset (default) into the sliders
+// Restore the saved active effect (Section 3) when app.plr has it: open its type with its saved slider values; else default to reverb. The preset list sits on "custom" (fill_effect_presets), so nothing reloads over the restored values.
+int starteff = 2; // reverb by default
+if(sd.d.exists("effectfx")) { for(int p=0; p<=8; p++) { if(effect_tag(p)==current_tag) { starteff = p; break; } } } // map the saved tag back to a list position
+f.set_list_position(efflist, starteff);
+configure_effect_sliders(starteff, es1, es2, es3, es4, es5, es6); // lay out the type's sliders at their defaults
+if(sd.d.exists("effectfx") and starteff >= 1) // push the saved values back into the sliders (the fx-string's values follow the type's effect_keys order)
+{
+int[] esarr = {es1, es2, es3, es4, es5, es6};
+string[] vals = string_split(current_fx, ":", true);
+string[] keys = effect_keys(starteff);
+for(uint i=0; i<keys.length() and i+2 < vals.length(); i++) f.set_slider(esarr[i], string_to_number(vals[i+2]));
+}
+string[] cur_presets = fill_effect_presets(presetlist, starteff); // custom first and selected
+int last_epos = starteff; // a change from this triggers reconfigure + refill
+int last_preset_pos = f.get_list_position(presetlist); // on "custom", so the loop's first pass loads no preset over the sliders
+apply_music_fx(); // make a restored "on" effect audible now (clears both mixers if off)
 // Preferences tab (Section 5a): a nested subform holds a Sections treebook. Hosting it in a subform keeps its node-assigned page controls off the other tabs (a control belongs to a tab or a tree node, not both). Only the General category is built for now; more categories are added later as more nodes and pages.
 prefs.create_window(); // activate the subform silently; it owns no window, it renders inside f on the Preferences tab
 int sectree = prefs.create_tree_view("Sections");
@@ -432,11 +445,12 @@ if(playing_now != last_playing)
 f.set_tree_item_text(tree, n_playpause, playing_now ? "pause" : "play");
 last_playing = playing_now;
 }
-// Persist the session state to app.plr whenever it changes: the selection (any key, shuffle or Library pick, or a launch fallback) or the player controls volume/pan/pitch.
-if(artisttype != last_artist or albumtype != last_album or tracktype != last_track or musicvolume != last_volume or musicpan != last_pan or musicpitch != last_pitch)
+// Persist the session state to app.plr whenever it changes: the selection (any key, shuffle or Library pick, or a launch fallback), the player controls volume/pan/pitch, or the active effect (on/off, type, slider values).
+if(artisttype != last_artist or albumtype != last_album or tracktype != last_track or musicvolume != last_volume or musicpan != last_pan or musicpitch != last_pitch or effectsenabled != last_effecton or current_tag != last_tag or current_fx != last_fx)
 {
 last_artist = artisttype; last_album = albumtype; last_track = tracktype;
 last_volume = musicvolume; last_pan = musicpan; last_pitch = musicpitch;
+last_effecton = effectsenabled; last_tag = current_tag; last_fx = current_fx;
 writedata();
 }
 }

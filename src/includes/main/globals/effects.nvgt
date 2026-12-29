@@ -68,19 +68,22 @@ else if(pos==8) { k.insert_last("dry mix"); k.insert_last("wet mix"); k.insert_l
 return k;
 }
 
-/* (Re)fill the Effects-tab preset list for an effect type: "default" first, then the other saved presets, then a
-trailing "custom" entry; selects the first item silently. Returns the names in list order so the loop can map a
-list position to a preset name. pos 0 (none) yields an empty list. */
+/* (Re)fill the Effects-tab preset list for an effect type: "custom" first (and selected), then "default", then
+the other saved presets. Returns the names in list order so the loop can map a list position to a preset name.
+pos 0 (none) yields an empty list. "custom" leads and is focused so the list opens on the entry the loop leaves
+alone: it never auto-loads a preset over the sliders, which also avoids reloading the default on every type
+switch (the slider defaults from configure_effect_sliders already match it) and lets a restored effect keep its
+saved values. */
 string[] fill_effect_presets(int presetlist, int pos)
 {
 f.clear_list(presetlist);
 string[] names;
 if(pos>=1)
 {
+names.insert_last("custom");
 string[] raw = list_effect_presets(pos);
 for(uint i=0;i<raw.length();i++) { if(raw[i]=="default") { names.insert_last("default"); break; } }
 for(uint i=0;i<raw.length();i++) { if(raw[i]!="default") names.insert_last(raw[i]); }
-names.insert_last("custom");
 }
 for(uint i=0;i<names.length();i++) f.add_list_item(presetlist, names[i]);
 if(names.length()>0) f.set_list_position(presetlist, 0, false);
