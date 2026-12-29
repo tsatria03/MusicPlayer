@@ -35,13 +35,13 @@ Since 2.8 the app is a non-visual audio_form (screen reader plus keyboard, no vi
 - Audio: master output volume (separate from the music volume), output device, "enable global audio effects" (2.9, a checkbox mirror of the Alt+E `effectsenabled` toggle, two-way synced; persisted in settings.plr via the Save button like the other Audio settings), and "enable global volume fading" (2.9, flag `fademode`, default on): on fades the music out by volume on quit, off winds the pitch down (fade_volume_pool vs fade_pitch_pool, the StrideRush port).
 - Feedback (2.9): three checkboxes, Adjustment / Playback / Shuffle sounds, two-way synced with the B/X/backslash keys (same flags), persisted on Save.
 - Playback (2.9): seek amount, a list of the nine 1-90 s jump sizes, two-way synced with the Shift+number keys (same SEEK_AMOUNT), persisted on Save. Only the seek amount is built so far.
-- Speech: configure and preview the text-to-speech voice.
+- Speech (two sub-nodes since 3.0): General (configure and preview the text-to-speech voice) and Announcements (three toggles, Announce volume/pan/pitch changes, each speaking the new value while adjusting that parameter with the keys; `spokenvolume`/`spokenpan`/`spokenpitch`, all default off, one-way mirrors with no key sync, separate from the always-on V/N/H readout keys).
 - Window: mute audio, mute speech, pause music, each when the window is unfocused.
-The rest of the Playback category (start on last vs random track, track-end behavior), plus a few more General/Audio/Speech toggles, is still planned for later 2.9 entries ([[project_roadmap]]).
+The rest of the Playback category (start on last vs random track, track-end behavior) is still planned for later entries ([[project_roadmap]]).
 
 ## Feedback, announcements, timing
 - Feedback sound toggles: B adjustment sounds, X playback sounds (pause, resume, seek, skip), Backslash shuffle sounds. The same three groups are the Preferences Feedback category checkboxes, two-way synced (2.9).
-- Spoken numeric feedback is off by default (spokenvalues); the V/N/H labelled readouts always work. Slash/Semicolon/Apostrophe speak the artist/track/album, each as a short label plus the name ("Music artist, "/"Music track, "/"Music album, "). Enter (and numpad Enter) speak a one-line summary, "Now playing" or "Paused" then track, album, artist (2.9).
+- Speaking the value while adjusting is off by default and per-parameter (spokenvolume/spokenpan/spokenpitch, the Speech Announcements toggles, 3.0); the V/N/H labelled readouts always work and no longer depend on those flags. Slash/Semicolon/Apostrophe speak the artist/track/album, each as a short label plus the name ("Music artist, "/"Music track, "/"Music album, "). Enter (and numpad Enter) speak a one-line summary, "Now playing" or "Paused" then track, album, artist (2.9).
 - Adjustment timer (renamed from "wait timer" 2026-12-28; its on/off and U key removed 2026-12-28): always on, pacing the held scroll adjustments at `adjusttime` (default 250 ms). Up/Down change the speed by 50 ms (50-500), M speaks it ("adjustment timer, X ms"), and the General "Adjustment timer speed" list sets it too (two-way synced, persisted).
 
 ## App and session
