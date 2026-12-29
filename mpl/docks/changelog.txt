@@ -1,4 +1,6 @@
 New in 3.0.
+Made it so the adjustment and playback sound switches have now been moved out of the Feedback category. Adjustment sounds is now in the general category, playback sounds is now in the playback category, and the Feedback category is gone.
+Made it so the shuffle sounds now turn on and off together with the playback sounds instead of having its own switch. The backslash key that used to toggle those sounds has been removed as well.
 Fixed a bug where the app did not say which control you were on when it first opened. It now announces the control you start on, such as the main keyboard area.
 Added a setting to choose which tab the app opens on. It's in the general category of the preferences tab, lists every tab, and starts on the player tab. Whatever you choose, the app opens on that tab ready to use.
 Added three more switches to the Speech category's Announcements section: announce artist changes, announce album changes and announce track changes. When on, the app speaks the new name as you move between artists with the left and right arrows, between albums with shift and the arrows, or between tracks with control and the arrows. All three are off by default.

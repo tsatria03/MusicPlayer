@@ -62,6 +62,7 @@ General
 
 Adjustment timer speed. How fast holding the volume, pan or pitch keys changes the value, from 50 to 500 milliseconds in steps of 50. These are the same values the up and down arrows set, and the default is 250.
 Startup tab. Which tab the app opens on when you launch it. The choices are every tab, Library, Player, Actions, Controls, Effects and Preferences, and it starts on Player. Whatever you pick, the app opens there focused on that tab's main part, so Player lands on the keyboard area, Effects on the effect type list, and so on.
+Enable adjustment sounds. Turns the blips you hear when changing volume, pan or pitch on or off, the same as the B key.
 Ask to quit the app when pressing escape. When this is on, escape opens a menu asking whether to exit. When it is off, escape exits straight away.
 Pause the music when pressing escape. When this is on, the music pauses while the exit menu is open and resumes when you close it. When it is off, the music keeps playing. This only matters while "ask to quit" is on, since that is when the menu appears.
 
@@ -72,15 +73,10 @@ Master volume: the overall output level of the whole app, in decibels, separate 
 Enable global audio effects. Turns the audio effects on or off for the whole app, the same as holding alt and pressing E. A chosen effect is only heard while this is on.
 Enable global volume fading. When this is on, the music fades out by lowering its volume as you quit. When it is off, the music winds its pitch down instead.
 
-Feedback
-
-Adjustment sounds: the blips when you change volume, pan or pitch. Same as the B key.
-Playback sounds: the blips for pausing, resuming, seeking and skipping. Same as the X key.
-Shuffle sounds: the sound played when you shuffle. Same as the backslash key.
-
 Playback
 
 Seek amount: how far the Alt plus left and right arrows, and the rewind and fast forward items, jump. The choices are 1, 5, 10, 15, 20, 30, 45, 60 and 90 seconds. This is the same setting as Shift plus the number keys, and it starts at 5 seconds.
+Enable playback sounds. Turns the blips for pausing, resuming, seeking, skipping and shuffling on or off, the same as the X key.
 
 Speech
 
@@ -186,8 +182,7 @@ Semicolon: announce the current track, spoken as "Music track," then the name.
 Sounds and feedback:
 
 B: turn the adjustment sounds on or off.
-X: turn the playback sounds on or off.
-Backslash: turn the shuffle sounds on or off.
+X: turn the playback sounds on or off. This now includes the shuffle sound you hear when you shuffle.
 
 Effects:
 
