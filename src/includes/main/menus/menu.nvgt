@@ -16,11 +16,7 @@ effects are on, and "none" selects no effect. The Preferences tab comes next. */
 void show_player()
 {
 readpreffs(); // load saved preferences before the form reflects them
-readdata(); // load the saved session state (artist/album/track) from app.plr before playback starts
-// Capture the saved/default session state before start_playback resolves the track; the loop below persists any change (including a graceful fallback at launch).
-string last_artist = artisttype, last_album = albumtype, last_track = tracktype;
-double last_volume = musicvolume, last_pan = musicpan, last_pitch = musicpitch; // Section 2: player controls, also persisted to app.plr on change
-string last_tag = current_tag, last_fx = current_fx, last_preset = current_preset; // Section 3: the active effect's type, settings and preset-list selection, persisted to app.plr on change (the on/off is an options.plr preference, saved by the button)
+readdata(); // load the saved session state from session.plr before playback starts; after launch it saves only on demand (Control+S or the "save session" leaf) and reloads on Control+L (or the "reload" leaf)
 start_playback();
 f.create_window("music player, version "+version);
 int tabs = f.create_tab_panel("Category");
@@ -78,6 +74,8 @@ f.add_tree_item(tree, n_abloop, "set B loop", "abloop_set_b");
 f.add_tree_item(tree, n_abloop, "lengthen loop", "abloop_grow");
 f.add_tree_item(tree, n_abloop, "shorten loop", "abloop_shrink");
 f.add_tree_item(tree, n_abloop, "clear AB loop", "abloop_clear");
+f.add_tree_item(tree, -1, "reload session", "reload_session"); // manual session reload then save, top-level leaves after the A B loop node
+f.add_tree_item(tree, -1, "save session", "save_session");
 int n_shuffle = f.add_tree_item(tree, -1, "shuffle");
 f.add_tree_item(tree, n_shuffle, "artist", "shuffle_artist");
 f.add_tree_item(tree, n_shuffle, "album", "shuffle_album");
@@ -133,26 +131,9 @@ f.assign_to_tab(btn_ren, tabs, 3);
 f.assign_to_tab(btn_save, tabs, 3);
 effects_panel = tabs; // tell effects.nvgt where the Effects tab lives, for show/hide via tab assignment
 effects_tab_pos = 3;
-// Restore the saved active effect (Section 3) when app.plr has it: open its type with its saved slider values; else default to reverb. The preset list sits on "custom" (fill_effect_presets), so nothing reloads over the restored values.
-int starteff = 2; // reverb by default
-if(sd.d.exists("effectfx")) { for(int p=0; p<=8; p++) { if(effect_tag(p)==current_tag) { starteff = p; break; } } } // map the saved tag back to a list position
-f.set_list_position(efflist, starteff);
-configure_effect_sliders(starteff, es1, es2, es3, es4, es5, es6); // lay out the type's sliders at their defaults
-if(sd.d.exists("effectfx") and starteff >= 1) // push the saved values back into the sliders (the fx-string's values follow the type's effect_keys order)
-{
-int[] esarr = {es1, es2, es3, es4, es5, es6};
-string[] vals = string_split(current_fx, ":", true);
-string[] keys = effect_keys(starteff);
-for(uint i=0; i<keys.length() and i+2 < vals.length(); i++) f.set_slider(esarr[i], string_to_number(vals[i+2]));
-}
-string[] cur_presets = fill_effect_presets(presetlist, starteff); // custom first and selected
-int last_epos = starteff; // a change from this triggers reconfigure + refill
-int last_preset_pos = f.get_list_position(presetlist); // on "custom", so the loop's first pass loads no preset over the sliders
-if(sd.d.exists("effectfx") and starteff >= 1 and current_preset != "custom") // re-select the remembered preset by name, if it still exists, so the list shows it and not "custom"; last_preset_pos set to it so the loop does not reload over the restored values
-{
-for(uint i=0; i<cur_presets.length(); i++) { if(cur_presets[i]==current_preset) { f.set_list_position(presetlist, i, false); last_preset_pos = i; break; } }
-}
-apply_music_fx(); // make a restored "on" effect audible now (clears both mixers if off)
+// Restore the saved active effect (Section 3) from session.plr via the shared helper, so the Control+L reload lands in the same state as launch. These three locals are the loop's effect shadows; the helper fills them.
+string[] cur_presets; int last_epos = 2; int last_preset_pos = 0;
+restore_effect_ui(efflist, presetlist, es1, es2, es3, es4, es5, es6, btn_del, btn_ren, btn_save, tabs, last_epos, last_preset_pos, cur_presets);
 // Preferences tab (Section 5a): a nested subform holds a Sections treebook. Hosting it in a subform keeps its node-assigned page controls off the other tabs (a control belongs to a tab or a tree node, not both). Only the General category is built for now; more categories are added later as more nodes and pages.
 prefs.create_window(); // activate the subform silently; it owns no window, it renders inside f on the Preferences tab
 int sectree = prefs.create_tree_view("Sections");
@@ -178,7 +159,7 @@ if(sound_output_device >= 1 and sound_output_device-1 < int(devices.length())) p
 int mastervolslider = prefs.create_slider("Master volume", mastervolume, -100, 0, "decibels", 1);
 prefs.assign_to_tree_node(devlist, sectree, audionode);
 prefs.assign_to_tree_node(mastervolslider, sectree, audionode);
-// Global audio effects on/off (2.9): a checkbox mirror of the Alt+E master toggle (effectsenabled), two-way synced in the loop. Placed before the fade checkbox at the dev's request. Its state already persists via app.plr (Section 3), not the Save button.
+// Global audio effects on/off (2.9): a checkbox mirror of the Alt+E master toggle (effectsenabled), two-way synced in the loop. Placed before the fade checkbox at the dev's request. Its state persists via settings.plr (the Save settings button), like the other preferences.
 int effectcheck = prefs.create_checkbox("Enable global audio effects", effectsenabled==1);
 prefs.assign_to_tree_node(effectcheck, sectree, audionode);
 // Quit fade style (2.9), the StrideRush "global volume fading" port: checked = fade the music by volume on quit, unchecked = wind the pitch down (flag fademode, default 1). Checkbox after the slider per the control order.
@@ -257,12 +238,28 @@ else if(id == "abloop_clear") act_abloop_clear();
 else if(id == "abloop_set_b") act_abloop_set_b();
 else if(id == "abloop_grow") act_abloop_grow();
 else if(id == "abloop_shrink") act_abloop_shrink();
+else if(id == "reload_session") reload_requested = true;
+else if(id == "save_session") act_save_session();
 }
 int mnode = f.get_tree_activated_item(musictree);
 if(mnode >= 0)
 {
 string[] parts = string_split(f.get_tree_item_id(musictree, mnode), "|");
 if(parts.length() == 3) play_track(parts[0], parts[1], parts[2]);
+}
+/* Manual reload (Control+L or the "reload" leaf set reload_requested): re-read session.plr, replay the saved
+track (graceful fallback if it is gone) at the saved volume/pan/pitch, and re-sync the Effects tab through the
+shared helper. Done here, in the loop, because the Effects-tab control ids and the epos/preset shadows are locals
+of show_player. The Controls sliders follow the restored values on the next pass. */
+if(reload_requested)
+{
+reload_requested = false;
+readdata();
+clear_abloop_silent();
+musicpool.destroy_sound(musicslot);
+start_playback();
+restore_effect_ui(efflist, presetlist, es1, es2, es3, es4, es5, es6, btn_del, btn_ren, btn_save, tabs, last_epos, last_preset_pos, cur_presets);
+speak("session reloaded");
 }
 // Controls tab sliders, two-way bound: a focused slider drives its value and the playing track; otherwise it follows the value.
 if(f.get_current_focus() == volslider)
@@ -457,14 +454,6 @@ if(playing_now != last_playing)
 {
 f.set_tree_item_text(tree, n_playpause, playing_now ? "pause" : "play");
 last_playing = playing_now;
-}
-// Persist the session state to app.plr whenever it changes: the selection (any key, shuffle or Library pick, or a launch fallback), the player controls volume/pan/pitch, or the active effect's type, slider values and preset (the effect on/off is a preference saved to options.plr, not here).
-if(artisttype != last_artist or albumtype != last_album or tracktype != last_track or musicvolume != last_volume or musicpan != last_pan or musicpitch != last_pitch or current_tag != last_tag or current_fx != last_fx or current_preset != last_preset)
-{
-last_artist = artisttype; last_album = albumtype; last_track = tracktype;
-last_volume = musicvolume; last_pan = musicpan; last_pitch = musicpitch;
-last_tag = current_tag; last_fx = current_fx; last_preset = current_preset;
-writedata();
 }
 }
 }

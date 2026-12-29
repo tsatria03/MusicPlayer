@@ -356,3 +356,12 @@ void act_abloop_announce()
 if(abloopactive==1) speak("looping from "+format_time(abloopstart)+" to "+format_time(abloopend));
 else speak("no loop set");
 }
+/* Manual session save: write the live session state (artist/album/track, volume/pan/pitch, the active effect) to
+session.plr and confirm. Shared by Control+S and the playing-tree "save session" leaf. No UI is needed because
+writedata reads only globals. Reload is not here: it needs show_player's Effects-tab control ids, so Control+L and
+the "reload" leaf set reload_requested and the loop does the reload. */
+void act_save_session()
+{
+writedata();
+speak("session saved");
+}

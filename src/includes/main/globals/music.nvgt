@@ -226,10 +226,9 @@ if(key_down(KEY_Q))
 {
 volume_scroll_down();
 }
-if (key_pressed(KEY_S))
-{
-volume_step_down();
-}
+bool sKey = key_pressed(KEY_S); // read once, then split on Control: Control+S saves the session, plain S still steps the volume down (the read-a-key-once rule)
+if(sKey and control_is_down()) act_save_session();
+else if(sKey) volume_step_down();
 if (key_pressed(KEY_W))
 {
 volume_step_up();
@@ -323,7 +322,8 @@ else if (semitoneRounded < 0)
 label = "slightly low";
 speak("Music pitch, " + semitoneRounded + " semitones: " + label);
 }
-if(key_repeating(KEY_L) and !alt_is_down())
+if(control_is_down() and !alt_is_down() and !shift_is_down() and key_pressed(KEY_L)) reload_requested = true; // Control+L reloads the saved session (done in show_player's loop, where the Effects-tab controls are in scope); key_pressed is read only when Control is held, so plain L below still resets the volume, the read-a-key-once rule
+if(!alt_is_down() and !control_is_down() and key_repeating(KEY_L))
 {
 reset_volume();
 }

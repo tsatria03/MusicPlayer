@@ -91,6 +91,40 @@ if(names.length()>0) f.set_list_position(presetlist, 0, false);
 return names;
 }
 
+/* Restore the Effects tab from the saved session (current_tag, current_fx, current_preset, loaded by readdata):
+open the saved type, push its slider values back, show or hide the preset controls, refill the preset list
+(custom first) and re-select the saved preset by name. Sets the caller's last_epos/last_preset_pos/cur_presets so
+show_player's loop does not then reconfigure or reload over the restored values. Shared by the launch init and the
+Control+L reload, so both land in exactly the same state. tabs is the Category panel (== effects_panel). */
+void restore_effect_ui(int efflist, int presetlist, int es1, int es2, int es3, int es4, int es5, int es6, int btn_del, int btn_ren, int btn_save, int tabs, int &out last_epos, int &out last_preset_pos, string[] &inout cur_presets)
+{
+int starteff = 2; // reverb by default
+if(sd.d.exists("effectfx")) { for(int p=0; p<=8; p++) { if(effect_tag(p)==current_tag) { starteff = p; break; } } } // map the saved tag back to a list position
+f.set_list_position(efflist, starteff);
+configure_effect_sliders(starteff, es1, es2, es3, es4, es5, es6); // lay out the type's sliders at their defaults
+if(sd.d.exists("effectfx") and starteff >= 1) // push the saved values back into the sliders (the fx-string's values follow the type's effect_keys order)
+{
+int[] esarr = {es1, es2, es3, es4, es5, es6};
+string[] vals = string_split(current_fx, ":", true);
+string[] keys = effect_keys(starteff);
+for(uint i=0; i<keys.length() and i+2 < vals.length(); i++) f.set_slider(esarr[i], string_to_number(vals[i+2]));
+}
+int effhide = effects_tab_pos + 100; // the off-tab slot used to hide controls (see configure_effect_sliders)
+int preset_slot = (starteff == 0) ? effhide : effects_tab_pos; // hide the preset controls for "none"
+f.assign_to_tab(presetlist, tabs, preset_slot);
+f.assign_to_tab(btn_save, tabs, preset_slot);
+f.assign_to_tab(btn_ren, tabs, preset_slot);
+f.assign_to_tab(btn_del, tabs, preset_slot);
+cur_presets = fill_effect_presets(presetlist, starteff); // custom first and selected
+last_epos = starteff; // a change from this triggers reconfigure + refill
+last_preset_pos = f.get_list_position(presetlist); // on "custom", so the loop's next pass loads no preset over the sliders
+if(sd.d.exists("effectfx") and starteff >= 1 and current_preset != "custom") // re-select the remembered preset by name, if it still exists, so the list shows it and not "custom"
+{
+for(uint i=0; i<cur_presets.length(); i++) { if(cur_presets[i]==current_preset) { f.set_list_position(presetlist, i, false); last_preset_pos = i; break; } }
+}
+apply_music_fx(); // make a restored "on" effect audible now (clears both mixers if off)
+}
+
 /* Configure one parameter slider: show it by assigning it to the Effects tab, relabel it, set range/value/step. */
 void cfg_slider(int s, string label, double val, double mn, double mx, double step)
 {
