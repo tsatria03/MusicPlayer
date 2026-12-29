@@ -218,7 +218,8 @@ int pausecheck = prefs.create_checkbox("Pause the music when the window is not f
 prefs.assign_to_tree_node(muteaudiocheck, sectree, winnode);
 prefs.assign_to_tree_node(mutespeechcheck, sectree, winnode);
 prefs.assign_to_tree_node(pausecheck, sectree, winnode);
-// One Save settings button for the whole Preferences tab. It is NOT assigned to a tree node, so it stays visible on every category page; created last, it sits at the end of the Tab order. Settings apply live; only this button persists them.
+// Reload settings and Save settings buttons for the whole Preferences tab. Neither is assigned to a tree node, so both stay visible on every category page; created last, they sit at the end of the Tab order, Reload before Save. Settings apply live; Save persists them, Reload (3.0, same as Shift+L) re-reads settings.plr and reverts unsaved changes.
+int reloadbtn = prefs.create_button("Reload settings");
 int savebtn = prefs.create_button("Save settings");
 prefs.select_tree_item(sectree, gennode); // open on General so its page is visible
 int prefsub = f.create_subform("Preferences", prefs);
@@ -521,6 +522,7 @@ if(prefs.is_pressed(configurebtn)) tts_config(tts, true);
 if(prefs.is_pressed(previewbtn)) speak("This is a preview of the current voice.");
 // Save settings: persist all preferences and the voice config to disk (the only thing that writes; everything above is live only).
 if(prefs.is_pressed(savebtn)) act_save_settings(); // shared with Shift+S
+if(prefs.is_pressed(reloadbtn)) reloadsettings_requested = true; // same as Shift+L; the loop's reload block does the work
 bool playing_now = musicpool.sound_is_playing(musicslot);
 if(playing_now != last_playing)
 {
