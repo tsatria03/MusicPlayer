@@ -5,7 +5,7 @@ if(musicvolume!=-50 and adjusttimer.elapsed>=adjusttime)
 if(spokenvolume==1)
 {
 if(volsound==1) switchslot=feedbackpool.play_stationary("sounds/main/misc/audio/volume.ogg",false);
-speak(musicvolume-1);
+speak(musicvolume-1 + " decibels");
 musicvolume-=1;
 feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
@@ -28,7 +28,7 @@ if(musicvolume!=0 and adjusttimer.elapsed>=adjusttime)
 if(spokenvolume==1)
 {
 if(volsound==1) switchslot=feedbackpool.play_stationary("sounds/main/misc/audio/volume.ogg",false);
-speak(musicvolume+1);
+speak(musicvolume+1 + " decibels");
 musicvolume+=1;
 feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
@@ -51,7 +51,7 @@ if(musicvolume!=-50)
 if(spokenvolume==1)
 {
 if(volsound==1) switchslot=feedbackpool.play_stationary("sounds/main/misc/audio/volume.ogg",false);
-speak(musicvolume-5);
+speak(musicvolume-5 + " decibels");
 musicvolume-=5;
 feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
@@ -72,7 +72,7 @@ if(musicvolume!=0)
 if(spokenvolume==1)
 {
 if(volsound==1) switchslot=feedbackpool.play_stationary("sounds/main/misc/audio/volume.ogg",false);
-speak(musicvolume+5);
+speak(musicvolume+5 + " decibels");
 musicvolume+=5;
 feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
@@ -97,7 +97,7 @@ double targetPitch = musicpitch * pow(2.0, -0.1 / 12.0);
 musicpitch = clamp(targetPitch, 25.0, 400.0);
 double semitones = 12 * (log(musicpitch / 100.0) / log(2.0));
 if (abs(semitones) < 0.005) semitones = 0.0;
-speak(round(semitones, 2));
+speak(round(semitones, 2) + " semitones");
 feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
 adjusttimer.restart();
@@ -124,7 +124,7 @@ double targetPitch = musicpitch * pow(2.0, 0.1 / 12.0);
 musicpitch = clamp(targetPitch, 25.0, 400.0);
 double semitones = 12 * (log(musicpitch / 100.0) / log(2.0));
 if (abs(semitones) < 0.005) semitones = 0.0;
-speak(round(semitones, 2));
+speak(round(semitones, 2) + " semitones");
 feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
 adjusttimer.restart();
@@ -151,7 +151,7 @@ double targetPitch = musicpitch * pow(2.0, -1.0 / 12.0);
 musicpitch = clamp(targetPitch, 25.0, 400.0);
 double semitones = 12 * (log(musicpitch / 100.0) / log(2.0));
 if (abs(semitones) < 0.005) semitones = 0.0;
-speak(round(semitones, 2));
+speak(round(semitones, 2) + " semitones");
 feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
 }
@@ -176,7 +176,7 @@ double targetPitch = musicpitch * pow(2.0, 1.0 / 12.0);
 musicpitch = clamp(targetPitch, 25.0, 400.0);
 double semitones = 12 * (log(musicpitch / 100.0) / log(2.0));
 if (abs(semitones) < 0.005) semitones = 0.0;
-speak(round(semitones, 2));
+speak(round(semitones, 2) + " semitones");
 feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
 }

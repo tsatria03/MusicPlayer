@@ -1,4 +1,5 @@
 New in 3.0.
+Made it so the spoken values while adjusting the volume and pitch now include their units, decibels and semitones, to match the V and H readout keys.
 Added keyboard shortcuts and a reload option for your settings, matching how the session works. Shift plus S saves your settings, Shift plus L reloads them, and there's a new Reload settings button next to Save settings. Reloading returns every setting to its last saved state, undoing any changes you haven't saved.
 Made it so the adjustment and playback sound switches have now been moved out of the Feedback category. Adjustment sounds is now in the general category, playback sounds is now in the playback category, and the Feedback category is gone.
 Made it so the shuffle sounds now turn on and off together with the playback sounds instead of having its own switch. The backslash key that used to toggle those sounds has been removed as well.
