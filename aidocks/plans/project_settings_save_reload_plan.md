@@ -5,7 +5,7 @@ metadata:
   type: project
 ---
 
-Status: building (2026-12-29). Section 1 (Save: act_save_settings, Shift+S, and the Save settings button pointed at it) DONE and PASSED. Sections 2-4 remain. One commit per section, the dev commits each before the next starts ([[feedback_plan_commit_cadence]]).
+Status: building (2026-12-29). Sections 1 (Save: act_save_settings, Shift+S, the Save settings button pointed at it) and 2 (Reload: Shift+L, reloadsettings_requested, the full Preferences resync) DONE and PASSED. Section 2 also fixed the output-device revert: the device is stored by name, so a saved "default" (empty name) left readpreffs unable to re-point it; the reload now resolves the name to an index itself, falling back to device 1, and assigns sound_output_device to switch back. Sections 3-4 remain. One commit per section, the dev commits each before the next starts ([[feedback_plan_commit_cadence]]).
 
 ## Goal
 Mirror the session's manual save/reload (Control+S / Control+L on sd/session.plr) for the Preferences settings (st/settings.plr):

@@ -323,8 +323,9 @@ else if (semitoneRounded < 0)
 label = "slightly low";
 speak("Music pitch, " + semitoneRounded + " semitones: " + label);
 }
-if(control_is_down() and !alt_is_down() and !shift_is_down() and key_pressed(KEY_L)) reload_requested = true; // Control+L reloads the saved session (done in show_player's loop, where the Effects-tab controls are in scope); key_pressed is read only when Control is held, so plain L below still resets the volume, the read-a-key-once rule
-if(!alt_is_down() and !control_is_down() and key_repeating(KEY_L))
+if(control_is_down() and !alt_is_down() and !shift_is_down() and key_pressed(KEY_L)) reload_requested = true; // Control+L reloads the saved session (done in show_player's loop, where the Effects-tab controls are in scope)
+if(shift_is_down() and !alt_is_down() and !control_is_down() and key_pressed(KEY_L)) reloadsettings_requested = true; // Shift+L reloads the saved settings (done in show_player's loop, where the Preferences controls are in scope)
+if(!alt_is_down() and !control_is_down() and !shift_is_down() and key_repeating(KEY_L))
 {
 reset_volume();
 }

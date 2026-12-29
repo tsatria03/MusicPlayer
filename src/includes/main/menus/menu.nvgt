@@ -297,6 +297,42 @@ start_playback();
 restore_effect_ui(efflist, presetlist, es1, es2, es3, es4, es5, es6, btn_del, btn_ren, btn_save, tabs, last_epos, last_preset_pos, cur_presets);
 speak("session reloaded");
 }
+/* Manual settings reload (Shift+L or the "Reload settings" button set reloadsettings_requested): re-read settings.plr
+and revert any unsaved Preferences changes to the last saved state. readpreffs re-applies the live ones (master volume,
+output device, voice); apply_music_fx re-applies the effects on/off. Then every Preferences control is set to its
+reloaded global and the two-way shadows are reset, so the loop's per-frame mirrors below do not overwrite the reloaded
+values. Done here because the Preferences controls are locals of show_player. */
+if(reloadsettings_requested)
+{
+reloadsettings_requested = false;
+readpreffs();
+apply_music_fx();
+prefs.set_checkbox_mark(askcheck, askonquit==1);
+prefs.set_checkbox_mark(pauseesccheck, pauseonescape==1);
+prefs.set_checkbox_mark(fadecheck, fademode==1);
+prefs.set_checkbox_mark(effectcheck, effectsenabled==1); last_effectchk = effectsenabled;
+prefs.set_checkbox_mark(adjgencheck, volsound==1); last_adjgen = volsound;
+prefs.set_checkbox_mark(playbackcheck, pausefeedback==1); last_playback = pausefeedback;
+prefs.set_checkbox_mark(spokenvolcheck, spokenvolume==1);
+prefs.set_checkbox_mark(spokenpitchcheck, spokenpitch==1);
+prefs.set_checkbox_mark(spokenpancheck, spokenpan==1);
+prefs.set_checkbox_mark(spokenartistcheck, spokenartist==1);
+prefs.set_checkbox_mark(spokenalbumcheck, spokenalbum==1);
+prefs.set_checkbox_mark(spokentrackcheck, spokentrack==1);
+prefs.set_checkbox_mark(muteaudiocheck, muteaudiounfocused==1);
+prefs.set_checkbox_mark(mutespeechcheck, mutespeechunfocused==1);
+prefs.set_checkbox_mark(pausecheck, pausemusicunfocused==1);
+for(uint pv=0; pv<speedvals.length(); pv++) { if(speedvals[pv]==adjusttime) { prefs.set_list_position(speedlist, pv, false); last_speedpos = pv; break; } } last_speed = adjusttime;
+for(uint sv=0; sv<seekvals.length(); sv++) { if(seekvals[sv]==int(SEEK_AMOUNT)) { prefs.set_list_position(seeklist, sv, false); last_seekpos = sv; break; } } last_seek = SEEK_AMOUNT;
+int stidx = tabnames.find(startuptab); if(stidx >= 0) prefs.set_list_position(startuptablist, stidx, false);
+// Output device: readpreffs only re-points it when the saved name is non-empty, so a saved "default" (empty name) would leave a live device in place. Recompute here from the saved name, falling back to the first device (1) when it is empty or missing, and set both the engine and the list so a reload can revert off a live device.
+int devidx = 1;
+if(outputdevice != "") { int found = devices.find(outputdevice); if(found > 0) devidx = found; }
+sound_output_device = devidx;
+if(devidx-1 < int(devices.length())) prefs.set_list_position(devlist, devidx-1, false);
+prefs.set_slider(mastervolslider, mastervolume);
+speak("settings reloaded");
+}
 // Controls tab sliders, two-way bound: a focused slider drives its value and the playing track; otherwise it follows the value.
 if(f.get_current_focus() == volslider)
 {
