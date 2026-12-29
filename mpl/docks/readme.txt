@@ -61,6 +61,7 @@ The categories and their settings:
 General
 
 Adjustment timer speed. How fast holding the volume, pan or pitch keys changes the value, from 50 to 500 milliseconds in steps of 50. These are the same values the up and down arrows set, and the default is 250.
+Startup tab. Which tab the app opens on when you launch it. The choices are every tab, Library, Player, Actions, Controls, Effects and Preferences, and it starts on Player. Whatever you pick, the app opens there focused on that tab's main part, so Player lands on the keyboard area, Effects on the effect type list, and so on.
 Ask to quit the app when pressing escape. When this is on, escape opens a menu asking whether to exit. When it is off, escape exits straight away.
 Pause the music when pressing escape. When this is on, the music pauses while the exit menu is open and resumes when you close it. When it is off, the music keeps playing. This only matters while "ask to quit" is on, since that is when the menu appears.
 

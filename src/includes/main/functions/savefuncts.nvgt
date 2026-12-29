@@ -70,6 +70,7 @@ if(st.d.exists("spokenpitch")) spokenpitch = st.read_int("spokenpitch");
 if(st.d.exists("spokenartist")) spokenartist = st.read_int("spokenartist"); // Speech Announcements (3.0): navigation name announcements
 if(st.d.exists("spokenalbum")) spokenalbum = st.read_int("spokenalbum");
 if(st.d.exists("spokentrack")) spokentrack = st.read_int("spokentrack");
+if(st.d.exists("startuptab")) startuptab = st.read_string("startuptab"); // General (3.0): which tab the app opens on, by name
 }
 void writepreffs()
 {
@@ -99,6 +100,7 @@ st.add("spokenpitch", spokenpitch);
 st.add("spokenartist", spokenartist); // Speech Announcements (3.0)
 st.add("spokenalbum", spokenalbum);
 st.add("spokentrack", spokentrack);
+st.add("startuptab", startuptab); // General (3.0)
 st.save();
 }
 

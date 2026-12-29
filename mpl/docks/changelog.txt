@@ -1,4 +1,6 @@
 New in 3.0.
+Fixed a bug where the app did not say which control you were on when it first opened. It now announces the control you start on, such as the main keyboard area.
+Added a setting to choose which tab the app opens on. It's in the general category of the preferences tab, lists every tab, and starts on the player tab. Whatever you choose, the app opens on that tab ready to use.
 Added three more switches to the Speech category's Announcements section: announce artist changes, announce album changes and announce track changes. When on, the app speaks the new name as you move between artists with the left and right arrows, between albums with shift and the arrows, or between tracks with control and the arrows. All three are off by default.
 Added the ability to have the app speak the new value aloud as you change the volume, pan or pitch with the adjustment keys. In the Speech category there is now an Announcements section with a separate switch for each of the three, and all are off by default. The V, N and H keys that read the current value on demand still work as always.
 Made it so the Library tab now comes first, before the Player tab, so your collection is one step closer when you open the app. It still opens on the Player tab, ready for the playback keys.

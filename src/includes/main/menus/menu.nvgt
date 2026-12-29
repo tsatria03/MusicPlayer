@@ -147,6 +147,14 @@ int speedidx = 4; // default 250 ms; corrected to the current adjusttime (readpr
 for(uint pv=0; pv<speedvals.length(); pv++) { if(speedvals[pv]==adjusttime) { speedidx = pv; break; } }
 prefs.set_list_position(speedlist, speedidx, false);
 prefs.assign_to_tree_node(speedlist, sectree, gennode);
+// Startup tab (3.0): which tab the app opens on, every tab in tab order, default Player. After the Adjustment timer speed list (lists before checkboxes). Stored by name (startuptab), so a future tab reorder cannot select the wrong one.
+string[] tabnames = {"Library", "Player", "Actions", "Controls", "Effects", "Preferences"};
+int startuptablist = prefs.create_list("Startup tab");
+for(uint ti=0; ti<tabnames.length(); ti++) prefs.add_list_item(startuptablist, tabnames[ti]);
+int startupidx = tabnames.find(startuptab); // the saved name's position (readpreffs ran first)
+if(startupidx < 0) startupidx = 1; // default Player if the saved name is unknown
+prefs.set_list_position(startuptablist, startupidx, false);
+prefs.assign_to_tree_node(startuptablist, sectree, gennode);
 int askcheck = prefs.create_checkbox("Ask to quit the app when pressing escape", askonquit==1);
 prefs.assign_to_tree_node(askcheck, sectree, gennode); // the General page shows only while the General node is selected
 int pauseesccheck = prefs.create_checkbox("Pause the music when pressing escape", pauseonescape==1);
@@ -217,9 +225,18 @@ int savebtn = prefs.create_button("Save settings");
 prefs.select_tree_item(sectree, gennode); // open on General so its page is visible
 int prefsub = f.create_subform("Preferences", prefs);
 f.assign_to_tab(prefsub, tabs, 5);
-f.set_list_position(tabs, 1); // open on the Player tab (now tab 1, after Library moved to tab 0) so launch still lands on the live keys
-f.update_tab_visibility(); // recompute which tab's controls are visible for the new position; focus() refuses an invisible control, so this must run before the focus below
-f.focus(kbarea);
+// Open on the Startup tab preference (default Player). Set the panel, refresh visibility (focus() refuses an invisible control), then focus that tab's main control so you land ready to use it.
+int startidx = tabnames.find(startuptab);
+if(startidx < 0) startidx = 1; // default Player if the saved name is unknown
+f.set_list_position(tabs, startidx);
+f.update_tab_visibility();
+int startctrl = kbarea; // Player (tab 1) lands on the keyboard area so the live keys work at once
+if(startidx==0) startctrl = musictree;
+else if(startidx==2) startctrl = tree;
+else if(startidx==3) startctrl = volslider;
+else if(startidx==4) startctrl = efflist;
+else if(startidx==5) startctrl = prefsub;
+f.focus_silently(startctrl); // set the focus and the visible tab silently; the spoken announcement fires on the first loop pass below, so the screen reader does not lose it to the window-open sequence at launch
 bool last_playing = musicpool.sound_is_playing(musicslot); // the play/pause leaf's label follows the playing state
 // Feedback-checkbox shadows: last-seen checkbox state per group. Change-detection drives a two-way sync with the keys (below), without relying on subform focus.
 int last_adj = volsound, last_play = pausefeedback, last_shuf = shufflefeedback;
@@ -228,10 +245,12 @@ int last_effectchk = effectsenabled; // Audio "enable global audio effects" chec
 int last_seekpos = seekidx; float last_seek = SEEK_AMOUNT;
 // Adjustment-timer speed shadows: change-detection two-way sync between the General list and adjusttime (which the Up/Down keys also set).
 int last_speedpos = speedidx; int last_speed = adjusttime;
+bool announced_start = false; // announce the starting control once, on the first loop pass, when the window is live
 while(true)
 {
 wait(5);
 f.monitor();
+if(!announced_start) { announced_start = true; f.focus(startctrl); } // speak the Startup tab's control now that the window is up; a pre-loop announcement is lost to the window-open sequence
 if(f.get_current_focus() == kbarea) handle_player_keys();
 enforce_abloop(); // keep the A-to-B loop running every frame, on any tab
 int node = f.get_tree_activated_item(tree);
@@ -451,6 +470,9 @@ value; otherwise if adjusttime moved (an arrow key), snap the list to it. */
 int speedpos = prefs.get_list_position(speedlist);
 if(speedpos >= 0 and speedpos != last_speedpos) { adjusttime = speedvals[speedpos]; last_speedpos = speedpos; last_speed = adjusttime; }
 else if(adjusttime != last_speed) { last_speed = adjusttime; for(uint pv=0; pv<speedvals.length(); pv++) { if(speedvals[pv]==adjusttime) { prefs.set_list_position(speedlist, pv, false); last_speedpos = pv; break; } } }
+// Startup tab list, one-way mirror into startuptab (no key sets it); only read at the next launch. Stored by name.
+int stpos = prefs.get_list_position(startuptablist);
+if(stpos >= 0 and stpos < int(tabnames.length())) startuptab = tabnames[stpos];
 // Audio: switch the output device when the list selection changes; follow the master volume slider (but don't fight an active unfocus-mute).
 int dp = prefs.get_list_position(devlist);
 if(dp >= 0 and (dp+1) != sound_output_device)

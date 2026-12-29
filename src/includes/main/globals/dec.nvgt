@@ -10,6 +10,7 @@ int spokenvolume=0, spokenpan=0, spokenpitch=0; // speak the new value while adj
 int spokenartist=0, spokenalbum=0, spokentrack=0; // Speech Announcements (3.0): speak the new name when changing artist (Left/Right), album (Shift+arrows) or track (Control+arrows); default off
 int askonquit=1;
 int pauseonescape=1; // General preference: 1 = pause the music while the exit prompt is open (the 2.8 behavior), 0 = leave it playing
+string startuptab = "Player"; // General preference (3.0): which tab the app opens on, stored by name so a tab reorder cannot point it at the wrong tab; default Player
 int muteaudiounfocused=0, mutespeechunfocused=0, pausemusicunfocused=0;
 int mastervolume=0; // Audio tab: the engine's global output level in decibels (-100..0), through sound_master_volume
 int fademode=1; // Audio preference (StrideRush "global volume fading"): 1 = fade the music by volume on quit (default), 0 = wind the pitch down instead
