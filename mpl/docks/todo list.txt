@@ -1,14 +1,15 @@
 ####These are the things that need to be finished for future versions of the app.
 
+****Unfinished. Add the ability to remember the artist, album, and track being played between sessions.
+****Unfinished. Add the ability to remember your volume, pan, pitch, and the settings of every audio effect between sessions.
+****Unfinished. Add a setting to turn the spoken volume, pan and pitch readouts on or off.
 ****Unfinished. Add a setting for whether to start on the last track you played or a random one.
 ****Unfinished. Add a setting for what happens when a track ends, such as repeating it, playing the next one, or a random one.
-****Unfinished. Add a setting to remember your volume, pan, pitch and sound settings between sessions.
-****Unfinished. Add a setting to turn the spoken volume, pan and pitch readouts on or off.
 
 ##These are the things that are already finished from earlier versions of the app.
 
 **Finished. Add a setting to choose how the music fades when you quit, either a volume fade or a pitch wind down.
-**Finished. Add a setting to choose the adjustment timer speed, how quickly volume, pan and pitch change when you hold the adjust keys.
+**Finished. Add a setting to choose the adjustment timer speed to quickly change volume, pan and pitch when you hold the adjust keys.
 **Finished. Add a Playback settings category with a setting for choosing the seek amount.
 **Finished. Add a Feedback settings category to turn the adjustment, playback and shuffle sounds on or off.
 **Finished. Add an A to B loop, where you set a start point and an end point in a track and the music repeats between them.
