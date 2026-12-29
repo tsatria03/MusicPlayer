@@ -194,6 +194,9 @@ int seekidx = 1; // default 5 seconds; corrected to the current SEEK_AMOUNT (rea
 for(uint sv=0; sv<seekvals.length(); sv++) { if(seekvals[sv]==int(SEEK_AMOUNT)) { seekidx = sv; break; } }
 prefs.set_list_position(seeklist, seekidx, false);
 prefs.assign_to_tree_node(seeklist, sectree, playbacknode);
+// Enable playback sounds (3.0 feedback reorg): the playback-sound toggle moved out of the old Feedback category into Playback, after the seek list (checkboxes after lists). Governs the whole playback group, pause/resume/seek/skip plus the now-merged shuffle sound, two-way synced with the X key (representative pausefeedback). Persisted via the existing flags.
+int playbackcheck = prefs.create_checkbox("Enable playback sounds", pausefeedback==1);
+prefs.assign_to_tree_node(playbackcheck, sectree, playbacknode);
 // Speech category (3.0): a parent node with two children, General (the voice buttons) and Announcements (speak the value while adjusting volume/pan/pitch, spokenvolume/spokenpan/spokenpitch). Placed before Window for the order General, Audio, Feedback, Playback, Speech, Window.
 int speechnode = prefs.add_tree_item(sectree, -1, "Speech");
 int speechgennode = prefs.add_tree_item(sectree, speechnode, "General");
@@ -244,6 +247,7 @@ bool last_playing = musicpool.sound_is_playing(musicslot); // the play/pause lea
 // Feedback-checkbox shadows: last-seen checkbox state per group. Change-detection drives a two-way sync with the keys (below), without relying on subform focus.
 int last_adj = volsound, last_play = pausefeedback, last_shuf = shufflefeedback;
 int last_adjgen = volsound; // shadow for the new General "Enable adjustment sounds" checkbox, two-way synced with the B key (3.0 feedback reorg)
+int last_playback = pausefeedback; // shadow for the new Playback "Enable playback sounds" checkbox, two-way synced with the X key (the five-flag group, shuffle included, 3.0 feedback reorg)
 int last_effectchk = effectsenabled; // Audio "enable global audio effects" checkbox, two-way synced with the Alt+E toggle
 // Seek-amount list shadows: the same change-detection, between the list and SEEK_AMOUNT (which the Shift+number keys also set).
 int last_seekpos = seekidx; float last_seek = SEEK_AMOUNT;
@@ -465,6 +469,10 @@ else if(volsound != last_adjgen) { last_adjgen = volsound; prefs.set_checkbox_ma
 int play_cb = prefs.is_checked(playcheck) ? 1 : 0;
 if(play_cb != last_play) { pausefeedback = play_cb; resumefeedback = play_cb; seekfeedback = play_cb; skipfeedback = play_cb; last_play = play_cb; }
 else if(pausefeedback != last_play) { last_play = pausefeedback; prefs.set_checkbox_mark(playcheck, pausefeedback==1); }
+// Playback "Enable playback sounds" (3.0 feedback reorg): same two-way sync against pausefeedback/X as above, but it also carries shufflefeedback since shuffle merged into the group. Both this and the old Feedback checkbox track pausefeedback until the Feedback category is removed in section 5.
+int playback_cb = prefs.is_checked(playbackcheck) ? 1 : 0;
+if(playback_cb != last_playback) { pausefeedback = playback_cb; resumefeedback = playback_cb; seekfeedback = playback_cb; skipfeedback = playback_cb; shufflefeedback = playback_cb; last_playback = playback_cb; }
+else if(pausefeedback != last_playback) { last_playback = pausefeedback; prefs.set_checkbox_mark(playbackcheck, pausefeedback==1); }
 int shuf_cb = prefs.is_checked(shufcheck) ? 1 : 0;
 if(shuf_cb != last_shuf) { shufflefeedback = shuf_cb; last_shuf = shuf_cb; }
 else if(shufflefeedback != last_shuf) { last_shuf = shufflefeedback; prefs.set_checkbox_mark(shufcheck, shufflefeedback==1); }
