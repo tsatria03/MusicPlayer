@@ -1,8 +1,8 @@
 /* The main player form (Sections 1 and 2 of the forms rebuild). Builds the audio_form window and a Category
-tab panel. The Player tab holds, in Tab order, the keyboard area (1a) which carries all the live keys, then a
-"playing" tree (1b) of frequently-used actions (previous, next, shuffle, each expandable to artist/album/track,
-plus play/pause whose label follows the state, rewind, restart and fast forward), whose leaves call the same act_* helpers the keys
-use, so a leaf and its key behave identically and sound the same. The Library tab holds the full "Music" tree
+tab panel. The Player tab holds the keyboard area, which carries all the live keys. A separate Actions tab (before Controls)
+holds a "shortcuts" tree of frequently-used actions (previous, next, shuffle, each expandable to artist/album/track,
+plus play/pause whose label follows the state, rewind, restart, fast forward, the A-to-B loop, and reload/save session),
+whose leaves call the same act_* helpers the keys use, so a leaf and its key behave identically and sound the same. The Library tab holds the full "Music" tree
 (Section 2) of artist/album/track, where Enter or Space on a track leaf plays it via play_track() and the tree
 opens selected on the current track. The loop drives the form with monitor(); while the keyboard area is
 focused, handle_player_keys() (globals/music.nvgt) reads today's keys. No cancel button is created, so the
@@ -22,6 +22,7 @@ f.create_window("music player, version "+version);
 int tabs = f.create_tab_panel("Category");
 f.add_list_item(tabs, "Player");
 f.add_list_item(tabs, "Library");
+f.add_list_item(tabs, "Actions");
 f.add_list_item(tabs, "Controls");
 f.add_list_item(tabs, "Effects");
 f.add_list_item(tabs, "Preferences");
@@ -54,8 +55,8 @@ if(libartists[la]==artisttype and libalbums[lb]==albumtype and tf==tracktype) cu
 }
 f.assign_to_tab(musictree, tabs, 1);
 if(cur_track_node >= 0) f.select_tree_item(musictree, cur_track_node);
-// The "playing" tree on the Player tab, after the keyboard area. Leaf ids drive the dispatch below; parents have no id and only expand.
-int tree = f.create_tree_view("playing");
+// The "shortcuts" tree on its own Actions tab (tab 2). Leaf ids drive the dispatch below; parents have no id and only expand.
+int tree = f.create_tree_view("shortcuts");
 int n_prev = f.add_tree_item(tree, -1, "previous");
 f.add_tree_item(tree, n_prev, "artist", "prev_artist");
 f.add_tree_item(tree, n_prev, "album", "prev_album");
@@ -80,20 +81,20 @@ int n_shuffle = f.add_tree_item(tree, -1, "shuffle");
 f.add_tree_item(tree, n_shuffle, "artist", "shuffle_artist");
 f.add_tree_item(tree, n_shuffle, "album", "shuffle_album");
 f.add_tree_item(tree, n_shuffle, "track", "shuffle_track");
-f.assign_to_tab(tree, tabs, 0);
+f.assign_to_tab(tree, tabs, 2);
 // Controls tab: volume, pitch (in semitones) and pan sliders, two-way bound to the live values in the loop, then reset buttons.
 int volslider = f.create_slider("Volume", musicvolume, -50, 0, "decibels", 1);
 int pitchslider = f.create_slider("Pitch", round(12.0*(log(musicpitch/100.0)/log(2.0)), 0), -24, 24, "semitones", 1);
 int panslider = f.create_slider("Pan", musicpan, -50, 50, "", 1);
-f.assign_to_tab(volslider, tabs, 2);
-f.assign_to_tab(pitchslider, tabs, 2);
-f.assign_to_tab(panslider, tabs, 2);
+f.assign_to_tab(volslider, tabs, 3);
+f.assign_to_tab(pitchslider, tabs, 3);
+f.assign_to_tab(panslider, tabs, 3);
 int btn_reset_vol = f.create_button("Reset volume");
 int btn_reset_pitch = f.create_button("Reset pitch");
 int btn_reset_pan = f.create_button("Reset pan");
-f.assign_to_tab(btn_reset_vol, tabs, 2);
-f.assign_to_tab(btn_reset_pitch, tabs, 2);
-f.assign_to_tab(btn_reset_pan, tabs, 2);
+f.assign_to_tab(btn_reset_vol, tabs, 3);
+f.assign_to_tab(btn_reset_pitch, tabs, 3);
+f.assign_to_tab(btn_reset_pan, tabs, 3);
 // Effects tab: the effect-type list leads (it reconfigures the sliders), then six parameter sliders reused across types. configure_effect_sliders (effects.nvgt) shows the ones each type needs and hides the rest.
 int efflist = f.create_list("effect type");
 f.add_list_item(efflist, "none");
@@ -106,31 +107,31 @@ f.add_list_item(efflist, "distortion");
 f.add_list_item(efflist, "phaser");
 f.add_list_item(efflist, "flanger");
 f.set_list_position(efflist, 2); // start on reverb, matching the 4a default effect
-f.assign_to_tab(efflist, tabs, 3);
+f.assign_to_tab(efflist, tabs, 4);
 // The preset list sits between the effect-type list and the sliders (lists before sliders). It is refilled per type in the loop and hidden for "none".
 int presetlist = f.create_list("preset");
-f.assign_to_tab(presetlist, tabs, 3);
+f.assign_to_tab(presetlist, tabs, 4);
 int es1 = f.create_slider("param 1", 0, 0, 1, "", 1);
 int es2 = f.create_slider("param 2", 0, 0, 1, "", 1);
 int es3 = f.create_slider("param 3", 0, 0, 1, "", 1);
 int es4 = f.create_slider("param 4", 0, 0, 1, "", 1);
 int es5 = f.create_slider("param 5", 0, 0, 1, "", 1);
 int es6 = f.create_slider("param 6", 0, 0, 1, "", 1);
-f.assign_to_tab(es1, tabs, 3);
-f.assign_to_tab(es2, tabs, 3);
-f.assign_to_tab(es3, tabs, 3);
-f.assign_to_tab(es4, tabs, 3);
-f.assign_to_tab(es5, tabs, 3);
-f.assign_to_tab(es6, tabs, 3);
+f.assign_to_tab(es1, tabs, 4);
+f.assign_to_tab(es2, tabs, 4);
+f.assign_to_tab(es3, tabs, 4);
+f.assign_to_tab(es4, tabs, 4);
+f.assign_to_tab(es5, tabs, 4);
+f.assign_to_tab(es6, tabs, 4);
 // The preset buttons come last on the tab (buttons after lists and sliders), in delete, rename, save order to match the sibling's effect builder.
 int btn_del = f.create_button("Delete preset");
 int btn_ren = f.create_button("Rename preset");
 int btn_save = f.create_button("Save preset");
-f.assign_to_tab(btn_del, tabs, 3);
-f.assign_to_tab(btn_ren, tabs, 3);
-f.assign_to_tab(btn_save, tabs, 3);
+f.assign_to_tab(btn_del, tabs, 4);
+f.assign_to_tab(btn_ren, tabs, 4);
+f.assign_to_tab(btn_save, tabs, 4);
 effects_panel = tabs; // tell effects.nvgt where the Effects tab lives, for show/hide via tab assignment
-effects_tab_pos = 3;
+effects_tab_pos = 4;
 // Restore the saved active effect (Section 3) from session.plr via the shared helper, so the Control+L reload lands in the same state as launch. These three locals are the loop's effect shadows; the helper fills them.
 string[] cur_presets; int last_epos = 2; int last_preset_pos = 0;
 restore_effect_ui(efflist, presetlist, es1, es2, es3, es4, es5, es6, btn_del, btn_ren, btn_save, tabs, last_epos, last_preset_pos, cur_presets);
@@ -200,7 +201,7 @@ prefs.assign_to_tree_node(pausecheck, sectree, winnode);
 int savebtn = prefs.create_button("Save settings");
 prefs.select_tree_item(sectree, gennode); // open on General so its page is visible
 int prefsub = f.create_subform("Preferences", prefs);
-f.assign_to_tab(prefsub, tabs, 4);
+f.assign_to_tab(prefsub, tabs, 5);
 f.focus(kbarea);
 bool last_playing = musicpool.sound_is_playing(musicslot); // the play/pause leaf's label follows the playing state
 // Feedback-checkbox shadows: last-seen checkbox state per group. Change-detection drives a two-way sync with the keys (below), without relying on subform focus.

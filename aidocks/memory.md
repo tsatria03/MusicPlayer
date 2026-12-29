@@ -3,7 +3,7 @@
 The [[name]] links across these memories resolve to aidocks/general/<name>.md or aidocks/plans/<name>.md. Add a one-line pointer here for every new memory. "Memory" always means this aidocks/ folder ([[feedback_memory_folder_layout]]).
 
 ## Project
-- [Overview](general/project_overview.md) — accessible, audio-only music player in legacy NVGT; code in src/, assets in mpl/, launched by mpl/mpl.py against C:\nvgt; offline, single instance; a five-tab audio_form since the 2.8 forms rebuild; version 2.9; aidocks created 2026-12-25
+- [Overview](general/project_overview.md) — accessible, audio-only music player in legacy NVGT; code in src/, assets in mpl/, launched by mpl/mpl.py against C:\nvgt; offline, single instance; a six-tab audio_form (Player/Library/Actions/Controls/Effects/Preferences; Actions added 2026-12-29, after the 2.8 rebuild's five); version 2.9; aidocks created 2026-12-25
 - [Code map](general/project_code_map.md) — entry mpl.nvgt, the includes.nvgt glob chain, deps (ported engine, incl. virtual_dialogs) vs functions (extrafuncts, savefuncts, musicfuncts) vs globals (dec, decpool, music, controls, effects, focus) vs menus
 - [Launcher and the cwd trick](general/project_launcher_and_cwd.md) — mpl.py runs src with cwd=mpl/ so data paths resolve under mpl/ and #include under src/; syncs version.txt into version.nvgt; captures compile errors to mpl/errors.txt
 - [Audio model](general/project_audio_model.md) — three pools (musicpool, feedbackpool, spool), mixer-per-pool DSP effects (effects.nvgt), volume/pan/pitch ranges and the semitone pitch math, fade-out on exit
@@ -12,7 +12,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Sound layout](general/project_sound_layout.md) — mpl/sounds/app/music/artists/<artist>/<album>/music*.ext is the gitignored, unshipped user library; sounds/main/ui and misc are the shipped UI/feedback sounds; natural-number track sort
 - [Build pipeline](general/project_build_pipeline.md) — build/ tools (tools.py/.bat/.ini, site_updater.ps1, version.txt), app MusicPlayer, password TrackPlayer, portable 7z, assets shipped loose with an empty music folder; releases/, lib/ and music gitignored
 - [Version history](general/project_version_history.md) — the 1.0 to 2.9 arc; mpl/docks/changelog.txt is the player-facing source of truth; read it before changing a feature
-- [Feature map](general/project_feature_map.md) — what the app does today, at 2.9 (the five tabs, playback and the A-to-B loop, artist/album/track navigation, volume/pan/pitch, effects, preferences incl. the 2.9 Feedback category, feedback toggles, announcements, lock, exit)
+- [Feature map](general/project_feature_map.md) — what the app does today (the six tabs incl. the new Actions tab, playback and the A-to-B loop, artist/album/track navigation, volume/pan/pitch, effects, preferences incl. the 2.9 Feedback category, feedback toggles, announcements, lock, exit)
 - [Roadmap](general/project_roadmap.md) — A-to-B loop shipped in 2.8; 2.9 open, the Feedback category built; the rest of the deferred settings (Playback category, plus General/Audio/Speech leftovers) still to build (dev, 2026-12-28)
 - [Declined suggestions](general/project_declined_suggestions.md) — feature ideas Claude offered that the dev chose not to take (sleep timer, independent speed/tempo, type-to-find search); do not re-suggest unless the dev raises them
 
@@ -37,6 +37,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Keep the readme in sync](general/feedback_keep_readme_in_sync.md) — when a change adds something player-facing (key, tab, setting, effect), update mpl/docks/readme.txt to match, in the docks section (dev, 2026-12-27)
 - [Docks section is last](general/feedback_docks_section_last.md) — in a multi-section build the docks section (changelog, readme, todo) is always the last section (dev, 2026-12-25); code sections come first and touch no docks
 - [Test steps one at a time](general/feedback_test_steps.md) — verify a section with numbered "Test x of y" steps, one per message, action plus expected result, ask if it passed and wait (dev, 2026-12-26)
+- [Record means memory only](general/feedback_record_means_memory.md) — "record it" = write aidocks memory only; don't also touch docks/version or start the next step until the dev commits (dev, 2026-12-29)
 
 ## Plans
 - [Artist support](plans/project_artist_support_plan.md) — COMPLETE (2026-12-26, shipped in 2.7): grouped the library under artists (artist/album/track), the arrow ladder, G/R/O shuffle, Slash/Semicolon/Apostrophe readouts; live key map in [[project_controls]]
