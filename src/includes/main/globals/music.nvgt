@@ -226,8 +226,9 @@ if(key_down(KEY_Q))
 {
 volume_scroll_down();
 }
-bool sKey = key_pressed(KEY_S); // read once, then split on Control: Control+S saves the session, plain S still steps the volume down (the read-a-key-once rule)
+bool sKey = key_pressed(KEY_S); // read once, then split on modifier: Control+S saves the session, Shift+S saves the settings, plain S steps the volume down (the read-a-key-once rule)
 if(sKey and control_is_down()) act_save_session();
+else if(sKey and shift_is_down()) act_save_settings();
 else if(sKey) volume_step_down();
 if (key_pressed(KEY_W))
 {
@@ -296,7 +297,7 @@ else if (absPan <= 49)
 direction = musicpan < 0 ? "hard left" : "hard right";
 else
 direction = musicpan < 0 ? "full left" : "full right";
-speak("Music pan, " + musicpan + " balance: " + direction);
+speak("Music pan, " + musicpan + ": " + direction);
 }
 if (key_repeating(KEY_H))
 {

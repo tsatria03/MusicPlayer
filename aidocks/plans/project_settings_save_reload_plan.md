@@ -5,7 +5,7 @@ metadata:
   type: project
 ---
 
-Status: PLANNED, not built (2026-12-29). Build after the dev commits this plan. One commit per section, the dev commits each before the next starts ([[feedback_plan_commit_cadence]]).
+Status: building (2026-12-29). Section 1 (Save: act_save_settings, Shift+S, and the Save settings button pointed at it) DONE and PASSED. Sections 2-4 remain. One commit per section, the dev commits each before the next starts ([[feedback_plan_commit_cadence]]).
 
 ## Goal
 Mirror the session's manual save/reload (Control+S / Control+L on sd/session.plr) for the Preferences settings (st/settings.plr):

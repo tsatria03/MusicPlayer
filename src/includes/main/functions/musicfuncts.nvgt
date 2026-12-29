@@ -365,3 +365,12 @@ void act_save_session()
 writedata();
 speak("session saved");
 }
+/* Manual settings save (3.0): write the Preferences to settings.plr and confirm. Shared by Shift+S and the
+Preferences "Save settings" button, so both do the same thing and say the same thing. The settings reload is not
+here: it needs the Preferences-tab controls, so Shift+L and the "Reload settings" button set reloadsettings_requested
+and show_player's loop does the reload. */
+void act_save_settings()
+{
+writepreffs();
+speak("settings saved");
+}

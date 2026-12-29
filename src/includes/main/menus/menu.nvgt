@@ -484,11 +484,7 @@ if(!focus_muted) sound_master_volume = mastervolume;
 if(prefs.is_pressed(configurebtn)) tts_config(tts, true);
 if(prefs.is_pressed(previewbtn)) speak("This is a preview of the current voice.");
 // Save settings: persist all preferences and the voice config to disk (the only thing that writes; everything above is live only).
-if(prefs.is_pressed(savebtn))
-{
-writepreffs();
-speak("Settings saved.");
-}
+if(prefs.is_pressed(savebtn)) act_save_settings(); // shared with Shift+S
 bool playing_now = musicpool.sound_is_playing(musicslot);
 if(playing_now != last_playing)
 {
