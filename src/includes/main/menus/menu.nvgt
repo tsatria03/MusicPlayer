@@ -111,12 +111,12 @@ f.assign_to_tab(efflist, tabs, 4);
 // The preset list sits between the effect-type list and the sliders (lists before sliders). It is refilled per type in the loop and hidden for "none".
 int presetlist = f.create_list("preset");
 f.assign_to_tab(presetlist, tabs, 4);
-int es1 = f.create_slider("param 1", 0, 0, 1, "", 1);
-int es2 = f.create_slider("param 2", 0, 0, 1, "", 1);
-int es3 = f.create_slider("param 3", 0, 0, 1, "", 1);
-int es4 = f.create_slider("param 4", 0, 0, 1, "", 1);
-int es5 = f.create_slider("param 5", 0, 0, 1, "", 1);
-int es6 = f.create_slider("param 6", 0, 0, 1, "", 1);
+int es1 = f.create_slider("param 1", 0, 0, 1, "", 1, true); // typable spin boxes (3.0): type a value and Enter; configure_effect_sliders sets each one's range/step per effect, and the typable flag persists across type switches
+int es2 = f.create_slider("param 2", 0, 0, 1, "", 1, true);
+int es3 = f.create_slider("param 3", 0, 0, 1, "", 1, true);
+int es4 = f.create_slider("param 4", 0, 0, 1, "", 1, true);
+int es5 = f.create_slider("param 5", 0, 0, 1, "", 1, true);
+int es6 = f.create_slider("param 6", 0, 0, 1, "", 1, true);
 f.assign_to_tab(es1, tabs, 4);
 f.assign_to_tab(es2, tabs, 4);
 f.assign_to_tab(es3, tabs, 4);

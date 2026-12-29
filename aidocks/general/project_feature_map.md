@@ -28,6 +28,7 @@ Since 2.8 the app is a non-visual audio_form (screen reader plus keyboard, no vi
 
 ## Effects (Effects tab)
 - One DSP effect at a time: echo, reverb, lowpass, highpass, chorus, distortion, phaser, flanger; "none" turns it off. Alt+E is the master on/off (also the Audio "enable global audio effects" checkbox, two-way synced, 2.9), so a chosen type is audible only while effects are on. Applied to both the music and feedback pools ([[project_audio_model]], globals/effects.nvgt).
+- The six reusable parameter sliders are typable spin boxes (3.0): adjust by arrows or by typing a value and Enter; decimals on the fractional-step parameters (mix/feedback/quality/depth/etc.), whole numbers on the coarse ones (frequency/sweep/rate/phase/delay), each clamped to its effect's range and snapped to its step (ranges/steps set per type by configure_effect_sliders in effects.nvgt).
 - Per-type presets, saved/loaded/renamed/deleted as plain key=value .mpf files, via a preset list and Save/Rename/Delete buttons ([[project_forms_build_plan]] Section 4c). The preset list opens on "custom" (first + focused, 2.9), which loads nothing, so switching types no longer reloads the default and a restored effect keeps its values. The active effect's type, slider values and selected preset name persist in session.plr; the on/off (effectsenabled) is a separate Audio preference in settings.plr ([[project_remember_state_plan]]).
 
 ## Preferences (Preferences tab: apply live, persisted by one Save settings button)

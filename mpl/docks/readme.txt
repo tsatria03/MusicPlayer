@@ -47,7 +47,7 @@ The Effects tab lets you apply one audio effect to the music and shape it. Its c
 An effect type list: none, echo, reverb, lowpass, highpass, chorus, distortion, phaser or flanger. Choosing one loads its settings; choosing none selects no effect.
 A preset list for the chosen effect, starting with "custom", then "default", then any presets you have saved. It opens on "custom", which keeps whatever is in the sliders; pick "default" or one of your own to load those settings.
 
-A set of sliders for the chosen effect, which you can adjust as you listen. See the effect reference at the end of this file for what each slider does.
+A set of spin boxes for the chosen effect, which you can adjust with the arrows or by typing a value and pressing enter; the finer parameters accept decimals, like 2.25, and typed values stay within each effect's range. See the effect reference at the end of this file for what each one does.
 Delete preset, Rename preset and Save preset buttons, for managing your own presets of the current effect.
 
 Effects are turned on and off as a whole by holding alt and pressing E. A chosen effect is only audible while effects are on.
