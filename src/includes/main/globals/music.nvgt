@@ -374,21 +374,6 @@ if(key_repeating(KEY_SPACE))
 {
 act_play_pause();
 }
-if(key_repeating(KEY_BACKSLASH))
-{
-if(shufflefeedback==1)
-{
-feedbackpool.play_stationary_extended("sounds/main/misc/global/switchoff.ogg",false,0,0,-5,100,false);
-speak("shuffle sounds off");
-shufflefeedback=0;
-}
-else
-{
-feedbackpool.play_stationary_extended("sounds/main/misc/global/switchon.ogg",false,0,0,-5,100,false);
-speak("shuffle sounds on");
-shufflefeedback=1;
-}
-}
 if(key_repeating(KEY_X))
 {
 if(pausefeedback==1 and resumefeedback==1 and seekfeedback==1 and skipfeedback==1 and shufflefeedback==1)
