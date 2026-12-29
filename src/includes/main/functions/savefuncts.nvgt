@@ -1,6 +1,6 @@
 /* app.plr (the sd savedata store) holds the live session state, separate from options.plr/st which holds the
 Preferences. It holds the playing artist/album/track (Section 1, resumed by start_playback in globals/music.nvgt)
-the player controls volume/pan/pitch (Section 2), and the active effect's on/off, type and fx-string (Section 3). readdata() runs once
+the player controls volume/pan/pitch (Section 2), and the active effect's type, fx-string and preset name (Section 3; the effect on/off is a preference, in options.plr). readdata() runs once
 at startup (show_player, before start_playback); writedata() runs whenever any of that state changes (show_player's
 loop). Each read is guarded so a first run, with no app.plr yet, keeps the declared defaults. */
 void readdata()
@@ -12,8 +12,7 @@ if(sd.d.exists("track")) tracktype = sd.read_string("track");
 if(sd.d.exists("volume")) musicvolume = sd.read_double("volume"); // Section 2: player controls
 if(sd.d.exists("pan")) musicpan = sd.read_double("pan");
 if(sd.d.exists("pitch")) musicpitch = sd.read_double("pitch");
-if(sd.d.exists("effecton")) effectsenabled = sd.read_int("effecton"); // Section 3: the active effect (on/off, type, and its full fx-string)
-if(sd.d.exists("effecttag")) current_tag = sd.read_string("effecttag");
+if(sd.d.exists("effecttag")) current_tag = sd.read_string("effecttag"); // Section 3: the active effect's type and fx-string (the on/off is a preference, in options.plr)
 if(sd.d.exists("effectfx")) current_fx = sd.read_string("effectfx");
 if(sd.d.exists("effectpreset")) current_preset = sd.read_string("effectpreset"); // the preset list selection, re-selected by name at launch
 }
@@ -25,8 +24,7 @@ sd.add("track", tracktype);
 sd.add("volume", musicvolume); // Section 2: player controls (doubles; pitch is a real percentage)
 sd.add("pan", musicpan);
 sd.add("pitch", musicpitch);
-sd.add("effecton", effectsenabled); // Section 3: the active effect
-sd.add("effecttag", current_tag);
+sd.add("effecttag", current_tag); // Section 3: the active effect's type and fx-string (the on/off is in options.plr)
 sd.add("effectfx", current_fx);
 sd.add("effectpreset", current_preset);
 sd.save();
@@ -39,6 +37,7 @@ st.load();
 if(st.d.exists("askonquit")) askonquit = st.read_int("askonquit");
 if(st.d.exists("pauseonescape")) pauseonescape = st.read_int("pauseonescape");
 if(st.d.exists("fademode")) fademode = st.read_int("fademode"); // Audio: quit fade style (2.9)
+if(st.d.exists("effectsenabled")) effectsenabled = st.read_int("effectsenabled"); // Audio: global effects on/off (2.9); the effect type/settings live in app.plr
 if(st.d.exists("adjusttime")) adjusttime = st.read_int("adjusttime"); // General: adjustment timer speed (2.9)
 if(st.d.exists("muteaudiounfocused")) muteaudiounfocused = st.read_int("muteaudiounfocused");
 if(st.d.exists("mutespeechunfocused")) mutespeechunfocused = st.read_int("mutespeechunfocused");
@@ -71,6 +70,7 @@ void writepreffs()
 st.add("askonquit", askonquit);
 st.add("pauseonescape", pauseonescape);
 st.add("fademode", fademode); // Audio: quit fade style (2.9)
+st.add("effectsenabled", effectsenabled); // Audio: global effects on/off (2.9)
 st.add("adjusttime", adjusttime); // General: adjustment timer speed (2.9)
 st.add("muteaudiounfocused", muteaudiounfocused);
 st.add("mutespeechunfocused", mutespeechunfocused);
