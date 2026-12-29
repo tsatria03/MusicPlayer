@@ -67,6 +67,9 @@ if(st.d.exists("seekamount")) SEEK_AMOUNT = st.read_int("seekamount"); // Playba
 if(st.d.exists("spokenvolume")) spokenvolume = st.read_int("spokenvolume"); // Speech category Announcements (3.0): speak the value while adjusting that parameter
 if(st.d.exists("spokenpan")) spokenpan = st.read_int("spokenpan");
 if(st.d.exists("spokenpitch")) spokenpitch = st.read_int("spokenpitch");
+if(st.d.exists("spokenartist")) spokenartist = st.read_int("spokenartist"); // Speech Announcements (3.0): navigation name announcements
+if(st.d.exists("spokenalbum")) spokenalbum = st.read_int("spokenalbum");
+if(st.d.exists("spokentrack")) spokentrack = st.read_int("spokentrack");
 }
 void writepreffs()
 {
@@ -93,6 +96,9 @@ st.add("seekamount", int(SEEK_AMOUNT)); // Playback category (2.9)
 st.add("spokenvolume", spokenvolume); // Speech category Announcements (3.0)
 st.add("spokenpan", spokenpan);
 st.add("spokenpitch", spokenpitch);
+st.add("spokenartist", spokenartist); // Speech Announcements (3.0)
+st.add("spokenalbum", spokenalbum);
+st.add("spokentrack", spokentrack);
 st.save();
 }
 

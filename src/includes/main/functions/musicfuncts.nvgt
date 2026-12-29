@@ -176,32 +176,32 @@ a playing track just as the keys were. */
 void act_prev_artist()
 {
 if(skipfeedback==1) feedbackpool.play_stationary("sounds/main/misc/control/choose.ogg",false);
-if(musicpool.sound_is_playing(musicslot)) change_artist(1);
+if(musicpool.sound_is_playing(musicslot)) { change_artist(1); if(spokenartist==1) speak(artisttype); } // Speech Announcements (3.0): speak the new artist when on
 }
 void act_next_artist()
 {
 if(skipfeedback==1) feedbackpool.play_stationary("sounds/main/misc/control/choose.ogg",false);
-if(musicpool.sound_is_playing(musicslot)) change_artist(2);
+if(musicpool.sound_is_playing(musicslot)) { change_artist(2); if(spokenartist==1) speak(artisttype); }
 }
 void act_prev_album()
 {
 if(skipfeedback==1) feedbackpool.play_stationary("sounds/main/misc/control/choose.ogg",false);
-if(musicpool.sound_is_playing(musicslot)) change_album(1);
+if(musicpool.sound_is_playing(musicslot)) { change_album(1); if(spokenalbum==1) speak(albumtype); } // Speech Announcements (3.0): speak the new album when on
 }
 void act_next_album()
 {
 if(skipfeedback==1) feedbackpool.play_stationary("sounds/main/misc/control/choose.ogg",false);
-if(musicpool.sound_is_playing(musicslot)) change_album(2);
+if(musicpool.sound_is_playing(musicslot)) { change_album(2); if(spokenalbum==1) speak(albumtype); }
 }
 void act_prev_track()
 {
 if(skipfeedback==1) feedbackpool.play_stationary("sounds/main/misc/control/previous.ogg",false);
-if(musicpool.sound_is_playing(musicslot)) shuffle_current(1);
+if(musicpool.sound_is_playing(musicslot)) { shuffle_current(1); if(spokentrack==1) speak(strip_extension(tracktype)); } // Speech Announcements (3.0): speak the new track when on
 }
 void act_next_track()
 {
 if(skipfeedback==1) feedbackpool.play_stationary("sounds/main/misc/control/next.ogg",false);
-if(musicpool.sound_is_playing(musicslot)) shuffle_current(2);
+if(musicpool.sound_is_playing(musicslot)) { shuffle_current(2); if(spokentrack==1) speak(strip_extension(tracktype)); }
 }
 void act_shuffle_artist()
 {

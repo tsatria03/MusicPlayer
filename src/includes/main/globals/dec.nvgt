@@ -7,6 +7,7 @@ int musicslot, switchslot;
 int applock=0, pausefeedback=1, resumefeedback=1, seekfeedback=1, shufflefeedback=1, skipfeedback=1, adjusttime=250;
 int volsound=1, pansound=1, pitchsound=1;
 int spokenvolume=0, spokenpan=0, spokenpitch=0; // speak the new value while adjusting that parameter with the keys (Speech category Announcements, 3.0); default off. V/N/H readouts no longer gate on these
+int spokenartist=0, spokenalbum=0, spokentrack=0; // Speech Announcements (3.0): speak the new name when changing artist (Left/Right), album (Shift+arrows) or track (Control+arrows); default off
 int askonquit=1;
 int pauseonescape=1; // General preference: 1 = pause the music while the exit prompt is open (the 2.8 behavior), 0 = leave it playing
 int muteaudiounfocused=0, mutespeechunfocused=0, pausemusicunfocused=0;
