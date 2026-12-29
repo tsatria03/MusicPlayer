@@ -5,7 +5,7 @@ metadata:
   type: project
 ---
 
-Status: building (2026-12-29). Sections 1 (merge the shuffle sound into the X-key playback group) and 2 (remove the backslash key) DONE and PASSED. Sections 3-6 remain. One commit per section, the dev commits each before the next starts ([[feedback_plan_commit_cadence]]).
+Status: building (2026-12-29). Sections 1 (merge the shuffle sound into the X-key playback group), 2 (remove the backslash key), and 3 (Enable adjustment sounds in General) DONE and PASSED. Sections 4-6 remain. One commit per section, the dev commits each before the next starts ([[feedback_plan_commit_cadence]]).
 
 ## Goal
 The dev's fix for the awkward Feedback category: shuffle is really a playback sound, and a whole category for three checkboxes is heavy. So dissolve the Feedback category and relocate its contents:
