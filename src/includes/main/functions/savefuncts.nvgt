@@ -1,20 +1,26 @@
 /* app.plr (the sd savedata store) holds the live session state, separate from options.plr/st which holds the
-Preferences. Section 1 of the remember-foundation: the playing artist/album/track, so a launch can resume them
-(start_playback, globals/music.nvgt). readdata() runs once at startup (show_player, before start_playback);
-writedata() runs whenever the selection changes (show_player's loop). Each read is guarded so a first run,
-with no app.plr yet, keeps the declared defaults. */
+Preferences. It holds the playing artist/album/track (Section 1, resumed by start_playback in globals/music.nvgt)
+and the player controls volume/pan/pitch (Section 2); effect state comes later (Section 3). readdata() runs once
+at startup (show_player, before start_playback); writedata() runs whenever any of that state changes (show_player's
+loop). Each read is guarded so a first run, with no app.plr yet, keeps the declared defaults. */
 void readdata()
 {
 sd.load();
 if(sd.d.exists("artist")) artisttype = sd.read_string("artist");
 if(sd.d.exists("album")) albumtype = sd.read_string("album");
 if(sd.d.exists("track")) tracktype = sd.read_string("track");
+if(sd.d.exists("volume")) musicvolume = sd.read_double("volume"); // Section 2: player controls
+if(sd.d.exists("pan")) musicpan = sd.read_double("pan");
+if(sd.d.exists("pitch")) musicpitch = sd.read_double("pitch");
 }
 void writedata()
 {
 sd.add("artist", artisttype);
 sd.add("album", albumtype);
 sd.add("track", tracktype);
+sd.add("volume", musicvolume); // Section 2: player controls (doubles; pitch is a real percentage)
+sd.add("pan", musicpan);
+sd.add("pitch", musicpitch);
 sd.save();
 }
 

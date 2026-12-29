@@ -24,9 +24,11 @@ Status: IN PROGRESS (2026-12-28). Section 1 (the artist/album/track foundation) 
 - start_playback() (globals/music.nvgt): the graceful resume cascade, using string[] find() per level and file_exists() for the track.
 - Change-detection: shadows last_artist/last_album/last_track are captured before start_playback resolves; the loop writes when the live globals differ, which also persists a launch-time fallback on the first frame (a clean resume changes nothing and writes nothing).
 
-## Build sections (code first, docks last, [[feedback_docks_section_last]])
-- Section 1 (code): the artist/album/track foundation. DONE and PASSED (built and confirmed 2026-12-28). savefuncts readdata/writedata for artist/album/track; menu.nvgt readdata call plus the shadows and the loop write; music.nvgt graceful start_playback.
-- Section 2 (docks plus memory): the changelog entry (the app now resumes the last track), the readme welcome line (resume, not random), this plan file, and the memory refresh. PENDING.
+## Build sections (dev's scheme 2026-12-28, one commit per section, docks last, [[feedback_docks_section_last]])
+- Section 1 (code): the artist/album/track foundation. DONE and PASSED (2026-12-28). savefuncts readdata/writedata for artist/album/track; menu.nvgt readdata call plus the shadows and the loop write; music.nvgt graceful start_playback.
+- Section 2 (code): remember the player controls, volume/pan/pitch. DONE and PASSED (2026-12-28). savefuncts reads/writes musicvolume/musicpan/musicpitch (doubles); readdata (already called at startup) restores them before start_playback applies them, and the Controls sliders init from them; the loop change-detection extended to persist them on change.
+- Section 3 (code): remember the effects, every effect type's sliders plus the active type and on/off. PENDING.
+- Section 4 (docks plus memory): ONE combined changelog entry covering the whole remember feature, the readme welcome line (resume, not random), and the memory refresh. PENDING.
 
 ## Related todo items (all build on app.plr)
 - Remember the playing artist/album/track: this foundation.
