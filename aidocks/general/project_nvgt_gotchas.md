@@ -13,5 +13,6 @@ MusicPlayer is written in NVGT (an AngelScript engine). These engine traps apply
 - Inside a `/* */` block comment, an asterisk immediately followed by a slash closes the comment early.
 - Read a key once per frame and branch inside, rather than calling key_pressed twice for the same key in one frame. The loop already polls at a 5 ms wait.
 - min, max and clamp are defined in extrafuncts.nvgt, NOT engine built-ins ([[project_code_map]]). Don't assume a helper name exists; verify it before use.
+- audio_form (deps/form.nvgt) ties focusability to tab visibility: f.focus(control) refuses a control on a tab that is not currently shown (returns false, and our code does not check it, so it fails silently). To open on any tab but the first, set the tab panel with f.set_list_position(tabs, n) and call f.update_tab_visibility() before focusing a control on it; focusing alone does not switch the visible tab. This bit the 3.0 Library-first move (show_player in menus/menu.nvgt): the launch focus landed on Library until the position and visibility were set first.
 
 When in doubt about an NVGT or AngelScript detail, check the StrideRush aidocks' NVGT memories before guessing.

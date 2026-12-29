@@ -3,7 +3,7 @@
 The [[name]] links across these memories resolve to aidocks/general/<name>.md or aidocks/plans/<name>.md. Add a one-line pointer here for every new memory. "Memory" always means this aidocks/ folder ([[feedback_memory_folder_layout]]).
 
 ## Project
-- [Overview](general/project_overview.md) — accessible, audio-only music player in legacy NVGT; code in src/, assets in mpl/, launched by mpl/mpl.py against C:\nvgt; offline, single instance; a six-tab audio_form (Player/Library/Actions/Controls/Effects/Preferences; Actions added in 3.0); version 3.0; aidocks created 2026-12-25
+- [Overview](general/project_overview.md) — accessible, audio-only music player in legacy NVGT; code in src/, assets in mpl/, launched by mpl/mpl.py against C:\nvgt; offline, single instance; a six-tab audio_form (Library/Player/Actions/Controls/Effects/Preferences; Actions tab and Library-first order new in 3.0); version 3.0; aidocks created 2026-12-25
 - [Code map](general/project_code_map.md) — entry mpl.nvgt, the includes.nvgt glob chain, deps (ported engine, incl. virtual_dialogs) vs functions (extrafuncts, savefuncts, musicfuncts) vs globals (dec, decpool, music, controls, effects, focus) vs menus
 - [Launcher and the cwd trick](general/project_launcher_and_cwd.md) — mpl.py runs src with cwd=mpl/ so data paths resolve under mpl/ and #include under src/; syncs version.txt into version.nvgt; captures compile errors to mpl/errors.txt
 - [Audio model](general/project_audio_model.md) — three pools (musicpool, feedbackpool, spool), mixer-per-pool DSP effects (effects.nvgt), volume/pan/pitch ranges and the semitone pitch math, fade-out on exit

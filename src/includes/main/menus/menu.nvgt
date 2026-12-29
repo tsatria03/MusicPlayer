@@ -20,14 +20,14 @@ readdata(); // load the saved session state from session.plr before playback sta
 start_playback();
 f.create_window("music player, version "+version);
 int tabs = f.create_tab_panel("Category");
-f.add_list_item(tabs, "Player");
 f.add_list_item(tabs, "Library");
+f.add_list_item(tabs, "Player");
 f.add_list_item(tabs, "Actions");
 f.add_list_item(tabs, "Controls");
 f.add_list_item(tabs, "Effects");
 f.add_list_item(tabs, "Preferences");
 int kbarea = f.create_keyboard_area("main");
-f.assign_to_tab(kbarea, tabs, 0);
+f.assign_to_tab(kbarea, tabs, 1);
 // The "Music" tree on the Library tab (artist > album > track). Track leaves carry "artist|album|file" ids; parents only expand.
 int musictree = f.create_tree_view("Music");
 int cur_track_node = -1;
@@ -53,7 +53,7 @@ if(libartists[la]==artisttype and libalbums[lb]==albumtype and tf==tracktype) cu
 }
 }
 }
-f.assign_to_tab(musictree, tabs, 1);
+f.assign_to_tab(musictree, tabs, 0);
 if(cur_track_node >= 0) f.select_tree_item(musictree, cur_track_node);
 // The "shortcuts" tree on its own Actions tab (tab 2). Leaf ids drive the dispatch below; parents have no id and only expand.
 int tree = f.create_tree_view("shortcuts");
@@ -202,6 +202,8 @@ int savebtn = prefs.create_button("Save settings");
 prefs.select_tree_item(sectree, gennode); // open on General so its page is visible
 int prefsub = f.create_subform("Preferences", prefs);
 f.assign_to_tab(prefsub, tabs, 5);
+f.set_list_position(tabs, 1); // open on the Player tab (now tab 1, after Library moved to tab 0) so launch still lands on the live keys
+f.update_tab_visibility(); // recompute which tab's controls are visible for the new position; focus() refuses an invisible control, so this must run before the focus below
 f.focus(kbarea);
 bool last_playing = musicpool.sound_is_playing(musicslot); // the play/pause leaf's label follows the playing state
 // Feedback-checkbox shadows: last-seen checkbox state per group. Change-detection drives a two-way sync with the keys (below), without relying on subform focus.

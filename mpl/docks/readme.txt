@@ -4,17 +4,17 @@ Music player is a simple, fully accessible music player for your own collection,
 
 Moving around the app
 
-The app is laid out as a row of tabs: Player, Library, Actions, Controls, Effects and Preferences. Move between the tabs with the left and right arrow keys. Within a tab, press Tab to step forward through that tab's controls and Shift plus Tab to step back.
+The app is laid out as a row of tabs: Library, Player, Actions, Controls, Effects and Preferences. Move between the tabs with the left and right arrow keys. Within a tab, press Tab to step forward through that tab's controls and Shift plus Tab to step back.
 
 The Player tab is special. It is a keyboard area that captures all of the live playback keys listed later in this file, so while you are on that tab the arrow keys and letters control the music rather than the form, exactly like the older versions of the app. To reach the other tabs, use the left and right arrows.
+
+Library tab
+
+The Library tab comes first and holds a tree called "Music" containing your whole collection, arranged by artist, then album, then track. Expand an artist to see its albums, expand an album to see its tracks, and press enter or space on a track to play it. The tree opens with the track you are currently playing already selected, so you always know where you are. The app still opens focused on the Player tab, one step to the right.
 
 Player tab
 
 The Player tab is just the keyboard area, which keeps every live key described under "Keyboard commands" below. This is where you control playback, volume, pan, pitch, seeking, shuffling, the spoken readouts, the feedback sounds, the keys lock and the exit prompt. The list of common actions that used to share this tab now lives on its own Actions tab, described below.
-
-Library tab
-
-The Library tab holds a tree called "Music" containing your whole collection, arranged by artist, then album, then track. Expand an artist to see its albums, expand an album to see its tracks, and press enter or space on a track to play it. The tree opens with the track you are currently playing already selected, so you always know where you are.
 
 Actions tab
 
