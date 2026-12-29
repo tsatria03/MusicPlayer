@@ -1,19 +1,22 @@
-/* Pick a random artist, then a random album within it, then a random track, and start it looping. Called
-once by show_player() (menus/menu.nvgt) before the form loop. Tolerant of empty folders. */
+/* Resume the saved artist/album/track (loaded by readdata before this runs), falling back gracefully: keep
+each level that still exists on disk, and pick random for that level and the ones below it when it does not. So
+a deleted track drops to a random track in the same album, a deleted album to a random album in the artist, a
+deleted artist (or a first run with no saved selection) to a fully random pick. Then loop the track. Called once
+by show_player() (menus/menu.nvgt) before the form loop. Tolerant of empty folders. */
 void start_playback()
 {
 string[] artists = find_directories("sounds/app/music/artists/*");
-if(artists.length()>0) artisttype = artists[random(0, artists.length() - 1)];
+if(artists.length()==0) return;
+if(artists.find(artisttype) < 0) artisttype = artists[random(0, artists.length() - 1)]; // saved artist gone (or none): random
 string[] albums = find_directories("sounds/app/music/artists/" + artisttype + "/*");
-if(albums.length()>0) albumtype = albums[random(0, albums.length() - 1)];
+if(albums.length()==0) return;
+if(albums.find(albumtype) < 0) albumtype = albums[random(0, albums.length() - 1)]; // saved album gone under this artist: random
 string[] tracks = find_files("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/music*");
-if(tracks.length()>0)
-{
+if(tracks.length()==0) return;
 tracks.sort(natural_number_sort);
-tracktype = strip_directory(tracks[random(0, tracks.length() - 1)]);
+if(!file_exists("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/" + tracktype)) tracktype = strip_directory(tracks[random(0, tracks.length() - 1)]); // saved track gone: random
 musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/" + tracktype, true);
 musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch);
-}
 }
 /* One frame of the live player keys. show_player() calls this each frame while the Player tab's keyboard
 area is focused, so these keys behave exactly as in the pre-forms app. Y and Escape are read first (they work

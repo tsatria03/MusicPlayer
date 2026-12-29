@@ -16,6 +16,9 @@ effects are on, and "none" selects no effect. The Preferences tab comes next. */
 void show_player()
 {
 readpreffs(); // load saved preferences before the form reflects them
+readdata(); // load the saved session state (artist/album/track) from app.plr before playback starts
+// Capture the saved/default selection before start_playback resolves it; the loop below persists any change (including a graceful fallback at launch).
+string last_artist = artisttype, last_album = albumtype, last_track = tracktype;
 start_playback();
 f.create_window("music player, version "+version);
 int tabs = f.create_tab_panel("Category");
@@ -427,6 +430,12 @@ if(playing_now != last_playing)
 {
 f.set_tree_item_text(tree, n_playpause, playing_now ? "pause" : "play");
 last_playing = playing_now;
+}
+// Persist the playing selection to app.plr whenever it changes (any key, shuffle or Library pick), and once at launch if start_playback fell back from the saved track.
+if(artisttype != last_artist or albumtype != last_album or tracktype != last_track)
+{
+last_artist = artisttype; last_album = albumtype; last_track = tracktype;
+writedata();
 }
 }
 }
