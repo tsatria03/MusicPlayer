@@ -30,9 +30,10 @@ ASSET_FOLDERS = ["docks", "lib", "sounds", "data"]
 # The album folders under sounds/app/music are the user's music library and are NOT shipped in the release
 # (they are gitignored too). When bundling the sounds tree we leave sounds/app/music present but empty.
 MUSIC_DIR = os.path.join(ASSETS_DIR, "sounds", "app", "music")
-# options.plr (under data/main/config) is the user's saved preferences, written at runtime; it is gitignored and
-# must not ship, so the data copy skips it while still bundling the seeded effect presets.
-OPTIONS_FILE = "options.plr"
+# options.plr (saved preferences) and app.plr (saved session state) under data/main/config are the user's
+# runtime state; they are gitignored and must not ship, so the data copy skips them while still bundling the
+# seeded effect presets.
+USER_STATE_FILES = ["options.plr", "app.plr"]
 
 SITE_HTML    = _cfg["site"]["html"]
 SITE_REPO    = _cfg["site"]["repo"]
@@ -64,8 +65,8 @@ def skip_music(folder, names):
 
 def skip_user_state(folder, names):
     # copytree ignore callback for the data tree: ship the seeded effect presets but never the user's saved
-    # preferences (options.plr), which is runtime state. Matched by name so it is dropped wherever it sits.
-    return [n for n in names if n == OPTIONS_FILE]
+    # preferences (options.plr) or session state (app.plr). Matched by name so they are dropped wherever they sit.
+    return [n for n in names if n in USER_STATE_FILES]
 
 def ask(prompt, enter_yes=False):
     # With enter_yes, a bare Enter counts as Y, and the prompt says so in words, since a screen reader doesn't voice capitals.
@@ -451,7 +452,7 @@ def run_release(skip_compile, skip_package, skip_release, skip_website, skip_emp
         print("Copying assets into the compiled bundle...")
         # The assets live in mpl/; copy them into the bundle so they sit cwd-relative beside the exe. There are no
         # encrypted packs: each asset folder (docks, lib, sounds, data) is copied whole, exactly as it ships loose,
-        # except sounds skips the music library and data skips the user's options.plr.
+        # except sounds skips the music library and data skips the user's options.plr and app.plr.
         for folder in ASSET_FOLDERS:
             asset_src = os.path.join(ASSETS_DIR, folder)
             if not os.path.isdir(asset_src):

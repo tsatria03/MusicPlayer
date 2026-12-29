@@ -5,5 +5,6 @@ lib/
 releases/
 mpl/sounds/app/music/
 
-# User state written at runtime (saved preferences), not a shipped asset
+# User state written at runtime (saved preferences and session state), not shipped assets
 mpl/data/main/config/options.plr
+mpl/data/main/config/app.plr
