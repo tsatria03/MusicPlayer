@@ -1,6 +1,6 @@
 ---
 name: project_build_pipeline
-description: build/ holds the release tools (tools.py/.bat/.ini, site_updater.ps1, version.txt); tools.ini names the app MusicPlayer with password TrackPlayer; the release ships docks/lib/sounds/data loose with an empty music folder and without the user's options.plr; releases/, the music library and options.plr are gitignored
+description: build/ holds the release tools (tools.py/.bat/.ini, site_updater.ps1, version.txt); tools.ini names the app MusicPlayer with password TrackPlayer; the release ships docks/lib/sounds/data loose with an empty music folder and without the user's options.plr/app.plr; releases/, the music library and options.plr/app.plr are gitignored
 metadata:
   type: project
 ---
@@ -11,7 +11,7 @@ The release pipeline is in build/, adapted from the dev's shared game tools ([[r
 
 - build/version.txt: the single version source (currently 2.9). The launcher mirrors it into src/includes/version.nvgt ([[project_launcher_and_cwd]], [[feedback_commits_and_version]]).
 - build/tools.ini: `[app]` section (the games use `[game]`, same keys): name = MusicPlayer, password = TrackPlayer, nvgt_file = mpl.nvgt. A `[site]` section points at the dev's GitHub Pages repo (misc/tsatria03.github.io) and the app's index.html path.
-- build/tools.py (about 780 lines): the builder. Reads tools.ini for app config and ~/.game_tools/tools.ini for the shared tool paths (nvgt, sevenzip, gh). It compiles with `nvgt -c` from src/, then copies the asset folders docks, lib, sounds and data from mpl/ into the release (sounds skips the music library, data skips the user's options.plr).
+- build/tools.py (about 780 lines): the builder. Reads tools.ini for app config and ~/.game_tools/tools.ini for the shared tool paths (nvgt, sevenzip, gh). It compiles with `nvgt -c` from src/, then copies the asset folders docks, lib, sounds and data from mpl/ into the release (sounds skips the music library, data skips the user's options.plr and app.plr via skip_user_state).
 - build/tools.bat: runs tools.py with py -3.12.
 - build/site_updater.ps1: a tiny script that rewrites the version and release tag in the site's index.html.
 
@@ -21,6 +21,6 @@ MusicPlayer ships its assets loose, with no encrypted sound packs (unlike the ga
 
 ## Gitignored
 
-.gitignore excludes `New File*.txt` (stray empty scratch files), `lib/`, `releases/`, `mpl/sounds/app/music/`, and `mpl/data/main/config/options.plr` (the user's saved preferences, untracked 2026-12-28). So the committed repo is the code, the build tools, the docks, the seeded effect presets under mpl/data/app/effects, and the shipped UI/feedback sounds under mpl/sounds/main; the DLLs, the built releases, the music library, and the saved options stay local.
+.gitignore excludes `New File*.txt` (stray empty scratch files), `lib/`, `releases/`, `mpl/sounds/app/music/`, and the user-state files `mpl/data/main/config/options.plr` (saved preferences) and `mpl/data/main/config/app.plr` (saved session state), both untracked 2026-12-28. So the committed repo is the code, the build tools, the docks, the seeded effect presets under mpl/data/app/effects, and the shipped UI/feedback sounds under mpl/sounds/main; the DLLs, the built releases, the music library, and the saved options and session stay local.
 
 The dev runs tools.py, never Claude (dev, 2026-12-25). Claude edits; the dev builds. See [[feedback_dev_runs_and_builds]].
