@@ -1,3 +1,5 @@
+New in 3.0.
+Made it so the list of common actions has moved to its own tab, called Actions, which sits just before the Controls tab. The Player tab is now only the keyboard area, and the list itself is now called shortcuts instead of playing.
 New in 2.9.
 Added an enter key that announces everything about the current song at once. It says now playing, or paused if the music is paused, then the track, the album and the artist.
 Made it so your session is now saved only when you ask, instead of automatically. Press control and S, or choose save session in the playing list, to save the artist, album and track you're on, your volume, pan and pitch, and your current effect. Press control and L, or choose reload session, to return to your last saved session. The app still opens on your last saved session each time you launch it.

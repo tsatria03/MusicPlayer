@@ -23,6 +23,6 @@ How entries open (observed in this changelog and the sibling's rule):
 
 No version numbers inside an entry; only the "New in X." header carries the number. The same goes for the readme and any todo list.
 
-Entry cap (dev, 2026-12-26): a minor version's block holds at most 10 entries. When adding entries would push a block past 10, merge related entries into one rather than add an eleventh. The dev applied this when the 2.7 block reached 11: the separate O-shuffle and R-shuffle entries were merged into a single entry to stay at 10.
+Entry cap: a minor version's block holds at most 10 entries (dev, 2026-12-26); a major version's block (an x.0 such as 3.0) holds at most 20 (dev, 2026-12-29). When adding entries would push a block past its cap, merge related entries into one rather than go over. The dev applied the 10 cap when the 2.7 block reached 11: the separate O-shuffle and R-shuffle entries were merged into a single entry to stay at 10.
 
 **How to apply:** each new block pairs with a bump of build/version.txt to the same number ([[feedback_commits_and_version]]). Keep dock lines reasonably short. This project uses minor versions 2.1, 2.2, ... and the sibling's numbering goes to the next major after x.9 (so 2.9 would be followed by 3.0, never 2.10). Confirm with the dev when the dev tags or releases. When unsure whether a change needs an entry, ask rather than add one.

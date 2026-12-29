@@ -4,17 +4,21 @@ Music player is a simple, fully accessible music player for your own collection,
 
 Moving around the app
 
-The app is laid out as a row of tabs: Player, Library, Controls, Effects and Preferences. Move between the tabs with the left and right arrow keys. Within a tab, press Tab to step forward through that tab's controls and Shift plus Tab to step back.
+The app is laid out as a row of tabs: Player, Library, Actions, Controls, Effects and Preferences. Move between the tabs with the left and right arrow keys. Within a tab, press Tab to step forward through that tab's controls and Shift plus Tab to step back.
 
-The Player tab is special. It holds a keyboard area that captures all of the live playback keys listed later in this file, so while you are in that keyboard area the arrow keys and letters control the music rather than the form, exactly like the older versions of the app. Step out of it with Tab to reach the rest of the controls.
+The Player tab is special. It is a keyboard area that captures all of the live playback keys listed later in this file, so while you are on that tab the arrow keys and letters control the music rather than the form, exactly like the older versions of the app. To reach the other tabs, use the left and right arrows.
 
 Player tab
 
-The Player tab has two parts.
+The Player tab is just the keyboard area, which keeps every live key described under "Keyboard commands" below. This is where you control playback, volume, pan, pitch, seeking, shuffling, the spoken readouts, the feedback sounds, the keys lock and the exit prompt. The list of common actions that used to share this tab now lives on its own Actions tab, described below.
 
-First is the keyboard area, which keeps every live key described under "Keyboard commands" below. This is where you control playback, volume, pan, pitch, seeking, shuffling, the spoken readouts, the feedback sounds, the keys lock and the exit prompt.
+Library tab
 
-Second is a list called "playing," a set of the most common actions you can arrow through and run with enter instead of remembering a key:
+The Library tab holds a tree called "Music" containing your whole collection, arranged by artist, then album, then track. Expand an artist to see its albums, expand an album to see its tracks, and press enter or space on a track to play it. The tree opens with the track you are currently playing already selected, so you always know where you are.
+
+Actions tab
+
+The Actions tab holds a list called "shortcuts," a set of the most common actions you can arrow through and run with enter instead of remembering a key:
 
 previous, which opens into artist, album and track, to step back by that amount.
 play or pause, whose label follows what the music is doing.
@@ -25,10 +29,6 @@ fast forward, to seek forward in the track.
 an A B loop section, with set A loop, set B loop, lengthen loop, shorten loop and clear AB loop, for the loop feature covered under "A-to-B loop" in the keyboard commands below.
 reload session and save session, to return to or store your saved session, covered under "Saving your session" in the keyboard commands below.
 shuffle, which opens into artist, album and track, to jump to a random one.
-
-Library tab
-
-The Library tab holds a tree called "Music" containing your whole collection, arranged by artist, then album, then track. Expand an artist to see its albums, expand an album to see its tracks, and press enter or space on a track to play it. The tree opens with the track you are currently playing already selected, so you always know where you are.
 
 Controls tab
 
@@ -142,7 +142,7 @@ Playback and seeking:
 
 Space: pause or resume the music.
 Alt plus R: restart the current track from the beginning.
-Shift plus a number key, 1 through 9: set how far the seek keys jump. In order the amounts are 1, 5, 10, 15, 20, 30, 45, 60 and 90 seconds, so Shift plus 1 is 1 second and Shift plus 9 is 90 seconds. The app speaks the new amount, and it starts at 5 seconds. This affects the Alt plus left and right arrows and the rewind and fast forward items in the playing list.
+Shift plus a number key, 1 through 9: set how far the seek keys jump. In order the amounts are 1, 5, 10, 15, 20, 30, 45, 60 and 90 seconds, so Shift plus 1 is 1 second and Shift plus 9 is 90 seconds. The app speaks the new amount, and it starts at 5 seconds. This affects the Alt plus left and right arrows and the rewind and fast forward items in the shortcuts list on the Actions tab.
 Alt plus left arrow: seek backward in the current track by the seek amount.
 Alt plus right arrow: seek forward in the current track by the seek amount.
 Alt plus L: announce your position in the current track.
@@ -161,7 +161,7 @@ Saving your session:
 Control plus S: save your session, the artist, album and track you're on, your volume, pan and pitch, and your current effect. The app says session saved.
 Control plus L: reload your last saved session, returning to that track, those settings and that effect. The app says session reloaded.
 
-The app opens on your last saved session each time you launch it. Saving is manual, so what is stored changes only when you press Control plus S or choose save session in the playing list.
+The app opens on your last saved session each time you launch it. Saving is manual, so what is stored changes only when you press Control plus S or choose save session in the shortcuts list on the Actions tab.
 
 Announcing the current selection:
 
