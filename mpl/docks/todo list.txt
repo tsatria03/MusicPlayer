@@ -6,7 +6,7 @@
 
 ##These are the things that are already finished from earlier versions of the app.
 
-**Finished. Add the ability to remember, between sessions, the artist, album and track you were playing, your volume, pan and pitch, and the effect you were using, its settings, and whether effects were on.
+**Finished. Add the ability to remember, between sessions, the artist, album and track you were playing, your volume, pan and pitch, and the effect you were using and its settings.
 **Finished. Add a setting to choose how the music fades when you quit, either a volume fade or a pitch wind down.
 **Finished. Add a setting to choose the adjustment timer speed to quickly change volume, pan and pitch when you hold the adjust keys.
 **Finished. Add a Playback settings category with a setting for choosing the seek amount.

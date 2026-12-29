@@ -67,6 +67,7 @@ Audio
 
 Output device: which sound device the music plays through.
 Master volume: the overall output level of the whole app, in decibels, separate from the music volume on the Controls tab.
+Enable global audio effects. Turns the audio effects on or off for the whole app, the same as holding alt and pressing E. A chosen effect is only heard while this is on.
 Enable global volume fading. When this is on, the music fades out by lowering its volume as you quit. When it is off, the music winds its pitch down instead.
 
 Feedback
