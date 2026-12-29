@@ -83,8 +83,17 @@ Seek amount: how far the Alt plus left and right arrows, and the rewind and fast
 
 Speech
 
+This category expands into two sub-sections, General and Announcements.
+
+General:
 Configure voice: opens a dialog to choose whether to use your screen reader or a specific voice, and to set that voice's rate, pitch and volume. It has its own Save and Cancel buttons.
 Preview voice: speaks a short line so you can hear the current voice.
+
+Announcements:
+Announce volume changes: when on, the app speaks the new volume as you change it with the keys. Off by default.
+Announce pan changes: the same for pan.
+Announce pitch changes: the same for pitch.
+These three are separate from the V, N and H keys, which read the current volume, pan and pitch on demand and always work regardless of these settings.
 
 Window
 
