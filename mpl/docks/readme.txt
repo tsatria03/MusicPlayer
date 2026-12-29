@@ -165,6 +165,7 @@ The app opens on your last saved session each time you launch it. Saving is manu
 
 Announcing the current selection:
 
+Enter: announce everything at once, spoken as "Now playing:" or "Paused:" then the track, the album and the artist.
 Slash: announce the current artist, spoken as "Music artist," then the name.
 Apostrophe: announce the current album, spoken as "Music album," then the name.
 Semicolon: announce the current track, spoken as "Music track," then the name.

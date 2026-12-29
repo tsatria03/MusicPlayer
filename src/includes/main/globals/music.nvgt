@@ -349,6 +349,15 @@ if(key_repeating(KEY_APOSTROPHE))
 {
 speak("Music album, " + albumtype);
 }
+/* Enter (and numpad Enter): a one-line now-playing summary, the lead-in following the play state, then track
+(extension stripped), album and artist. The form leaves Enter to us while the keyboard area is focused (it
+excludes keyboard areas from its own Enter activation, form.nvgt). Read with key_repeating so holding it re-announces, like the other readout keys;
+the two keys are read with or, so the second is only read when the first did not fire (the read-a-key-once rule). */
+if(key_repeating(KEY_RETURN) or key_repeating(KEY_NUMPAD_ENTER))
+{
+string nowlead = musicpool.sound_is_playing(musicslot) ? "Now playing" : "Paused";
+speak(nowlead + ": " + strip_extension(tracktype) + ", " + albumtype + ", " + artisttype);
+}
 if(key_repeating(KEY_G))
 {
 act_shuffle_track();
