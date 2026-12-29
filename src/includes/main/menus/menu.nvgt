@@ -183,12 +183,21 @@ int seekidx = 1; // default 5 seconds; corrected to the current SEEK_AMOUNT (rea
 for(uint sv=0; sv<seekvals.length(); sv++) { if(seekvals[sv]==int(SEEK_AMOUNT)) { seekidx = sv; break; } }
 prefs.set_list_position(seeklist, seekidx, false);
 prefs.assign_to_tree_node(seeklist, sectree, playbacknode);
-// Speech category: buttons to configure and preview the text-to-speech voice (tts_config in deps/speech.nvgt). Placed before Window for the order General, Audio, Feedback, Playback, Speech, Window.
+// Speech category (3.0): a parent node with two children, General (the voice buttons) and Announcements (speak the value while adjusting volume/pan/pitch, spokenvolume/spokenpan/spokenpitch). Placed before Window for the order General, Audio, Feedback, Playback, Speech, Window.
 int speechnode = prefs.add_tree_item(sectree, -1, "Speech");
+int speechgennode = prefs.add_tree_item(sectree, speechnode, "General");
+int speechannnode = prefs.add_tree_item(sectree, speechnode, "Announcements");
 int configurebtn = prefs.create_button("Configure voice");
 int previewbtn = prefs.create_button("Preview voice");
-prefs.assign_to_tree_node(configurebtn, sectree, speechnode);
-prefs.assign_to_tree_node(previewbtn, sectree, speechnode);
+prefs.assign_to_tree_node(configurebtn, sectree, speechgennode);
+prefs.assign_to_tree_node(previewbtn, sectree, speechgennode);
+// Announcements: three independent toggles, one per parameter, default off. No key toggles these, so they are plain one-way mirrors (below). The V/N/H readout keys no longer depend on these flags.
+int spokenvolcheck = prefs.create_checkbox("Announce volume changes", spokenvolume==1);
+int spokenpancheck = prefs.create_checkbox("Announce pan changes", spokenpan==1);
+int spokenpitchcheck = prefs.create_checkbox("Announce pitch changes", spokenpitch==1);
+prefs.assign_to_tree_node(spokenvolcheck, sectree, speechannnode);
+prefs.assign_to_tree_node(spokenpancheck, sectree, speechannnode);
+prefs.assign_to_tree_node(spokenpitchcheck, sectree, speechannnode);
 // Window category: three checkboxes that mute or pause when another window has the focus (globals/focus.nvgt). All default off.
 int winnode = prefs.add_tree_item(sectree, -1, "Window");
 int muteaudiocheck = prefs.create_checkbox("Mute the audio when the window is not focused", muteaudiounfocused==1);
@@ -401,6 +410,9 @@ focus_check();
 askonquit = prefs.is_checked(askcheck) ? 1 : 0;
 pauseonescape = prefs.is_checked(pauseesccheck) ? 1 : 0;
 fademode = prefs.is_checked(fadecheck) ? 1 : 0; // Audio quit-fade style; no key for it, so a plain one-way mirror
+spokenvolume = prefs.is_checked(spokenvolcheck) ? 1 : 0; // Speech Announcements (3.0): plain one-way mirrors, since no key toggles these
+spokenpan = prefs.is_checked(spokenpancheck) ? 1 : 0;
+spokenpitch = prefs.is_checked(spokenpitchcheck) ? 1 : 0;
 // Audio "enable global audio effects": two-way synced with the Alt+E toggle (effectsenabled), like the Feedback checkboxes. Toggling either applies the change to the mixers.
 int eff_cb = prefs.is_checked(effectcheck) ? 1 : 0;
 if(eff_cb != last_effectchk) { effectsenabled = eff_cb; last_effectchk = eff_cb; apply_music_fx(); }

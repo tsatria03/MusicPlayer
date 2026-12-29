@@ -265,7 +265,7 @@ if (key_pressed(KEY_C))
 {
 pan_step_up();
 }
-if (key_repeating(KEY_V) and spokenvolume == 1)
+if (key_repeating(KEY_V))
 {
 string label = "unknown";
 if (musicvolume == 0)
@@ -280,7 +280,7 @@ else
 label = "very quiet";
 speak("Music volume, " + musicvolume + " decibels: " + label);
 }
-if (key_repeating(KEY_N) and spokenpan == 1)
+if (key_repeating(KEY_N))
 {
 string direction = "center";
 int absPan = abs(musicpan);
@@ -298,7 +298,7 @@ else
 direction = musicpan < 0 ? "full left" : "full right";
 speak("Music pan, " + musicpan + " balance: " + direction);
 }
-if (key_repeating(KEY_H) and spokenpitch == 1)
+if (key_repeating(KEY_H))
 {
 double semitones = 12 * (log(musicpitch / 100.0) / log(2.0));
 if (abs(semitones) < 0.005) semitones = 0.0;
