@@ -2,6 +2,10 @@ Welcome to music player!
 
 Music player is a simple, fully accessible music player for your own collection, made for screen reader users. Everything is spoken and the whole app runs from the keyboard, so you can use it with your eyes closed; there are no visuals and nothing to point at. When you open it, it picks up where you left off: the track, volume, pan, pitch and effect from your last saved session, playing and looping while you explore. The very first time you run it, before you have saved a session, or if that track is no longer there, it starts on a random one instead.
 
+Adding your own music
+
+The app comes without any music, so you fill it with your own. Put your files under the folder sounds, then app, then music, then artists. Inside artists, make a folder for each artist; inside an artist, a folder for each album; and inside an album, the track files themselves. Name the track files starting with the word music, such as music1, music2, and so on, in a supported format like ogg, wav or mp3. The artist and album folders can be named whatever you like, and the app plays the tracks in natural number order.
+
 Moving around the app
 
 The app is laid out as a row of tabs: Library, Player, Actions, Controls, Effects and Preferences. Move between the tabs with the left and right arrow keys. Within a tab, press Tab to step forward through that tab's controls and Shift plus Tab to step back.

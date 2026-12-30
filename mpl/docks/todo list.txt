@@ -1,30 +1,30 @@
 ####These are the things that need to be finished for future versions of the app.
 
-Nothing is waiting here right now. New bugs, planned changes and anything still to be decided will be listed here as they come up.
+****Unfinished: Let you name your music files anything, instead of requiring each track to be named starting with the word music.
 
 ##These are the things that are already finished from earlier versions of the app.
 
-**Finished. Add a setting for what happens when a track ends: repeat, shuffle, or stop, at the track, album, artist, or library level.
-**Finished. Add a setting to start on a random track, instead of your last played one, when you launch the app.
-**Finished. Add settings to speak the value aloud as you change the volume, pan or pitch with the keys, in the Speech category under Announcements.
-**Finished. Add the ability to remember, between sessions, the artist, album and track you were playing, your volume, pan and pitch, and the effect you were using and its settings.
-**Finished. Add a setting to choose how the music fades when you quit, either a volume fade or a pitch wind down.
-**Finished. Add a setting to choose the adjustment timer speed to quickly change volume, pan and pitch when you hold the adjust keys.
-**Finished. Add a Playback settings category with a setting for choosing the seek amount.
-**Finished. Add a Feedback settings category to turn the adjustment, playback and shuffle sounds on or off.
-**Finished. Add an A to B loop, where you set a start point and an end point in a track and the music repeats between them.
-**Finished. Rebuild the app around audio forms with browsable tabs instead of keyboard shortcuts only. The player tab keeps all the live keys.
-**Finished. Add a library tab with a music tree view you can browse by artist, album and track.
-**Finished. Add a controls tab for adjusting volume, pitch, and pan.
-**Finished. Add an effects tab for turning on and adjusting audio effects such as echo and reverb.
-**Finished. Add a preferences tab that holds your settings.
-**Finished. Add a setting to ask before quitting when you press escape, or quit straight away.
-**Finished. Add a master output volume for the whole app, separate from the music volume.
-**Finished. Add a setting to choose which audio output device the app plays through.
-**Finished. Add a setting to configure and preview the speech voice the app uses.
-**Finished. Add a setting to mute the app's audio while its window is not focused.
-**Finished. Add a setting to mute speech while the window is not focused.
-**Finished. Add a setting to pause the music while the window is not focused.
-**Finished. Add artist support so you can play albums and tracks by artist.
-**Finished. Make locking keys exclude the escape key.
-**Finished. Remove the pre-configured shuffling keys, tab, enter, backspace.
+**Finished: Add a setting for what happens when a track ends: repeat, shuffle, or stop, at the track, album, artist, or library level.
+**Finished: Add a setting to start on a random track, instead of your last played one, when you launch the app.
+**Finished: Add settings to speak the value aloud as you change the volume, pan or pitch with the keys, in the Speech category under Announcements.
+**Finished: Add the ability to remember, between sessions, the artist, album and track you were playing, your volume, pan and pitch, and the effect you were using and its settings.
+**Finished: Add a setting to choose how the music fades when you quit, either a volume fade or a pitch wind down.
+**Finished: Add a setting to choose the adjustment timer speed to quickly change volume, pan and pitch when you hold the adjust keys.
+**Finished: Add a Playback settings category with a setting for choosing the seek amount.
+**Finished: Add a Feedback settings category to turn the adjustment, playback and shuffle sounds on or off.
+**Finished: Add an A to B loop, where you set a start point and an end point in a track and the music repeats between them.
+**Finished: Rebuild the app around audio forms with browsable tabs instead of keyboard shortcuts only. The player tab keeps all the live keys.
+**Finished: Add a library tab with a music tree view you can browse by artist, album and track.
+**Finished: Add a controls tab for adjusting volume, pitch, and pan.
+**Finished: Add an effects tab for turning on and adjusting audio effects such as echo and reverb.
+**Finished: Add a preferences tab that holds your settings.
+**Finished: Add a setting to ask before quitting when you press escape, or quit straight away.
+**Finished: Add a master output volume for the whole app, separate from the music volume.
+**Finished: Add a setting to choose which audio output device the app plays through.
+**Finished: Add a setting to configure and preview the speech voice the app uses.
+**Finished: Add a setting to mute the app's audio while its window is not focused.
+**Finished: Add a setting to mute speech while the window is not focused.
+**Finished: Add a setting to pause the music while the window is not focused.
+**Finished: Add artist support so you can play albums and tracks by artist.
+**Finished: Make locking keys exclude the escape key.
+**Finished: Remove the pre-configured shuffling keys, tab, enter, backspace.
