@@ -89,14 +89,14 @@ int panslider = f.create_slider("Pan", musicpan, -50, 50, "", 1, true); // typab
 f.assign_to_tab(volslider, tabs, 3);
 f.assign_to_tab(pitchslider, tabs, 3);
 f.assign_to_tab(panslider, tabs, 3);
-int btn_reset_vol = f.create_button("Reset volume");
-int btn_reset_pitch = f.create_button("Reset pitch");
-int btn_reset_pan = f.create_button("Reset pan");
+int btn_reset_vol = f.create_button("Reset &volume");
+int btn_reset_pitch = f.create_button("Reset p&itch");
+int btn_reset_pan = f.create_button("Reset p&an");
 f.assign_to_tab(btn_reset_vol, tabs, 3);
 f.assign_to_tab(btn_reset_pitch, tabs, 3);
 f.assign_to_tab(btn_reset_pan, tabs, 3);
 // Effects tab: the effect-type list leads (it reconfigures the sliders), then six parameter sliders reused across types. configure_effect_sliders (effects.nvgt) shows the ones each type needs and hides the rest.
-int efflist = f.create_list("effect type");
+int efflist = f.create_list("&effect type");
 f.add_list_item(efflist, "none");
 f.add_list_item(efflist, "echo");
 f.add_list_item(efflist, "reverb");
@@ -109,7 +109,7 @@ f.add_list_item(efflist, "flanger");
 f.set_list_position(efflist, 2); // start on reverb, matching the 4a default effect
 f.assign_to_tab(efflist, tabs, 4);
 // The preset list sits between the effect-type list and the sliders (lists before sliders). It is refilled per type in the loop and hidden for "none".
-int presetlist = f.create_list("preset");
+int presetlist = f.create_list("&preset");
 f.assign_to_tab(presetlist, tabs, 4);
 int es1 = f.create_slider("param 1", 0, 0, 1, "", 1, true); // typable spin boxes (3.0): type a value and Enter; configure_effect_sliders sets each one's range/step per effect, and the typable flag persists across type switches
 int es2 = f.create_slider("param 2", 0, 0, 1, "", 1, true);
@@ -124,9 +124,9 @@ f.assign_to_tab(es4, tabs, 4);
 f.assign_to_tab(es5, tabs, 4);
 f.assign_to_tab(es6, tabs, 4);
 // The preset buttons come last on the tab (buttons after lists and sliders), in delete, rename, save order to match the sibling's effect builder.
-int btn_del = f.create_button("Delete preset");
-int btn_ren = f.create_button("Rename preset");
-int btn_save = f.create_button("Save preset");
+int btn_del = f.create_button("&Delete preset");
+int btn_ren = f.create_button("Re&name preset");
+int btn_save = f.create_button("Save prese&t");
 f.assign_to_tab(btn_del, tabs, 4);
 f.assign_to_tab(btn_ren, tabs, 4);
 f.assign_to_tab(btn_save, tabs, 4);
@@ -141,7 +141,7 @@ int sectree = prefs.create_tree_view("Sections");
 int gennode = prefs.add_tree_item(sectree, -1, "General");
 // Adjustment timer speed (2.9): a list of the ten 50-500 ms intervals, two-way synced with the Up/Down keys and persisted. The adjustment timer has no on/off any more (the U toggle was removed); it is always on at this speed, default 250. A list sits first in General per the control order.
 int[] speedvals = {50,100,150,200,250,300,350,400,450,500}; // ms; must match the Up/Down step range in handle_player_keys (globals/music.nvgt)
-int speedlist = prefs.create_list("Adjustment timer speed");
+int speedlist = prefs.create_list("Ad&justment timer speed");
 for(uint pv=0; pv<speedvals.length(); pv++) prefs.add_list_item(speedlist, ""+speedvals[pv]+" milliseconds");
 int speedidx = 4; // default 250 ms; corrected to the current adjusttime (readpreffs ran first, honoring a saved value)
 for(uint pv=0; pv<speedvals.length(); pv++) { if(speedvals[pv]==adjusttime) { speedidx = pv; break; } }
@@ -149,7 +149,7 @@ prefs.set_list_position(speedlist, speedidx, false);
 prefs.assign_to_tree_node(speedlist, sectree, gennode);
 // Startup tab (3.0): which tab the app opens on, every tab in tab order, default Player. After the Adjustment timer speed list (lists before checkboxes). Stored by name (startuptab), so a future tab reorder cannot select the wrong one.
 string[] tabnames = {"Library", "Player", "Actions", "Controls", "Effects", "Preferences"};
-int startuptablist = prefs.create_list("Startup tab");
+int startuptablist = prefs.create_list("Start&up tab");
 for(uint ti=0; ti<tabnames.length(); ti++) prefs.add_list_item(startuptablist, tabnames[ti]);
 int startupidx = tabnames.find(startuptab); // the saved name's position (readpreffs ran first)
 if(startupidx < 0) startupidx = 1; // default Player if the saved name is unknown
@@ -165,10 +165,10 @@ prefs.assign_to_tree_node(pauseesccheck, sectree, gennode);
 // Audio category: the output device list then the master volume slider (list before slider). Placed after General for the order General, Audio, Speech, Window.
 int audionode = prefs.add_tree_item(sectree, -1, "Audio");
 string[] devices = get_sound_output_devices(); // index 0 is a pseudo-entry, not a real device; real devices are 1..n, matching sound_output_device
-int devlist = prefs.create_list("Output device");
+int devlist = prefs.create_list("&Output device");
 for(uint di=1; di<devices.length(); di++) prefs.add_list_item(devlist, devices[di]);
 if(sound_output_device >= 1 and sound_output_device-1 < int(devices.length())) prefs.set_list_position(devlist, sound_output_device-1, false);
-int mastervolslider = prefs.create_slider("Master volume", mastervolume, -100, 0, "decibels", 1);
+int mastervolslider = prefs.create_slider("&Master volume", mastervolume, -100, 0, "decibels", 1);
 prefs.assign_to_tree_node(devlist, sectree, audionode);
 prefs.assign_to_tree_node(mastervolslider, sectree, audionode);
 // Global audio effects on/off (2.9): a checkbox mirror of the Alt+E master toggle (effectsenabled), two-way synced in the loop. Placed before the fade checkbox at the dev's request. Its state persists via settings.plr (the Save settings button), like the other preferences.
@@ -180,7 +180,7 @@ prefs.assign_to_tree_node(fadecheck, sectree, audionode);
 // Playback category (2.9): the seek amount, as a list of the nine Shift+1-9 jump sizes, two-way synced with those keys and persisted. Placed after Audio (the Feedback category was removed in the 3.0 reorg). It also holds "Enable playback sounds" (below). More Playback settings (start track, track-end) are planned.
 int[] seekvals = {1000,5000,10000,15000,20000,30000,45000,60000,90000}; // ms; must match the Shift+number values in handle_player_keys (globals/music.nvgt)
 int playbacknode = prefs.add_tree_item(sectree, -1, "Playback");
-int seeklist = prefs.create_list("Seek amount");
+int seeklist = prefs.create_list("See&k amount");
 for(uint sv=0; sv<seekvals.length(); sv++) { int secs = seekvals[sv]/1000; prefs.add_list_item(seeklist, secs==1 ? "1 second" : ""+secs+" seconds"); }
 int seekidx = 1; // default 5 seconds; corrected to the current SEEK_AMOUNT (readpreffs ran first, so this honors a saved value)
 for(uint sv=0; sv<seekvals.length(); sv++) { if(seekvals[sv]==int(SEEK_AMOUNT)) { seekidx = sv; break; } }
@@ -193,8 +193,8 @@ prefs.assign_to_tree_node(playbackcheck, sectree, playbacknode);
 int speechnode = prefs.add_tree_item(sectree, -1, "Speech");
 int speechgennode = prefs.add_tree_item(sectree, speechnode, "General");
 int speechannnode = prefs.add_tree_item(sectree, speechnode, "Announcements");
-int configurebtn = prefs.create_button("Configure voice");
-int previewbtn = prefs.create_button("Preview voice");
+int configurebtn = prefs.create_button("&Configure voice");
+int previewbtn = prefs.create_button("Previe&w voice");
 prefs.assign_to_tree_node(configurebtn, sectree, speechgennode);
 prefs.assign_to_tree_node(previewbtn, sectree, speechgennode);
 // Announcements: six independent toggles, default off, one-way mirrors (below). Three speak the value while adjusting volume/pitch/pan (V/N/H readout keys do not depend on these); three speak the new name when changing artist (Left/Right), album (Shift+arrows) or track (Control+arrows).
@@ -219,8 +219,8 @@ prefs.assign_to_tree_node(muteaudiocheck, sectree, winnode);
 prefs.assign_to_tree_node(mutespeechcheck, sectree, winnode);
 prefs.assign_to_tree_node(pausecheck, sectree, winnode);
 // Reload settings and Save settings buttons for the whole Preferences tab. Neither is assigned to a tree node, so both stay visible on every category page; created last, they sit at the end of the Tab order, Reload before Save. Settings apply live; Save persists them, Reload (3.0, same as Shift+L) re-reads settings.plr and reverts unsaved changes.
-int reloadbtn = prefs.create_button("Reload settings");
-int savebtn = prefs.create_button("Save settings");
+int reloadbtn = prefs.create_button("Re&load settings");
+int savebtn = prefs.create_button("&Save settings");
 prefs.select_tree_item(sectree, gennode); // open on General so its page is visible
 int prefsub = f.create_subform("Preferences", prefs);
 f.assign_to_tab(prefsub, tabs, 5);

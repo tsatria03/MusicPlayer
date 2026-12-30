@@ -146,20 +146,35 @@ act_seek_forward();
     {
 act_restart();
     }
-if (key_repeating(KEY_L))
+}
+/* Arrow ladder: plain = artist, Shift = album, Control = track. Each level auto-plays: an artist move lands on
+that artist's first album and first track, an album move on the album's first track, a track move on that track.
+The guards keep the three levels from overlapping, and leave the Alt block (seek) above untouched. */
+if(shift_is_down() and !control_is_down() and !alt_is_down())
 {
-        if (musicpool.sound_is_active(musicslot))
-        {
-        float pos = musicpool.items[musicslot].handle.position;
-        float dur = musicpool.items[musicslot].handle.length;
-        speak("Track position: " + format_time(pos) + " of " + format_time(dur));
-    }
+if(key_repeating(KEY_LEFT))
+{
+act_prev_album();
+}
+if(key_repeating(KEY_RIGHT))
+{
+act_next_album();
+}
+// Shift+P speaks the track position and Shift+E toggles the effects; moved off Alt so Alt+L and Alt+E are free as form accelerators (menu.nvgt)
+if(key_repeating(KEY_P))
+{
+if (musicpool.sound_is_active(musicslot))
+{
+float pos = musicpool.items[musicslot].handle.position;
+float dur = musicpool.items[musicslot].handle.length;
+speak("Track position: " + format_time(pos) + " of " + format_time(dur));
+}
 else
 {
 speak("Track position: unknown.");
 }
 }
-if (key_repeating(KEY_E))
+if(key_repeating(KEY_E))
 {
 if(effectsenabled==1)
 {
@@ -174,20 +189,6 @@ speak("effects on");
 effectsenabled=1;
 }
 apply_music_fx();
-}
-}
-/* Arrow ladder: plain = artist, Shift = album, Control = track. Each level auto-plays: an artist move lands on
-that artist's first album and first track, an album move on the album's first track, a track move on that track.
-The guards keep the three levels from overlapping, and leave the Alt block (seek) above untouched. */
-if(shift_is_down() and !control_is_down() and !alt_is_down())
-{
-if(key_repeating(KEY_LEFT))
-{
-act_prev_album();
-}
-if(key_repeating(KEY_RIGHT))
-{
-act_next_album();
 }
 }
 if(control_is_down() and !shift_is_down() and !alt_is_down())
@@ -225,7 +226,7 @@ if(key_repeating(KEY_M) and !control_is_down() and !shift_is_down())
 {
 speak("adjustment timer, "+adjusttime+"ms");
 }
-if(!alt_is_down() and key_down(KEY_E))
+if(!alt_is_down() and !shift_is_down() and key_down(KEY_E))
 {
 volume_scroll_up();
 }
@@ -336,7 +337,7 @@ if(!alt_is_down() and !control_is_down() and !shift_is_down() and key_repeating(
 {
 reset_volume();
 }
-if(key_repeating(KEY_P))
+if(!alt_is_down() and !shift_is_down() and !control_is_down() and key_repeating(KEY_P))
 {
 reset_pan();
 }

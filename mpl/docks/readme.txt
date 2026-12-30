@@ -6,6 +6,11 @@ Moving around the app
 
 The app is laid out as a row of tabs: Library, Player, Actions, Controls, Effects and Preferences. Move between the tabs with the left and right arrow keys. Within a tab, press Tab to step forward through that tab's controls and Shift plus Tab to step back.
 
+Many of those controls also have an alt shortcut, so you can jump straight to one without tabbing to it. On the tab the control is on, hold alt and press the control's letter; each control also speaks its shortcut when you land on it. The shortcuts, by tab:
+Controls tab: Reset volume is alt V, Reset pitch is alt I, Reset pan is alt A.
+Effects tab: the effect type list is alt E, the preset list is alt P, Delete preset is alt D, Rename preset is alt N, Save preset is alt T.
+Preferences tab: Output device is alt O, Startup tab is alt U, Adjustment timer speed is alt J, Seek amount is alt K, Master volume is alt M, Configure voice is alt C, Preview voice is alt W, Reload settings is alt L, Save settings is alt S.
+
 The Player tab is special. It is a keyboard area that captures all of the live playback keys listed later in this file, so while you are on that tab the arrow keys and letters control the music rather than the form, exactly like the older versions of the app. To reach the other tabs, use the left and right arrows.
 
 Library tab
@@ -50,7 +55,7 @@ A preset list for the chosen effect, starting with "custom", then "default", the
 A set of spin boxes for the chosen effect, which you can adjust with the arrows or by typing a value and pressing enter; the finer parameters accept decimals, like 2.25, and typed values stay within each effect's range. See the effect reference at the end of this file for what each one does.
 Delete preset, Rename preset and Save preset buttons, for managing your own presets of the current effect.
 
-Effects are turned on and off as a whole by holding alt and pressing E. A chosen effect is only audible while effects are on.
+Effects are turned on and off as a whole by holding shift and pressing E. A chosen effect is only audible while effects are on.
 
 Preferences tab
 
@@ -70,7 +75,7 @@ Audio
 
 Output device: which sound device the music plays through.
 Master volume: the overall output level of the whole app, in decibels, separate from the music volume on the Controls tab.
-Enable global audio effects. Turns the audio effects on or off for the whole app, the same as holding alt and pressing E. A chosen effect is only heard while this is on.
+Enable global audio effects. Turns the audio effects on or off for the whole app, the same as holding shift and pressing E. A chosen effect is only heard while this is on.
 Enable global volume fading. When this is on, the music fades out by lowering its volume as you quit. When it is off, the music winds its pitch down instead.
 
 Playback
@@ -154,7 +159,7 @@ Alt plus R: restart the current track from the beginning.
 Shift plus a number key, 1 through 9: set how far the seek keys jump. In order the amounts are 1, 5, 10, 15, 20, 30, 45, 60 and 90 seconds, so Shift plus 1 is 1 second and Shift plus 9 is 90 seconds. The app speaks the new amount, and it starts at 5 seconds. This affects the Alt plus left and right arrows and the rewind and fast forward items in the shortcuts list on the Actions tab.
 Alt plus left arrow: seek backward in the current track by the seek amount.
 Alt plus right arrow: seek forward in the current track by the seek amount.
-Alt plus L: announce your position in the current track.
+Shift plus P: announce your position in the current track.
 
 A-to-B loop:
 
@@ -191,7 +196,7 @@ X: turn the playback sounds on or off. This now includes the shuffle sound you h
 
 Effects:
 
-Alt plus E: turn effects on or off.
+Shift plus E: turn effects on or off.
 
 The adjustment timer:
 
