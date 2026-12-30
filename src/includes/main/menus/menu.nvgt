@@ -265,6 +265,7 @@ int last_seekpos = seekidx; float last_seek = SEEK_AMOUNT;
 int last_speedpos = speedidx; int last_speed = adjusttime;
 bool announced_start = false; // announce the starting control once, on the first loop pass, when the window is live
 bool track_was_playing = false; // track-end plan (2a): latch for the play->end transition, so handle_track_end fires once when a non-looping track finishes, not before it starts or while paused
+int last_trackend = trackend; // track-end plan (2d): detect a mode change to re-apply it to the current track
 while(true)
 {
 wait(5);
@@ -535,6 +536,7 @@ if(stpos >= 0 and stpos < int(tabnames.length())) startuptab = tabnames[stpos];
 // Playback "When a track ends" list, one-way mirror into trackend (the list index); Section 1 stores/syncs only, Section 2 acts on it.
 int tepos = prefs.get_list_position(trackendlist);
 if(tepos >= 0) trackend = tepos;
+if(trackend != last_trackend) { last_trackend = trackend; reapply_loop_for_mode(); } // 2d: a mid-track mode change takes effect on the current track at once
 // Audio: switch the output device when the list selection changes; follow the master volume slider (but don't fight an active unfocus-mute).
 int dp = prefs.get_list_position(devlist);
 if(dp >= 0 and (dp+1) != sound_output_device)
