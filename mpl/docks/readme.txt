@@ -7,8 +7,10 @@ Moving around the app
 The app is laid out as a row of tabs: Library, Player, Actions, Controls, Effects and Preferences. Move between the tabs with the left and right arrow keys. Within a tab, press Tab to step forward through that tab's controls and Shift plus Tab to step back.
 
 Many of those controls also have an alt shortcut, so you can jump straight to one without tabbing to it. On the tab the control is on, hold alt and press the control's letter; each control also speaks its shortcut when you land on it. The shortcuts, by tab:
+
 Controls tab: Reset volume is alt V, Reset pitch is alt I, Reset pan is alt A.
 Effects tab: the effect type list is alt E, the preset list is alt P, Delete preset is alt D, Rename preset is alt N, Save preset is alt T.
+
 Preferences tab: Output device is alt O, Startup tab is alt U, Adjustment timer speed is alt J, Seek amount is alt K, Master volume is alt M, Configure voice is alt C, Preview voice is alt W, Reload settings is alt L, Save settings is alt S.
 
 The Player tab is special. It is a keyboard area that captures all of the live playback keys listed later in this file, so while you are on that tab the arrow keys and letters control the music rather than the form, exactly like the older versions of the app. To reach the other tabs, use the left and right arrows.
@@ -28,9 +30,11 @@ The Actions tab holds a list called "shortcuts," a set of the most common action
 previous, which opens into artist, album and track, to step back by that amount.
 play or pause, whose label follows what the music is doing.
 next, which also opens into artist, album and track.
+
 rewind, to seek backward in the track.
 restart, to start the current track over.
 fast forward, to seek forward in the track.
+
 an A B loop section, with set A loop, set B loop, lengthen loop, shorten loop and clear AB loop, for the loop feature covered under "A-to-B loop" in the keyboard commands below.
 reload session and save session, to return to or store your saved session, covered under "Saving your session" in the keyboard commands below.
 shuffle, which opens into artist, album and track, to jump to a random one.
@@ -53,6 +57,7 @@ An effect type list: none, echo, reverb, lowpass, highpass, chorus, distortion, 
 A preset list for the chosen effect, starting with "custom", then "default", then any presets you have saved. It opens on "custom", which keeps whatever is in the sliders; pick "default" or one of your own to load those settings.
 
 A set of spin boxes for the chosen effect, which you can adjust with the arrows or by typing a value and pressing enter; the finer parameters accept decimals, like 2.25, and typed values stay within each effect's range. See the effect reference at the end of this file for what each one does.
+
 Delete preset, Rename preset and Save preset buttons, for managing your own presets of the current effect.
 
 Effects are turned on and off as a whole by holding shift and pressing E. A chosen effect is only audible while effects are on.
@@ -67,7 +72,9 @@ General
 
 Adjustment timer speed. How fast holding the volume, pan or pitch keys changes the value, from 50 to 500 milliseconds in steps of 50. These are the same values the up and down arrows set, and the default is 250.
 Startup tab. Which tab the app opens on when you launch it. The choices are every tab, Library, Player, Actions, Controls, Effects and Preferences, and it starts on Player. Whatever you pick, the app opens there focused on that tab's main part, so Player lands on the keyboard area, Effects on the effect type list, and so on.
+
 Enable adjustment sounds. Turns the blips you hear when changing volume, pan or pitch on or off, the same as the B key.
+
 Ask to quit the app when pressing escape. When this is on, escape opens a menu asking whether to exit. When it is off, escape exits straight away.
 Pause the music when pressing escape. When this is on, the music pauses while the exit menu is open and resumes when you close it. When it is off, the music keeps playing. This only matters while "ask to quit" is on, since that is when the menu appears.
 
@@ -75,12 +82,14 @@ Audio
 
 Output device: which sound device the music plays through.
 Master volume: the overall output level of the whole app, in decibels, separate from the music volume on the Controls tab.
+
 Enable global audio effects. Turns the audio effects on or off for the whole app, the same as holding shift and pressing E. A chosen effect is only heard while this is on.
 Enable global volume fading. When this is on, the music fades out by lowering its volume as you quit. When it is off, the music winds its pitch down instead.
 
 Playback
 
 Seek amount: how far the Alt plus left and right arrows, and the rewind and fast forward items, jump. The choices are 1, 5, 10, 15, 20, 30, 45, 60 and 90 seconds. This is the same setting as Shift plus the number keys, and it starts at 5 seconds.
+
 Enable playback sounds. Turns the blips for pausing, resuming, seeking, skipping and shuffling on or off, the same as the X key.
 
 Speech
@@ -88,22 +97,27 @@ Speech
 This category expands into two sub-sections, General and Announcements.
 
 General:
+
 Configure voice: opens a dialog to choose whether to use your screen reader or a specific voice, and to set that voice's rate, pitch and volume. It has its own Save and Cancel buttons.
 Preview voice: speaks a short line so you can hear the current voice.
 
 Announcements:
+
 Announce volume changes: when on, the app speaks the new volume as you change it with the keys. Off by default.
 Announce pitch changes: the same for pitch.
 Announce pan changes: the same for pan.
+
 Announce artist changes: when on, speaks the new artist as you move between artists with the left and right arrows. Off by default.
 Announce album changes: the same for albums, which you move between with shift and the arrows.
 Announce track changes: the same for tracks, which you move between with control and the arrows.
+
 The first three are separate from the V, N and H keys, which read the current volume, pan and pitch on demand and always work regardless of these settings.
 
 Window
 
 Mute the audio when the window is not focused: while another window has the focus the app goes silent, and the sound returns when you switch back to it.
 Mute speech when the window is not focused: while another window has the focus the app stops speaking, and speech resumes when you switch back.
+
 Pause the music when the window is not focused: while another window has the focus the music pauses, and it picks up from the same spot when you switch back.
 
 Keyboard commands
@@ -114,8 +128,10 @@ Volume:
 
 E: increase the music volume by 1 decibel, held to repeat.
 Q: decrease the music volume by 1 decibel, held to repeat.
+
 W: increase the music volume by 5 decibels.
 S: decrease the music volume by 5 decibels.
+
 L: reset the music volume to its default.
 V: announce the current music volume.
 
@@ -123,8 +139,10 @@ Pan:
 
 D: move the pan toward the right by 1, held to repeat.
 A: move the pan toward the left by 1, held to repeat.
+
 C: move the pan toward the right by 5.
 Z: move the pan toward the left by 5.
+
 P: reset the pan to center.
 N: announce the current pan.
 
@@ -132,8 +150,10 @@ Pitch:
 
 I: increase the pitch by 0.1 semitone, held to repeat.
 K: decrease the pitch by 0.1 semitone, held to repeat.
+
 J: increase the pitch by 1 semitone.
 F: decrease the pitch by 1 semitone.
+
 T: reset the pitch to its default.
 H: announce the current pitch.
 
@@ -141,8 +161,10 @@ Browsing your music:
 
 Left arrow: go to the previous artist.
 Right arrow: go to the next artist.
+
 Shift plus left arrow: go to the previous album in the current artist.
 Shift plus right arrow: go to the next album in the current artist.
+
 Control plus left arrow: go to the previous track in the current album.
 Control plus right arrow: go to the next track in the current album.
 
@@ -157,8 +179,10 @@ Playback and seeking:
 Space: pause or resume the music.
 Alt plus R: restart the current track from the beginning.
 Shift plus a number key, 1 through 9: set how far the seek keys jump. In order the amounts are 1, 5, 10, 15, 20, 30, 45, 60 and 90 seconds, so Shift plus 1 is 1 second and Shift plus 9 is 90 seconds. The app speaks the new amount, and it starts at 5 seconds. This affects the Alt plus left and right arrows and the rewind and fast forward items in the shortcuts list on the Actions tab.
+
 Alt plus left arrow: seek backward in the current track by the seek amount.
 Alt plus right arrow: seek forward in the current track by the seek amount.
+
 Shift plus P: announce your position in the current track.
 
 A-to-B loop:
@@ -166,6 +190,7 @@ A-to-B loop:
 Dash: set loop point A at the current spot.
 Equals: set loop point B at the current spot and start the loop.
 Backspace: speak the loop's start and end points.
+
 Shift plus equals: lengthen the loop, moving its end one second later.
 Shift plus dash: shorten the loop, moving its end one second earlier.
 Shift plus backspace: clear the loop.
@@ -185,6 +210,7 @@ Shift plus L: reload your Preferences settings, the same as the Reload settings 
 Announcing the current selection:
 
 Enter: announce everything at once, spoken as "Now playing:" or "Paused:" then the track, the album and the artist.
+
 Slash: announce the current artist, spoken as "Music artist," then the name.
 Apostrophe: announce the current album, spoken as "Music album," then the name.
 Semicolon: announce the current track, spoken as "Music track," then the name.
@@ -202,6 +228,7 @@ The adjustment timer:
 
 Up arrow: make adjustments slower, increasing the timer.
 Down arrow: make adjustments faster, decreasing the timer.
+
 M: announce the adjustment timer's value in milliseconds.
 
 Locking and exiting:
