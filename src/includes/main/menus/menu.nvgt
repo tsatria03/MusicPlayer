@@ -17,6 +17,7 @@ void show_player()
 {
 readpreffs(); // load saved preferences before the form reflects them
 readdata(); // load the saved session state from session.plr before playback starts; after launch it saves only on demand (Control+S or the "save session" leaf) and reloads on Control+L (or the "reload" leaf)
+if(startrandom==1) { artisttype=""; albumtype=""; tracktype=""; } // Playback preference (3.0): start on a random track clears the saved selection so start_playback picks a random artist, album and track; the Control+L reload path does not clear, so reloading still returns to your saved track
 start_playback();
 f.create_window("music player, version "+version);
 int tabs = f.create_tab_panel("Category");
@@ -189,6 +190,8 @@ prefs.assign_to_tree_node(seeklist, sectree, playbacknode);
 // Enable playback sounds (3.0 feedback reorg): the playback-sound toggle moved out of the old Feedback category into Playback, after the seek list (checkboxes after lists). Governs the whole playback group, pause/resume/seek/skip plus the now-merged shuffle sound, two-way synced with the X key (representative pausefeedback). Persisted via the existing flags.
 int playbackcheck = prefs.create_checkbox("Enable playback sounds", pausefeedback==1);
 prefs.assign_to_tree_node(playbackcheck, sectree, playbacknode);
+int startrandomcheck = prefs.create_checkbox("Start on a random track", startrandom==1);
+prefs.assign_to_tree_node(startrandomcheck, sectree, playbacknode);
 // Speech category (3.0): a parent node with two children, General (the voice buttons) and Announcements (speak the value while adjusting volume/pan/pitch, spokenvolume/spokenpan/spokenpitch). Placed before Window for the order General, Audio, Playback, Speech, Window.
 int speechnode = prefs.add_tree_item(sectree, -1, "Speech");
 int speechgennode = prefs.add_tree_item(sectree, speechnode, "General");
@@ -316,6 +319,7 @@ prefs.set_checkbox_mark(fadecheck, fademode==1);
 prefs.set_checkbox_mark(effectcheck, effectsenabled==1); last_effectchk = effectsenabled;
 prefs.set_checkbox_mark(adjgencheck, volsound==1); last_adjgen = volsound;
 prefs.set_checkbox_mark(playbackcheck, pausefeedback==1); last_playback = pausefeedback;
+prefs.set_checkbox_mark(startrandomcheck, startrandom==1);
 prefs.set_checkbox_mark(spokenvolcheck, spokenvolume==1);
 prefs.set_checkbox_mark(spokenpitchcheck, spokenpitch==1);
 prefs.set_checkbox_mark(spokenpancheck, spokenpan==1);
@@ -472,6 +476,7 @@ focus_check();
 // Preferences apply live so they can be tried out, but persist only via the Save settings button. Mirror each checkbox into its flag every frame so the effect is immediate.
 askonquit = prefs.is_checked(askcheck) ? 1 : 0;
 pauseonescape = prefs.is_checked(pauseesccheck) ? 1 : 0;
+startrandom = prefs.is_checked(startrandomcheck) ? 1 : 0;
 fademode = prefs.is_checked(fadecheck) ? 1 : 0; // Audio quit-fade style; no key for it, so a plain one-way mirror
 spokenvolume = prefs.is_checked(spokenvolcheck) ? 1 : 0; // Speech Announcements (3.0): plain one-way mirrors, since no key toggles these
 spokenpitch = prefs.is_checked(spokenpitchcheck) ? 1 : 0;

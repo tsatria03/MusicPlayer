@@ -13,7 +13,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Build pipeline](general/project_build_pipeline.md) — build/ tools (tools.py/.bat/.ini, site_updater.ps1, version.txt), app MusicPlayer, password TrackPlayer, portable 7z, assets shipped loose with an empty music folder; releases/, lib/ and music gitignored
 - [Version history](general/project_version_history.md) — the 1.0 to 2.9 arc; mpl/docks/changelog.txt is the player-facing source of truth; read it before changing a feature
 - [Feature map](general/project_feature_map.md) — what the app does today (the six tabs incl. the new Actions tab, playback and the A-to-B loop, artist/album/track navigation, volume/pan/pitch, effects, preferences incl. the 2.9 Feedback category, feedback toggles, announcements, lock, exit)
-- [Roadmap](general/project_roadmap.md) — 2.9 closed (settings/session batch shipped), 3.0 the live block (Actions tab, Library-first, Speech announcements, typable sliders, settings save/reload, feedback reorg); only two Playback todo settings still deferred: start-on-last-track vs random, and track-end behavior (dev, 2026-12-29)
+- [Roadmap](general/project_roadmap.md) — 2.9 closed (settings/session batch shipped), 3.0 the live block (Actions tab, Library-first, Speech announcements, typable sliders, settings save/reload, feedback reorg); only one Playback todo setting still deferred: track-end behavior (start-on-last-track vs random shipped in 3.0) (dev, 2026-12-29)
 - [Declined suggestions](general/project_declined_suggestions.md) — feature ideas Claude offered that the dev chose not to take (sleep timer, independent speed/tempo, type-to-find search); do not re-suggest unless the dev raises them
 
 ## Reference
