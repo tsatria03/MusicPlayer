@@ -11,9 +11,9 @@ The library is three levels, artist/album/track ([[project_sound_layout]], [[pro
 
 ## Plain keys
 
-- E / Q: volume up / down by 1 (held). W / S: volume up / down by 5. V: speak current volume with a label.
-- D / A: pan right / left by 1 (held). C / Z: pan right / left by 5. N: speak current pan with a label.
-- I / K: pitch up / down by 0.1 semitone (held). J / F: pitch up / down by 1 semitone. H: speak current pitch in semitones.
+- E / Q: volume up / down by 1 (held). W / S: volume up / down by 5 (clamped to the limit). V: speak the current volume, the raw number plus decibels (no word label since 3.0). Range 0 to -100 (was -50).
+- D / A: pan right / left by 1 (held). C / Z: pan right / left by 5 (clamped). N: speak the current pan, the raw number (no word label since 3.0). Range -100 to 100 (was -50 to 50).
+- I / K: pitch up / down by 1 (held). J / F: pitch up / down by 5 (clamped). H: speak the current pitch, the raw number (no unit, no word label). Pitch is a plain value clamped 5 to 1000 (was 25-400 shown in semitones); the semitone model was removed in 3.0.
 - The adjust keys can also speak the new value as you change it: E/Q/W/S for volume, D/A/C/Z for pan, I/K/J/F for pitch, each gated by its own Speech category Announcements toggle (`spokenvolume`/`spokenpan`/`spokenpitch`, default off, 3.0). The V/N/H readouts always speak and no longer depend on these (the old shared `spokenvalues` was split three ways and unlinked from V/N/H in 3.0). Likewise the arrow ladder can speak the new name when changing artist (plain Left/Right), album (Shift+arrows) or track (Control+arrows), gated by `spokenartist`/`spokenalbum`/`spokentrack` (default off, 3.0); shuffle (O/R/G) stays silent, since it does not go through the prev/next helpers.
 - L: reset volume. P: reset pan. T: reset pitch.
 - Space: pause / resume.

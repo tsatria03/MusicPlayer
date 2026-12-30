@@ -1,6 +1,6 @@
 ---
 name: project_value_ranges_plan
-description: PLANNED (2026-12-29, not built): widen volume (0 to -100), pan (-100 to 100) and pitch (5 to 1000 percent); drop the semitone model for pitch in favour of raw percent; strip the descriptive word labels from the V/N/H readouts so they speak raw numbers. Master volume is already -100..0. Four sections: volume, pan, pitch, docks.
+description: COMPLETE (2026-12-29, built in four sections): widened volume (0 to -100), pan (-100 to 100) and pitch (5 to 1000 percent); drop the semitone model for pitch in favour of raw percent; strip the descriptive word labels from the V/N/H readouts so they speak raw numbers. Master volume is already -100..0. Four sections: volume, pan, pitch, docks.
 metadata:
   type: project
 ---
@@ -32,7 +32,7 @@ Files in play: globals/controls.nvgt (the scroll/step/reset and the spoken adjus
 - menu.nvgt: the Pitch slider becomes a raw percent spin box, create_slider("Pitch", musicpitch, 5, 1000, "", 1, true) (unit dropped so the spin box reads just the number) instead of the semitone -24..24 step 0.1; the two-way binding becomes musicpitch = clamp(get_slider(pitchslider), 5, 1000) and else set_slider(pitchslider, musicpitch), dropping the 12*log2 conversion on both sides.
 - music.nvgt: the H readout drops the high/low label ladder and the semitone conversion, speaking "Music pitch, " + musicpitch (the bare number).
 
-## Section 4 - Docks and memory
+## Section 4 - Docks and memory (DONE 2026-12-29)
 - changelog.txt: 3.0 entries for the wider ranges and for the raw readouts plus the percent pitch (likely two entries; confirm the count at build; the block is at 15 of 20).
 - readme.txt: update the Controls tab section (new ranges; pitch now percent, whole numbers, not decimal semitones), the V/N/H lines in the keyboard-commands list, and any other place pitch is described in semitones or the ranges are quoted. Re-read it first; the dev edits it directly ([[feedback_keep_readme_in_sync]]).
 - memory: project_audio_model (the new ranges and the removal of the semitone model), project_controls (I/K and F/J now percent, V/N/H raw), project_feature_map (the volume/pan/pitch section).

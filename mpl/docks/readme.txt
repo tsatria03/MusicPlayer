@@ -43,11 +43,11 @@ Controls tab
 
 The Controls tab has three spin boxes, then three reset buttons:
 
-Volume, in decibels, how loud the music plays.
-Pitch, in semitones, how high or low it sounds. Lower is deeper and slower; higher is brighter and faster.
-Pan, how far the sound sits to the left or right, with center balanced in both ears.
+Volume, in decibels, how loud the music plays, from 0 down to -100.
+Pitch, how high or low it sounds, from 5 to 1000. Lower is deeper and slower; higher is brighter and faster.
+Pan, how far the sound sits to the left or right, from -100 to 100, with center balanced in both ears.
 
-Each one is a spin box, so you can use the arrows or type a value and press enter. Pitch accepts decimals like 6.5, while volume and pan take whole numbers; all three accept a negative, typed with the minus first. The spin boxes and the keyboard keys stay in step, so whichever you use, the other follows. After them, Reset volume, Reset pitch and Reset pan each snap their value back to its default.
+Each one is a spin box, so you can use the arrows or type a value and press enter. All three take whole numbers. Volume and pan accept a negative, typed with the minus first, while pitch is always positive. The spin boxes and the keyboard keys stay in step, so whichever you use, the other follows. After them, Reset volume, Reset pitch and Reset pan each snap their value back to its default.
 
 Effects tab
 
@@ -148,11 +148,11 @@ N: announce the current pan.
 
 Pitch:
 
-I: increase the pitch by 0.1 semitone, held to repeat.
-K: decrease the pitch by 0.1 semitone, held to repeat.
+I: increase the pitch by 1, held to repeat.
+K: decrease the pitch by 1, held to repeat.
 
-J: increase the pitch by 1 semitone.
-F: decrease the pitch by 1 semitone.
+J: increase the pitch by 5.
+F: decrease the pitch by 5.
 
 T: reset the pitch to its default.
 H: announce the current pitch.

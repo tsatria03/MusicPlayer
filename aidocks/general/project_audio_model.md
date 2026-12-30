@@ -1,6 +1,6 @@
 ---
 name: project_audio_model
-description: The three sound_pools (musicpool, feedbackpool, spool), the mixer-per-pool DSP effects (set_fx via globals/effects.nvgt), the volume/pan/pitch value ranges and the semitone pitch math, and the fade-on-exit
+description: The three sound_pools (musicpool, feedbackpool, spool), the mixer-per-pool DSP effects (set_fx via globals/effects.nvgt), the volume/pan/pitch value ranges (all plain linear values since 3.0, the pitch semitone model removed), and the fade-on-exit
 metadata:
   type: project
 ---
@@ -20,11 +20,11 @@ One DSP effect at a time runs on both the musicpool and feedbackpool mixers, dri
 
 ## Value ranges and math (controls.nvgt)
 
-- Volume `musicvolume`: 0 (loudest) down to -50 decibels. 1 per scroll (E/Q), 5 per step (W/S). Reset (L) returns to 0.
-- Pan `musicpan`: -50 to 50 balance. 1 per scroll (A/D), 5 per step (Z/C). Reset (P) returns to 0.
-- Pitch `musicpitch`: a percentage internally, clamped 25 to 400, but adjusted and spoken in semitones. Scroll (I/K) moves 0.1 semitone, step (J/F) moves 1 semitone, via `musicpitch * pow(2.0, n/12.0)`. Spoken value is `12 * log2(musicpitch/100)`. Reset (T) returns to 100 (0 semitones).
+- Volume `musicvolume`: 0 (loudest) down to -100 decibels. 1 per scroll (E/Q), 5 per step (W/S), both clamped so a step can't overshoot. Reset (L) returns to 0.
+- Pan `musicpan`: -100 to 100 balance. 1 per scroll (A/D), 5 per step (Z/C), clamped. Reset (P) returns to 0.
+- Pitch `musicpitch`: a percentage, clamped 5 to 1000, adjusted and spoken as a plain number (the semitone model was removed in 3.0). Scroll (I/K) moves 1, step (J/F) moves 5, both clamped. Reset (T) returns to 100. Still stored as a double, so session.plr and update_sound_start_values are unchanged.
 - `adjusttimer` plus `adjusttime` throttles the held scroll adjustments (default 250 ms; smaller is faster). Steps (W/S/J/F/Z/C) ignore the throttle. The speed is set by the Up/Down keys and the General "Adjustment timer speed" list (50-500 ms in 50 ms steps), two-way synced and persisted. (Renamed 2026-12-28 from effectstimer/effectstime. The on/off toggle, its U key and the `timeadjust` flag were all removed 2026-12-28; the timer is simply always on at the chosen speed, and the throttle reads `adjusttime` unconditionally.)
-- `spokenvolume`/`spokenpan`/`spokenpitch` (each default 0, the Speech category Announcements toggles since 3.0) decide per parameter whether a scroll/step on that parameter speaks the new number (volume with "decibels", pitch with "semitones", pan bare); the V/N/H keys always speak a labelled description of the current value and no longer gate on these. (The old single `spokenvalues` was removed in 3.0 and split three ways.)
+- `spokenvolume`/`spokenpan`/`spokenpitch` (each default 0, the Speech category Announcements toggles since 3.0) decide per parameter whether a scroll/step on that parameter speaks the new number (volume with "decibels", pan and pitch as the bare number); the V/N/H keys always speak the current value and, since 3.0, also just the raw number (volume with "decibels", pan and pitch bare) with no descriptive word. (The old single `spokenvalues` was removed in 3.0 and split three ways.)
 
 ## Fade on exit
 
