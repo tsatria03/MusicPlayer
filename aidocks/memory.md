@@ -40,6 +40,8 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Record means memory only](general/feedback_record_means_memory.md) — "record it" = write aidocks memory only; don't also touch docks/version or start the next step until the dev commits (dev, 2026-12-29)
 - [Plan and section commit cadence](general/feedback_plan_commit_cadence.md) — let the dev commit a written plan before section 1, and commit each section before the next starts (dev, 2026-12-29)
 - [Don't name others' apps](general/feedback_dont_name_others_apps.md) — in committed files, refer to apps the dev did not make generically ("an external reference player"); the dev's own projects can be named (dev, 2026-12-29)
+- [Dock line length](general/feedback_dock_line_length_1024.md) — keep every line in mpl/docks/ at or under 1024 characters; a screen reader splits longer lines mid-thought (dev cross-project convention, adopted 2026-12-30)
+- [CLAUDE.md length](general/feedback_claudemd_length.md) — keep CLAUDE.md a lean dispatcher under 10,000 characters; detail moves to aidocks memory, closed-version summaries to project_version_history (dev cross-project convention, adopted 2026-12-30)
 
 ## Plans
 - [Artist support](plans/project_artist_support_plan.md) — COMPLETE (2026-12-26, shipped in 2.7): grouped the library under artists (artist/album/track), the arrow ladder, G/R/O shuffle, Slash/Semicolon/Apostrophe readouts; live key map in [[project_controls]]
