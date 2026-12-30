@@ -327,15 +327,15 @@ speak(nowlead + ": " + strip_extension(tracktype) + ", " + albumtype + ", " + ar
 }
 if(key_repeating(KEY_G))
 {
-act_shuffle_track();
+act_shuffle_album();
 }
 if(key_repeating(KEY_R) and !alt_is_down())
 {
-act_shuffle_album();
+act_shuffle_artist();
 }
 if(key_repeating(KEY_O))
 {
-act_shuffle_artist();
+act_shuffle_library();
 }
 if(key_repeating(KEY_SPACE))
 {

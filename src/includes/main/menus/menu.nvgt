@@ -79,9 +79,9 @@ f.add_tree_item(tree, n_abloop, "clear AB loop", "abloop_clear");
 f.add_tree_item(tree, -1, "reload session", "reload_session"); // manual session reload then save, top-level leaves after the A B loop node
 f.add_tree_item(tree, -1, "save session", "save_session");
 int n_shuffle = f.add_tree_item(tree, -1, "shuffle");
-f.add_tree_item(tree, n_shuffle, "artist", "shuffle_artist");
 f.add_tree_item(tree, n_shuffle, "album", "shuffle_album");
-f.add_tree_item(tree, n_shuffle, "track", "shuffle_track");
+f.add_tree_item(tree, n_shuffle, "artist", "shuffle_artist");
+f.add_tree_item(tree, n_shuffle, "library", "shuffle_library");
 f.assign_to_tab(tree, tabs, 2);
 // Controls tab: volume, pitch (in percent) and pan sliders, two-way bound to the live values in the loop, then reset buttons.
 int volslider = f.create_slider("Volume", musicvolume, -100, 0, "decibels", 1, true); // typable spin box (3.0): type a value and Enter, whole decibels
@@ -288,9 +288,9 @@ else if(id == "prev_track") act_prev_track();
 else if(id == "next_artist") act_next_artist();
 else if(id == "next_album") act_next_album();
 else if(id == "next_track") act_next_track();
-else if(id == "shuffle_artist") act_shuffle_artist();
 else if(id == "shuffle_album") act_shuffle_album();
-else if(id == "shuffle_track") act_shuffle_track();
+else if(id == "shuffle_artist") act_shuffle_artist();
+else if(id == "shuffle_library") act_shuffle_library();
 else if(id == "play_pause") act_play_pause();
 else if(id == "restart") act_restart();
 else if(id == "seek_back") act_seek_back();
