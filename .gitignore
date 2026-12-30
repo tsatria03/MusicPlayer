@@ -3,6 +3,8 @@ New File*.txt
 
 lib/
 releases/
+user/
+
 mpl/sounds/app/music/
 
 # User state written at runtime (saved preferences and session state), not shipped assets
