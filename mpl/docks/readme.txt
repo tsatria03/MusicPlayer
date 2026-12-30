@@ -92,7 +92,7 @@ Seek amount: how far the Alt plus left and right arrows, and the rewind and fast
 
 Enable playback sounds. Turns the blips for pausing, resuming, seeking, skipping and shuffling on or off, the same as the X key.
 
-Start on a random track. When off, the app opens on the last track you played, as it always has. When on, each launch instead picks a random artist, then a random album, then a random track from it; your saved volume, pan, pitch and effect still come back. This affects only what plays at launch, so reloading your session with Control plus L still returns to your saved track. Off by default.
+Play a random track on startup. This decides only which track the app opens on when you launch it, not what happens while you are playing or when a track finishes. When off, it opens on the last track you played, as it always has. When on, it instead opens on a random one: a random artist, then a random album, then a random track from it, while your saved volume, pan, pitch and effect still come back. Reloading your session with Control plus L still returns to your saved track. Off by default.
 
 Speech
 

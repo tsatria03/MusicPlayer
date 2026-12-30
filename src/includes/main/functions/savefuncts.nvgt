@@ -71,7 +71,8 @@ if(st.d.exists("spokenartist")) spokenartist = st.read_int("spokenartist"); // S
 if(st.d.exists("spokenalbum")) spokenalbum = st.read_int("spokenalbum");
 if(st.d.exists("spokentrack")) spokentrack = st.read_int("spokentrack");
 if(st.d.exists("startuptab")) startuptab = st.read_string("startuptab"); // General (3.0): which tab the app opens on, by name
-if(st.d.exists("startrandom")) startrandom = st.read_int("startrandom"); // Playback (3.0): start on a random track vs the last played one
+if(st.d.exists("startrandom")) startrandom = st.read_int("startrandom"); // Playback (3.0): play a random track on startup vs resume the last played one
+if(st.d.exists("trackend")) trackend = st.read_int("trackend"); // Playback (track-end plan): what happens when a track ends
 }
 void writepreffs()
 {
@@ -103,6 +104,7 @@ st.add("spokenalbum", spokenalbum);
 st.add("spokentrack", spokentrack);
 st.add("startuptab", startuptab); // General (3.0)
 st.add("startrandom", startrandom); // Playback (3.0)
+st.add("trackend", trackend); // Playback (track-end plan)
 st.save();
 }
 

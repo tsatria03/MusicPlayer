@@ -4,7 +4,7 @@
 
 ##These are the things that are already finished from earlier versions of the app.
 
-**Finished. Add a setting to start on a random track instead of the last one you played.
+**Finished. Add a setting to start on a random track, instead of your last played one, when you launch the app.
 **Finished. Add settings to speak the value aloud as you change the volume, pan or pitch with the keys, in the Speech category under Announcements.
 **Finished. Add the ability to remember, between sessions, the artist, album and track you were playing, your volume, pan and pitch, and the effect you were using and its settings.
 **Finished. Add a setting to choose how the music fades when you quit, either a volume fade or a pitch wind down.

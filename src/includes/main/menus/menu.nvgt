@@ -17,7 +17,7 @@ void show_player()
 {
 readpreffs(); // load saved preferences before the form reflects them
 readdata(); // load the saved session state from session.plr before playback starts; after launch it saves only on demand (Control+S or the "save session" leaf) and reloads on Control+L (or the "reload" leaf)
-if(startrandom==1) { artisttype=""; albumtype=""; tracktype=""; } // Playback preference (3.0): start on a random track clears the saved selection so start_playback picks a random artist, album and track; the Control+L reload path does not clear, so reloading still returns to your saved track
+if(startrandom==1) { artisttype=""; albumtype=""; tracktype=""; } // Playback preference (3.0): play a random track on startup clears the saved selection so start_playback picks a random artist, album and track; the Control+L reload path does not clear, so reloading still returns to your saved track
 start_playback();
 f.create_window("music player, version "+version);
 int tabs = f.create_tab_panel("Category");
@@ -187,10 +187,25 @@ int seekidx = 1; // default 5 seconds; corrected to the current SEEK_AMOUNT (rea
 for(uint sv=0; sv<seekvals.length(); sv++) { if(seekvals[sv]==int(SEEK_AMOUNT)) { seekidx = sv; break; } }
 prefs.set_list_position(seeklist, seekidx, false);
 prefs.assign_to_tree_node(seeklist, sectree, playbacknode);
+// Playback (track-end plan): the "When a track ends" list chooses what plays when a track finishes (trackend 0-10 in list order, default 0 Repeat the track). A list, so it follows the Seek amount list and precedes the checkboxes; Alt+H. One-way mirror into trackend (no key sets it), reload resync, persisted. Section 1 adds only the control; the playback mechanism is Section 2.
+int trackendlist = prefs.create_list("W&hen a track ends");
+prefs.add_list_item(trackendlist, "Repeat the track");
+prefs.add_list_item(trackendlist, "Repeat the album");
+prefs.add_list_item(trackendlist, "Repeat the artist");
+prefs.add_list_item(trackendlist, "Repeat the library");
+prefs.add_list_item(trackendlist, "Shuffle the album");
+prefs.add_list_item(trackendlist, "Shuffle the artist");
+prefs.add_list_item(trackendlist, "Shuffle the library");
+prefs.add_list_item(trackendlist, "Stop after the track");
+prefs.add_list_item(trackendlist, "Stop after the album");
+prefs.add_list_item(trackendlist, "Stop after the artist");
+prefs.add_list_item(trackendlist, "Stop after the library");
+prefs.set_list_position(trackendlist, trackend, false);
+prefs.assign_to_tree_node(trackendlist, sectree, playbacknode);
 // Enable playback sounds (3.0 feedback reorg): the playback-sound toggle moved out of the old Feedback category into Playback, after the seek list (checkboxes after lists). Governs the whole playback group, pause/resume/seek/skip plus the now-merged shuffle sound, two-way synced with the X key (representative pausefeedback). Persisted via the existing flags.
 int playbackcheck = prefs.create_checkbox("Enable playback sounds", pausefeedback==1);
 prefs.assign_to_tree_node(playbackcheck, sectree, playbacknode);
-int startrandomcheck = prefs.create_checkbox("Start on a random track", startrandom==1);
+int startrandomcheck = prefs.create_checkbox("Play a random track on startup", startrandom==1);
 prefs.assign_to_tree_node(startrandomcheck, sectree, playbacknode);
 // Speech category (3.0): a parent node with two children, General (the voice buttons) and Announcements (speak the value while adjusting volume/pan/pitch, spokenvolume/spokenpan/spokenpitch). Placed before Window for the order General, Audio, Playback, Speech, Window.
 int speechnode = prefs.add_tree_item(sectree, -1, "Speech");
@@ -332,6 +347,7 @@ prefs.set_checkbox_mark(pausecheck, pausemusicunfocused==1);
 for(uint pv=0; pv<speedvals.length(); pv++) { if(speedvals[pv]==adjusttime) { prefs.set_list_position(speedlist, pv, false); last_speedpos = pv; break; } } last_speed = adjusttime;
 for(uint sv=0; sv<seekvals.length(); sv++) { if(seekvals[sv]==int(SEEK_AMOUNT)) { prefs.set_list_position(seeklist, sv, false); last_seekpos = sv; break; } } last_seek = SEEK_AMOUNT;
 int stidx = tabnames.find(startuptab); if(stidx >= 0) prefs.set_list_position(startuptablist, stidx, false);
+prefs.set_list_position(trackendlist, trackend, false);
 // Output device: readpreffs only re-points it when the saved name is non-empty, so a saved "default" (empty name) would leave a live device in place. Recompute here from the saved name, falling back to the first device (1) when it is empty or missing, and set both the engine and the list so a reload can revert off a live device.
 int devidx = 1;
 if(outputdevice != "") { int found = devices.find(outputdevice); if(found > 0) devidx = found; }
@@ -511,6 +527,9 @@ else if(adjusttime != last_speed) { last_speed = adjusttime; for(uint pv=0; pv<s
 // Startup tab list, one-way mirror into startuptab (no key sets it); only read at the next launch. Stored by name.
 int stpos = prefs.get_list_position(startuptablist);
 if(stpos >= 0 and stpos < int(tabnames.length())) startuptab = tabnames[stpos];
+// Playback "When a track ends" list, one-way mirror into trackend (the list index); Section 1 stores/syncs only, Section 2 acts on it.
+int tepos = prefs.get_list_position(trackendlist);
+if(tepos >= 0) trackend = tepos;
 // Audio: switch the output device when the list selection changes; follow the master volume slider (but don't fight an active unfocus-mute).
 int dp = prefs.get_list_position(devlist);
 if(dp >= 0 and (dp+1) != sound_output_device)
