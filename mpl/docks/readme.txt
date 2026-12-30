@@ -11,7 +11,7 @@ Many of those controls also have an alt shortcut, so you can jump straight to on
 Controls tab: Reset volume is alt V, Reset pitch is alt I, Reset pan is alt A.
 Effects tab: the effect type list is alt E, the preset list is alt P, Delete preset is alt D, Rename preset is alt N, Save preset is alt T.
 
-Preferences tab: Output device is alt O, Startup tab is alt U, Adjustment timer speed is alt J, Seek amount is alt K, Master volume is alt M, Configure voice is alt C, Preview voice is alt W, Reload settings is alt L, Save settings is alt S.
+Preferences tab: Output device is alt O, Startup tab is alt U, Adjustment timer speed is alt J, Seek amount is alt K, When a track ends is alt H, Master volume is alt M, Configure voice is alt C, Preview voice is alt W, Reload settings is alt L, Save settings is alt S.
 
 The Player tab is special. It is a keyboard area that captures all of the live playback keys listed later in this file, so while you are on that tab the arrow keys and letters control the music rather than the form, exactly like the older versions of the app. To reach the other tabs, use the left and right arrows.
 
@@ -37,7 +37,7 @@ fast forward, to seek forward in the track.
 
 an A B loop section, with set A loop, set B loop, lengthen loop, shorten loop and clear AB loop, for the loop feature covered under "A-to-B loop" in the keyboard commands below.
 reload session and save session, to return to or store your saved session, covered under "Saving your session" in the keyboard commands below.
-shuffle, which opens into artist, album and track, to jump to a random one.
+shuffle, which opens into album, artist and library, to play a random track from that scope.
 
 Controls tab
 
@@ -93,6 +93,8 @@ Seek amount: how far the Alt plus left and right arrows, and the rewind and fast
 Enable playback sounds. Turns the blips for pausing, resuming, seeking, skipping and shuffling on or off, the same as the X key.
 
 Play a random track on startup. This decides only which track the app opens on when you launch it, not what happens while you are playing or when a track finishes. When off, it opens on the last track you played, as it always has. When on, it instead opens on a random one: a random artist, then a random album, then a random track from it, while your saved volume, pan, pitch and effect still come back. Reloading your session with Control plus L still returns to your saved track. Off by default.
+
+When a track ends. Chooses what happens when the current track finishes, eleven choices in three families. Repeat: Repeat the track loops the current track, while Repeat the album, Repeat the artist and Repeat the library play in order through that scope and then wrap back to its start. Shuffle: Shuffle the album, Shuffle the artist and Shuffle the library play a random track from that scope each time, without end. Stop: Stop after the track, Stop after the album, Stop after the artist and Stop after the library play in order through that scope and then stop, saying track, album, artist or library finished. The default is Repeat the track, the way the app has always played. After it has stopped, press Space to replay that track, or an arrow or a shuffle key to move to another one. While paused, an arrow or a shuffle key changes the track but leaves it paused until you press Space.
 
 Speech
 
@@ -172,13 +174,13 @@ Control plus right arrow: go to the next track in the current album.
 
 Shuffle:
 
-O: shuffle to a random artist.
-R: shuffle to a random album within the current artist.
+O: play a random track from anywhere in your whole library.
+R: play a random track from anywhere in the current artist.
 G: shuffle to a random track in the current album.
 
 Playback and seeking:
 
-Space: pause or resume the music.
+Space: pause or resume the music, or restart the current track if it has stopped.
 Alt plus R: restart the current track from the beginning.
 Shift plus a number key, 1 through 9: set how far the seek keys jump. In order the amounts are 1, 5, 10, 15, 20, 30, 45, 60 and 90 seconds, so Shift plus 1 is 1 second and Shift plus 9 is 90 seconds. The app speaks the new amount, and it starts at 5 seconds. This affects the Alt plus left and right arrows and the rewind and fast forward items in the shortcuts list on the Actions tab.
 
@@ -211,7 +213,7 @@ Shift plus L: reload your Preferences settings, the same as the Reload settings 
 
 Announcing the current selection:
 
-Enter: announce everything at once, spoken as "Now playing:" or "Paused:" then the track, the album and the artist.
+Enter: announce everything at once, spoken as "Now playing:", "Paused:", or "Stopped:" then the track, the album and the artist.
 
 Slash: announce the current artist, spoken as "Music artist," then the name.
 Apostrophe: announce the current album, spoken as "Music album," then the name.
