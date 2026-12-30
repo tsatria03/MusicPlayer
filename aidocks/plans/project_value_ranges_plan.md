@@ -22,7 +22,7 @@ Files in play: globals/controls.nvgt (the scroll/step/reset and the spoken adjus
 - menu.nvgt: the Volume slider minimum -50 to -100.
 - music.nvgt: the V readout drops the loud/quiet label ladder and speaks "Music volume, " + musicvolume + " decibels".
 
-## Section 2 - Pan
+## Section 2 - Pan (DONE and passed, dev confirmed 2026-12-29)
 - controls.nvgt: change the four -50 and 50 limits (pan scroll and step, both directions) to -100 and 100; clamp the +/-5 pan steps the same way as volume.
 - menu.nvgt: the Pan slider min and max -50/50 to -100/100.
 - music.nvgt: the N readout drops the center/left/right words and speaks "Music pan, " + musicpan.

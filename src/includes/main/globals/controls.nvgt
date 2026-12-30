@@ -174,7 +174,7 @@ musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
 }
 void pan_scroll_down()
 {
-if(musicpan!=-50 and adjusttimer.elapsed>=adjusttime)
+if(musicpan!=-100 and adjusttimer.elapsed>=adjusttime)
 {
 if(spokenpan==1)
 {
@@ -197,7 +197,7 @@ adjusttimer.restart();
 }
 void pan_scroll_up()
 {
-if(musicpan!=50 and adjusttimer.elapsed>=adjusttime)
+if(musicpan!=100 and adjusttimer.elapsed>=adjusttime)
 {
 if(spokenpan==1)
 {
@@ -220,44 +220,26 @@ adjusttimer.restart();
 }
 void pan_step_down()
 {
-if(musicpan!=-50)
-{
-if(spokenpan==1)
-{
-if(pansound==1) switchslot=feedbackpool.play_stationary("sounds/main/misc/audio/pan.ogg",false);
-speak(musicpan-5);
-musicpan-=5;
-feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
-musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
-}
-else if(spokenpan==0)
+double target = clamp(musicpan-5, -100.0, 100.0);
+if(target!=musicpan)
 {
 if(pansound==1) switchslot=feedbackpool.play_stationary("sounds/main/misc/audio/pan.ogg",false);
-musicpan-=5;
+musicpan=target;
+if(spokenpan==1) speak(musicpan);
 feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
-}
 }
 }
 void pan_step_up()
 {
-if(musicpan!=50)
-{
-if(spokenpan==1)
-{
-if(pansound==1) switchslot=feedbackpool.play_stationary("sounds/main/misc/audio/pan.ogg",false);
-speak(musicpan+5);
-musicpan+=5;
-feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
-musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
-}
-else if(spokenpan==0)
+double target = clamp(musicpan+5, -100.0, 100.0);
+if(target!=musicpan)
 {
 if(pansound==1) switchslot=feedbackpool.play_stationary("sounds/main/misc/audio/pan.ogg",false);
-musicpan+=5;
+musicpan=target;
+if(spokenpan==1) speak(musicpan);
 feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
-}
 }
 }
 void reset_volume()
