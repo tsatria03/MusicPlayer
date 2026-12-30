@@ -70,106 +70,52 @@ musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
 }
 void pitch_scroll_down()
 {
-if(abs(musicpitch - 25.0) > 0.005 and adjusttimer.elapsed>=adjusttime)
-{
-if(spokenpitch==1)
+double target=clamp(musicpitch-1, 5.0, 1000.0);
+if(target!=musicpitch and adjusttimer.elapsed>=adjusttime)
 {
 if(pitchsound==1) switchslot=feedbackpool.play_stationary("sounds/main/misc/audio/pitch.ogg",false);
-double targetPitch = musicpitch * pow(2.0, -0.1 / 12.0);
-musicpitch = clamp(targetPitch, 25.0, 400.0);
-double semitones = 12 * (log(musicpitch / 100.0) / log(2.0));
-if (abs(semitones) < 0.005) semitones = 0.0;
-speak(round(semitones, 2) + " semitones");
+musicpitch=target;
+if(spokenpitch==1) speak(musicpitch);
 feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
 adjusttimer.restart();
-}
-else if(spokenpitch==0)
-{
-if(pitchsound==1) switchslot=feedbackpool.play_stationary("sounds/main/misc/audio/pitch.ogg",false);
-double targetPitch = musicpitch * pow(2.0, -0.1 / 12.0);
-musicpitch = clamp(targetPitch, 25.0, 400.0);
-feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
-musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
-adjusttimer.restart();
-}
 }
 }
 void pitch_scroll_up()
 {
-if(abs(musicpitch - 400.0) > 0.005 and adjusttimer.elapsed>=adjusttime)
-{
-if(spokenpitch==1)
+double target=clamp(musicpitch+1, 5.0, 1000.0);
+if(target!=musicpitch and adjusttimer.elapsed>=adjusttime)
 {
 if(pitchsound==1) switchslot=feedbackpool.play_stationary("sounds/main/misc/audio/pitch.ogg",false);
-double targetPitch = musicpitch * pow(2.0, 0.1 / 12.0);
-musicpitch = clamp(targetPitch, 25.0, 400.0);
-double semitones = 12 * (log(musicpitch / 100.0) / log(2.0));
-if (abs(semitones) < 0.005) semitones = 0.0;
-speak(round(semitones, 2) + " semitones");
+musicpitch=target;
+if(spokenpitch==1) speak(musicpitch);
 feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
 adjusttimer.restart();
-}
-else if(spokenpitch==0)
-{
-if(pitchsound==1) switchslot=feedbackpool.play_stationary("sounds/main/misc/audio/pitch.ogg",false);
-double targetPitch = musicpitch * pow(2.0, 0.1 / 12.0);
-musicpitch = clamp(targetPitch, 25.0, 400.0);
-feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
-musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
-adjusttimer.restart();
-}
 }
 }
 void pitch_step_down()
 {
-if(abs(musicpitch - 25.0) > 0.005)
-{
-if(spokenpitch==1)
-{
-if(pitchsound==1) switchslot=feedbackpool.play_stationary("sounds/main/misc/audio/pitch.ogg",false);
-double targetPitch = musicpitch * pow(2.0, -1.0 / 12.0);
-musicpitch = clamp(targetPitch, 25.0, 400.0);
-double semitones = 12 * (log(musicpitch / 100.0) / log(2.0));
-if (abs(semitones) < 0.005) semitones = 0.0;
-speak(round(semitones, 2) + " semitones");
-feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
-musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
-}
-else if(spokenpitch==0)
+double target=clamp(musicpitch-5, 5.0, 1000.0);
+if(target!=musicpitch)
 {
 if(pitchsound==1) switchslot=feedbackpool.play_stationary("sounds/main/misc/audio/pitch.ogg",false);
-double targetPitch = musicpitch * pow(2.0, -1.0 / 12.0);
-musicpitch = clamp(targetPitch, 25.0, 400.0);
+musicpitch=target;
+if(spokenpitch==1) speak(musicpitch);
 feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
-}
 }
 }
 void pitch_step_up()
 {
-if(abs(musicpitch - 400.0) > 0.005)
-{
-if(spokenpitch==1)
-{
-if(pitchsound==1) switchslot=feedbackpool.play_stationary("sounds/main/misc/audio/pitch.ogg",false);
-double targetPitch = musicpitch * pow(2.0, 1.0 / 12.0);
-musicpitch = clamp(targetPitch, 25.0, 400.0);
-double semitones = 12 * (log(musicpitch / 100.0) / log(2.0));
-if (abs(semitones) < 0.005) semitones = 0.0;
-speak(round(semitones, 2) + " semitones");
-feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
-musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
-}
-else if(spokenpitch==0)
+double target=clamp(musicpitch+5, 5.0, 1000.0);
+if(target!=musicpitch)
 {
 if(pitchsound==1) switchslot=feedbackpool.play_stationary("sounds/main/misc/audio/pitch.ogg",false);
-double targetPitch = musicpitch * pow(2.0, 1.0 / 12.0);
-musicpitch = clamp(targetPitch, 25.0, 400.0);
+musicpitch=target;
+if(spokenpitch==1) speak(musicpitch);
 feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
-}
 }
 }
 void pan_scroll_down()

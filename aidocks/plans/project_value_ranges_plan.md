@@ -12,7 +12,7 @@ Goal and decisions, all settled with the dev 2026-12-29:
 - Pan range -100 to 100 (was -50 to 50). Default stays 0.
 - Pitch range 5 to 1000 percent (was 25 to 400), and pitch stops being a semitone value: the 12*log2 conversion goes away entirely. Pitch is a raw percent everywhere, reset 100. The Pitch spin box shows whole-number percent (step 1, no decimals, no minus since the min is above 0). The I and K keys adjust by 1 percent, F and J by 5 percent (were 0.1 and 1 semitone), so the value walks 100, 105, 110 and so on.
 - Master volume is ALREADY -100 to 0 (dec.nvgt line 15 and its Audio slider in menu.nvgt), so it is NOT touched.
-- All three on-demand readouts drop their descriptive word labels and speak the raw value: V = "Music volume, X decibels"; N = "Music pan, X" (no center/left/right words, the minus sign is the only left cue); H = "Music pitch, X percent" (no semitones, no high/low words).
+- All three on-demand readouts drop their descriptive word labels and speak the raw value: V = "Music volume, X decibels"; N = "Music pan, X" (no center/left/right words, the minus sign is the only left cue); H = "Music pitch, X" (just the number: no semitones, no high/low words, and no "percent" unit either; the dev decided pitch reads bare like pan).
 - The +/-5 keyboard step keys get a proper clamp so they can no longer overshoot the limits (today's "not equal to the limit" guards can overshoot when starting from a non-multiple; the wider ranges make that overshoot land further out).
 
 Files in play: globals/controls.nvgt (the scroll/step/reset and the spoken adjustment values), globals/music.nvgt (the V/N/H on-demand readouts), menus/menu.nvgt (the three Controls sliders and the pitch two-way binding). dec.nvgt needs no change: the defaults and the master-volume range are already right. Docks: changelog.txt, readme.txt. Memory: [[project_audio_model]], [[project_controls]], [[project_feature_map]].
@@ -27,10 +27,10 @@ Files in play: globals/controls.nvgt (the scroll/step/reset and the spoken adjus
 - menu.nvgt: the Pan slider min and max -50/50 to -100/100.
 - music.nvgt: the N readout drops the center/left/right words and speaks "Music pan, " + musicpan.
 
-## Section 3 - Pitch
-- controls.nvgt: replace the geometric semitone math in pitch_scroll_down/up and pitch_step_down/up with linear percent moves, scroll +/-1 and step +/-5, each clamped to 5..1000; when spokenpitch is on the spoken value becomes "X percent" instead of semitones; reset_pitch stays at 100.
-- menu.nvgt: the Pitch slider becomes a raw percent spin box, create_slider("Pitch", musicpitch, 5, 1000, "percent", 1, true) instead of the semitone -24..24 step 0.1; the two-way binding becomes musicpitch = clamp(get_slider(pitchslider), 5, 1000) and else set_slider(pitchslider, musicpitch), dropping the 12*log2 conversion on both sides.
-- music.nvgt: the H readout drops the high/low label ladder and the semitone conversion, speaking "Music pitch, " + musicpitch + " percent".
+## Section 3 - Pitch (DONE and passed, dev confirmed 2026-12-29)
+- controls.nvgt: replace the geometric semitone math in pitch_scroll_down/up and pitch_step_down/up with linear percent moves, scroll +/-1 and step +/-5, each clamped to 5..1000; when spokenpitch is on the spoken value becomes just the number (no "percent" unit) instead of semitones; reset_pitch stays at 100.
+- menu.nvgt: the Pitch slider becomes a raw percent spin box, create_slider("Pitch", musicpitch, 5, 1000, "", 1, true) (unit dropped so the spin box reads just the number) instead of the semitone -24..24 step 0.1; the two-way binding becomes musicpitch = clamp(get_slider(pitchslider), 5, 1000) and else set_slider(pitchslider, musicpitch), dropping the 12*log2 conversion on both sides.
+- music.nvgt: the H readout drops the high/low label ladder and the semitone conversion, speaking "Music pitch, " + musicpitch (the bare number).
 
 ## Section 4 - Docks and memory
 - changelog.txt: 3.0 entries for the wider ranges and for the raw readouts plus the percent pitch (likely two entries; confirm the count at build; the block is at 15 of 20).

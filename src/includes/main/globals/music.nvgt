@@ -284,27 +284,7 @@ speak("Music pan, " + musicpan);
 }
 if (key_repeating(KEY_H))
 {
-double semitones = 12 * (log(musicpitch / 100.0) / log(2.0));
-if (abs(semitones) < 0.005) semitones = 0.0;
-double semitoneRounded = round(semitones, 2);
-string label = "normal";
-if (semitoneRounded > 20)
-label = "extremely high";
-else if (semitoneRounded > 12)
-label = "very high";
-else if (semitoneRounded > 4)
-label = "high";
-else if (semitoneRounded > 0)
-label = "slightly high";
-else if (semitoneRounded < -20)
-label = "extremely low";
-else if (semitoneRounded < -12)
-label = "very low";
-else if (semitoneRounded < -4)
-label = "low";
-else if (semitoneRounded < 0)
-label = "slightly low";
-speak("Music pitch, " + semitoneRounded + " semitones: " + label);
+speak("Music pitch, " + musicpitch);
 }
 if(control_is_down() and !alt_is_down() and !shift_is_down() and key_pressed(KEY_L)) reload_requested = true; // Control+L reloads the saved session (done in show_player's loop, where the Effects-tab controls are in scope)
 if(shift_is_down() and !alt_is_down() and !control_is_down() and key_pressed(KEY_L)) reloadsettings_requested = true; // Shift+L reloads the saved settings (done in show_player's loop, where the Preferences controls are in scope)

@@ -7,7 +7,7 @@ whose leaves call the same act_* helpers the keys use, so a leaf and its key beh
 opens selected on the current track. The loop drives the form with monitor(); while the keyboard area is
 focused, handle_player_keys() (globals/music.nvgt) reads today's keys. No cancel button is created, so the
 form does not consume Escape and the app's own exit prompt still works. The Controls tab (Section 3) holds
-volume, pitch (in semitones) and pan sliders with reset buttons, two-way bound to the live values. The
+volume, pitch (in percent) and pan sliders with reset buttons, two-way bound to the live values. The
 Effects tab (Section 4) has an effect-type list, a preset list, six reusable parameter sliders that reconfigure
 per type (configure_effect_sliders/build_fx in effects.nvgt), and delete/rename/save preset buttons; selecting a
 preset loads its values into the sliders, and the per-type preset .mpf files are read and written by the helpers
@@ -82,9 +82,9 @@ f.add_tree_item(tree, n_shuffle, "artist", "shuffle_artist");
 f.add_tree_item(tree, n_shuffle, "album", "shuffle_album");
 f.add_tree_item(tree, n_shuffle, "track", "shuffle_track");
 f.assign_to_tab(tree, tabs, 2);
-// Controls tab: volume, pitch (in semitones) and pan sliders, two-way bound to the live values in the loop, then reset buttons.
+// Controls tab: volume, pitch (in percent) and pan sliders, two-way bound to the live values in the loop, then reset buttons.
 int volslider = f.create_slider("Volume", musicvolume, -100, 0, "decibels", 1, true); // typable spin box (3.0): type a value and Enter, whole decibels
-int pitchslider = f.create_slider("Pitch", round(12.0*(log(musicpitch/100.0)/log(2.0)), 1), -24, 24, "semitones", 0.1, true); // typable, 0.1 step so decimals are accepted, matching the 0.1-semitone I/K keys
+int pitchslider = f.create_slider("Pitch", musicpitch, 5, 1000, "", 1, true); // typable percent spin box (3.0 range change): whole numbers 5-1000, matching the I/K +/-1 and F/J +/-5 keys
 int panslider = f.create_slider("Pan", musicpan, -100, 100, "", 1, true); // typable, whole pan units
 f.assign_to_tab(volslider, tabs, 3);
 f.assign_to_tab(pitchslider, tabs, 3);
@@ -345,10 +345,10 @@ musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch
 else f.set_slider(volslider, musicvolume);
 if(f.get_current_focus() == pitchslider)
 {
-musicpitch = clamp(100.0 * pow(2.0, f.get_slider(pitchslider)/12.0), 25.0, 400.0);
+musicpitch = clamp(f.get_slider(pitchslider), 5.0, 1000.0);
 musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch);
 }
-else f.set_slider(pitchslider, round(12.0*(log(musicpitch/100.0)/log(2.0)), 1)); // one decimal, so the spin box shows tenths of a semitone
+else f.set_slider(pitchslider, musicpitch);
 if(f.get_current_focus() == panslider)
 {
 musicpan = f.get_slider(panslider);
