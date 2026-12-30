@@ -133,7 +133,7 @@ void shuffle_current(int direction)
 clear_abloop_silent();
 musicpool.destroy_sound(musicslot);
 tracktype = get_new_track(tracktype, direction);
-musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/" + tracktype, true);
+musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/" + tracktype, loop_current_track());
 musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch);
 }
 void change_album(int direction)
@@ -147,7 +147,7 @@ if (tracks.length() > 0)
 tracktype = strip_directory(tracks[0]);
 }
 musicpool.destroy_sound(musicslot);
-musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/" + tracktype, true);
+musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/" + tracktype, loop_current_track());
 musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch);
 }
 void change_artist(int direction)
@@ -165,7 +165,7 @@ if (tracks.length() > 0)
 tracktype = strip_directory(tracks[0]);
 }
 musicpool.destroy_sound(musicslot);
-musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/" + tracktype, true);
+musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/" + tracktype, loop_current_track());
 musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch);
 }
 
@@ -278,9 +278,86 @@ artisttype = artist;
 albumtype = album;
 tracktype = track;
 musicpool.destroy_sound(musicslot);
-musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/" + tracktype, true);
+musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/" + tracktype, loop_current_track());
 musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch);
 }
+
+/* Track-end plan (2a): a track loops in the engine (gaplessly) only in Repeat-the-track mode; every other mode
+plays non-looping so it reaches its end and handle_track_end can act. Used by all five play points. */
+bool loop_current_track()
+{
+return trackend==0;
+}
+/* Track-end plan (2a): move the selection to the next track in playback order within the scope (1 album, 2 artist,
+3 library): the next track in the album, then (artist/library) the next album's first track, then (library) the next
+artist's first album and first track. Returns true if it advanced, false at the scope boundary with the selection
+unchanged. Shared by the Repeat family (wrap at the boundary) and later the Stop family. */
+bool advance_in_order(int scope)
+{
+string[] tracks = find_files("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/music*");
+tracks.sort(natural_number_sort);
+int tidx = -1;
+for(uint i=0; i<tracks.length(); i++) { if(strip_directory(tracks[i])==tracktype) { tidx=i; break; } }
+if(tidx >= 0 and tidx < int(tracks.length())-1) { tracktype = strip_directory(tracks[tidx+1]); return true; }
+if(scope==1) return false;
+string[] albums = find_directories("sounds/app/music/artists/" + artisttype + "/*");
+albums.sort(natural_number_sort);
+int aidx = albums.find(albumtype);
+if(aidx >= 0 and aidx < int(albums.length())-1)
+{
+albumtype = albums[aidx+1];
+string[] at = find_files("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/music*");
+at.sort(natural_number_sort);
+if(at.length() > 0) tracktype = strip_directory(at[0]);
+return true;
+}
+if(scope==2) return false;
+string[] artists = find_directories("sounds/app/music/artists/*");
+artists.sort(natural_number_sort);
+int ridx = artists.find(artisttype);
+if(ridx >= 0 and ridx < int(artists.length())-1)
+{
+artisttype = artists[ridx+1];
+string[] ra = find_directories("sounds/app/music/artists/" + artisttype + "/*");
+ra.sort(natural_number_sort);
+if(ra.length() > 0) { albumtype = ra[0]; string[] rt = find_files("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/music*"); rt.sort(natural_number_sort); if(rt.length() > 0) tracktype = strip_directory(rt[0]); }
+return true;
+}
+return false;
+}
+/* Track-end plan (2a): set the selection to the first track of the scope, for the Repeat family to loop back after
+advance_in_order reports the boundary. */
+void wrap_to_scope_start(int scope)
+{
+if(scope==3)
+{
+string[] artists = find_directories("sounds/app/music/artists/*");
+artists.sort(natural_number_sort);
+if(artists.length() > 0) artisttype = artists[0];
+}
+if(scope>=2)
+{
+string[] albums = find_directories("sounds/app/music/artists/" + artisttype + "/*");
+albums.sort(natural_number_sort);
+if(albums.length() > 0) albumtype = albums[0];
+}
+string[] tracks = find_files("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/music*");
+tracks.sort(natural_number_sort);
+if(tracks.length() > 0) tracktype = strip_directory(tracks[0]);
+}
+/* Track-end plan: the form loop calls this when a non-looping track has finished (not Repeat-the-track and no A-B
+loop). Dispatches by trackend. 2a fills the Repeat family (1 album, 2 artist, 3 library): advance in order within the
+scope, wrapping to the scope start at the boundary, then play. Shuffle (4-6) and Stop (7-10) come in 2c and 2b. */
+void handle_track_end()
+{
+if(trackend>=1 and trackend<=3)
+{
+int scope = trackend;
+if(!advance_in_order(scope)) wrap_to_scope_start(scope);
+play_track(artisttype, albumtype, tracktype);
+}
+}
+
 
 /* A-to-B loop (globals abloopstart/abloopend/abloopactive in dec.nvgt). The listener marks A (dash) and B
 (equals) as positions in the current track; enforce_abloop seeks from B back to A each pass while the loop is

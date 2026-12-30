@@ -264,6 +264,7 @@ int last_seekpos = seekidx; float last_seek = SEEK_AMOUNT;
 // Adjustment-timer speed shadows: change-detection two-way sync between the General list and adjusttime (which the Up/Down keys also set).
 int last_speedpos = speedidx; int last_speed = adjusttime;
 bool announced_start = false; // announce the starting control once, on the first loop pass, when the window is live
+bool track_was_playing = false; // track-end plan (2a): latch for the play->end transition, so handle_track_end fires once when a non-looping track finishes, not before it starts or while paused
 while(true)
 {
 wait(5);
@@ -273,6 +274,10 @@ int curfocus = f.get_current_focus();
 if(!f.get_slider_type_pending(curfocus) and key_repeating(KEY_ESCAPE)) handle_global_escape(); // escape opens the exit prompt from any tab; skipped while a spin box has a half-typed entry so escape clears that entry first, a second escape then quits
 if(curfocus == kbarea) handle_player_keys();
 enforce_abloop(); // keep the A-to-B loop running every frame, on any tab
+// Track-end plan (2a): when a non-looping track finishes, act on the "When a track ends" mode. Skipped in Repeat-the-track (trackend 0, loops in the engine) and while an A-B loop is active; the latch fires it only on the play->end transition, and items.paused tells a finished track from a paused one.
+bool np = musicpool.sound_is_playing(musicslot);
+if(np) track_was_playing = true;
+else if(track_was_playing and !musicpool.items[musicslot].paused and trackend != 0 and abloopactive == 0) { track_was_playing = false; handle_track_end(); }
 int node = f.get_tree_activated_item(tree);
 if(node >= 0)
 {

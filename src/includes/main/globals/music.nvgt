@@ -15,7 +15,7 @@ string[] tracks = find_files("sounds/app/music/artists/" + artisttype + "/" + al
 if(tracks.length()==0) return;
 tracks.sort(natural_number_sort);
 if(!file_exists("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/" + tracktype)) tracktype = strip_directory(tracks[random(0, tracks.length() - 1)]); // saved track gone: random
-musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/" + tracktype, true);
+musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/" + tracktype, loop_current_track());
 musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch);
 }
 /* The exit prompt, hoisted out of handle_player_keys so escape works on any tab, not only the keyboard
