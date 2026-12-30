@@ -202,7 +202,7 @@ M: announce the adjustment timer's value in milliseconds.
 Locking and exiting:
 
 Y: lock or unlock the keys. While locked, only Y and escape work.
-Escape: open the exit menu, or exit straight away if you have turned off "ask to quit" in Preferences. Escape works even while the keys are locked.
+Escape: open the exit menu, or exit straight away if you have turned off "ask to quit" in Preferences. Escape works from anywhere in the app, on any tab and any control, and even while the keys are locked. The one exception is while you are typing a value into a spin box, where the first escape clears what you typed and a second escape opens the menu.
 
 Effect reference
 

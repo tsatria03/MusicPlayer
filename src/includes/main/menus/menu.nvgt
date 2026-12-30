@@ -251,7 +251,9 @@ while(true)
 wait(5);
 f.monitor();
 if(!announced_start) { announced_start = true; f.focus(startctrl); } // speak the Startup tab's control now that the window is up; a pre-loop announcement is lost to the window-open sequence
-if(f.get_current_focus() == kbarea) handle_player_keys();
+int curfocus = f.get_current_focus();
+if(!f.get_slider_type_pending(curfocus) and key_repeating(KEY_ESCAPE)) handle_global_escape(); // escape opens the exit prompt from any tab; skipped while a spin box has a half-typed entry so escape clears that entry first, a second escape then quits
+if(curfocus == kbarea) handle_player_keys();
 enforce_abloop(); // keep the A-to-B loop running every frame, on any tab
 int node = f.get_tree_activated_item(tree);
 if(node >= 0)

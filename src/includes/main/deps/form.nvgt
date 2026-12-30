@@ -2645,6 +2645,22 @@ class audio_form {
 		}
 		return c_form[control_index].slider_typable;
 	}
+	bool get_slider_type_pending(int control_index) {
+		form_error = 0;
+		if (!active) {
+			form_error = form_error_no_window;
+			return false;
+		}
+		if ((control_index < 0) || (control_index > c_form.length() - 1)) {
+			form_error = form_error_invalid_index;
+			return false;
+		}
+		if (c_form[control_index].type != ct_slider) {
+			form_error = form_error_invalid_control;
+			return false;
+		}
+		return c_form[control_index].slider_typable && c_form[control_index].slider_type_buffer != "";
+	}
 	bool set_slider_text_value(int control_index, double value, const string& in text) {
 		form_error = 0;
 		if (!active) {
@@ -3419,7 +3435,7 @@ class control {
 				/* Spin mode: type an exact value, committed on Enter. Enter/Escape/Backspace act on the pending
 				   buffer; digits (and a leading minus for a negative range, one decimal for a fractional step)
 				   append; an arrow with a pending buffer discards it and falls through to a normal step. */
-				if (key_repeating(KEY_ESCAPE) && slider_type_buffer != "") {
+				if (slider_type_buffer != "" && key_repeating(KEY_ESCAPE)) { // buffer first: an empty buffer leaves Escape unread this frame so it falls through to the host global quit prompt
 					slider_type_buffer = "";
 					speak("cancelled, " + slider_value_string(), true);
 					return;

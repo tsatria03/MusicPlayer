@@ -18,30 +18,12 @@ if(!file_exists("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/"
 musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/" + tracktype, true);
 musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch);
 }
-/* One frame of the live player keys. show_player() calls this each frame while the Player tab's keyboard
-area is focused, so these keys behave exactly as in the pre-forms app. Y and Escape are read first (they work
-while locked); then applock returns early to skip the rest while the keys are locked. */
-void handle_player_keys()
-{
-/* Keyboard lock: Y toggles the lock. Y and Escape are both read above the applock gate below, so while
-locked only those two keys work (unlock and the exit prompt) and every other handler is skipped for the
-frame. The lock needs no per-key wiring and leaves the user's preferences untouched. */
-if(key_repeating(KEY_Y))
-{
-if(applock==0)
-{
-speak("keys locked");
-feedbackpool.play_stationary("sounds/main/misc/control/lock.ogg",false);
-applock=1;
-}
-else
-{
-speak("keys unlocked");
-feedbackpool.play_stationary("sounds/main/misc/control/unlock.ogg",false);
-applock=0;
-}
-}
-if(key_pressed(KEY_ESCAPE))
+/* The exit prompt, hoisted out of handle_player_keys so escape works on any tab, not only the keyboard
+area. The form loop (menus/menu.nvgt) reads key_pressed(KEY_ESCAPE) itself and then calls this, so this
+function does not re-read the key. The loop skips the call while a spin box has a half-typed entry, so there
+the first escape clears the entry and a second escape opens this prompt. It runs regardless of applock, so
+escape quits even while the keys are locked. */
+void handle_global_escape()
 {
 	if(askonquit==0) // the General preference turns the confirmation off: escape quits straight away
 	{
@@ -94,6 +76,31 @@ if(key_pressed(KEY_ESCAPE))
 		}
 		speak("canceled");
 	}
+}
+/* One frame of the live player keys. show_player() calls this each frame while the Player tab's keyboard
+area is focused, so these keys behave exactly as in the pre-forms app. Y is read first (it works while
+locked); then applock returns early to skip the rest while the keys are locked. Escape is handled separately by
+handle_global_escape(), which the form loop calls every frame so the exit prompt works on any tab. */
+void handle_player_keys()
+{
+/* Keyboard lock: Y toggles the lock. Y is read above the applock gate below, so while locked only Y works
+(to unlock) and every other handler here is skipped for the frame. Escape still works while locked too, but
+from handle_global_escape() in the form loop, not here. The lock needs no per-key wiring and leaves the
+user's preferences untouched. */
+if(key_repeating(KEY_Y))
+{
+if(applock==0)
+{
+speak("keys locked");
+feedbackpool.play_stationary("sounds/main/misc/control/lock.ogg",false);
+applock=1;
+}
+else
+{
+speak("keys unlocked");
+feedbackpool.play_stationary("sounds/main/misc/control/unlock.ogg",false);
+applock=0;
+}
 }
 if(applock==1) return;
 /* A-to-B loop (helpers in musicfuncts.nvgt). Plain: dash sets A, equals sets B and starts the loop, backspace
