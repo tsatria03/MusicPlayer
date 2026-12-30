@@ -320,7 +320,9 @@ excludes keyboard areas from its own Enter activation, form.nvgt). Read with key
 the two keys are read with or, so the second is only read when the first did not fire (the read-a-key-once rule). */
 if(key_repeating(KEY_RETURN) or key_repeating(KEY_NUMPAD_ENTER))
 {
-string nowlead = musicpool.sound_is_playing(musicslot) ? "Now playing" : "Paused";
+string nowlead = "Stopped"; // track-end plan (2b): a non-looping track can now be stopped, distinct from paused
+if(musicpool.sound_is_playing(musicslot)) nowlead = "Now playing";
+else if(musicslot >= 0 and musicpool.items[musicslot].paused) nowlead = "Paused";
 speak(nowlead + ": " + strip_extension(tracktype) + ", " + albumtype + ", " + artisttype);
 }
 if(key_repeating(KEY_G))

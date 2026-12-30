@@ -347,14 +347,23 @@ if(tracks.length() > 0) tracktype = strip_directory(tracks[0]);
 }
 /* Track-end plan: the form loop calls this when a non-looping track has finished (not Repeat-the-track and no A-B
 loop). Dispatches by trackend. 2a fills the Repeat family (1 album, 2 artist, 3 library): advance in order within the
-scope, wrapping to the scope start at the boundary, then play. Shuffle (4-6) and Stop (7-10) come in 2c and 2b. */
+scope, wrapping to the scope start at the boundary, then play. The Stop family (7-10, added 2b) advances in order too but stops and announces at the scope boundary. Shuffle (4-6) comes in 2c. */
 void handle_track_end()
 {
-if(trackend>=1 and trackend<=3)
+if(trackend>=1 and trackend<=3) // Repeat the album/artist/library
 {
 int scope = trackend;
 if(!advance_in_order(scope)) wrap_to_scope_start(scope);
 play_track(artisttype, albumtype, tracktype);
+}
+else if(trackend==7) speak("track finished"); // Stop after the track: it already ended, just announce
+else if(trackend>=8 and trackend<=10) // Stop after the album/artist/library
+{
+int scope = trackend-7; // 8->1 album, 9->2 artist, 10->3 library
+if(advance_in_order(scope)) play_track(artisttype, albumtype, tracktype); // another track in the scope: keep playing
+else if(scope==1) speak("album finished"); // reached the scope boundary: stop and announce
+else if(scope==2) speak("artist finished");
+else speak("library finished");
 }
 }
 
