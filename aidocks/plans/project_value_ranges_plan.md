@@ -17,7 +17,7 @@ Goal and decisions, all settled with the dev 2026-12-29:
 
 Files in play: globals/controls.nvgt (the scroll/step/reset and the spoken adjustment values), globals/music.nvgt (the V/N/H on-demand readouts), menus/menu.nvgt (the three Controls sliders and the pitch two-way binding). dec.nvgt needs no change: the defaults and the master-volume range are already right. Docks: changelog.txt, readme.txt. Memory: [[project_audio_model]], [[project_controls]], [[project_feature_map]].
 
-## Section 1 - Volume
+## Section 1 - Volume (DONE and passed, dev confirmed 2026-12-29)
 - controls.nvgt: change the -50 limits (the scroll-down guard and the step-down) to -100; rework volume_step_down and volume_step_up to clamp(musicvolume +/- 5, -100, 0) and act/announce only when the value actually changes, so a 5 dB step can no longer overshoot.
 - menu.nvgt: the Volume slider minimum -50 to -100.
 - music.nvgt: the V readout drops the loud/quiet label ladder and speaks "Music volume, " + musicvolume + " decibels".

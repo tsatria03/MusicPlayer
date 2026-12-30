@@ -83,7 +83,7 @@ f.add_tree_item(tree, n_shuffle, "album", "shuffle_album");
 f.add_tree_item(tree, n_shuffle, "track", "shuffle_track");
 f.assign_to_tab(tree, tabs, 2);
 // Controls tab: volume, pitch (in semitones) and pan sliders, two-way bound to the live values in the loop, then reset buttons.
-int volslider = f.create_slider("Volume", musicvolume, -50, 0, "decibels", 1, true); // typable spin box (3.0): type a value and Enter, whole decibels
+int volslider = f.create_slider("Volume", musicvolume, -100, 0, "decibels", 1, true); // typable spin box (3.0): type a value and Enter, whole decibels
 int pitchslider = f.create_slider("Pitch", round(12.0*(log(musicpitch/100.0)/log(2.0)), 1), -24, 24, "semitones", 0.1, true); // typable, 0.1 step so decimals are accepted, matching the 0.1-semitone I/K keys
 int panslider = f.create_slider("Pan", musicpan, -50, 50, "", 1, true); // typable, whole pan units
 f.assign_to_tab(volslider, tabs, 3);

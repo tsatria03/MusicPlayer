@@ -1,6 +1,6 @@
 void volume_scroll_down()
 {
-if(musicvolume!=-50 and adjusttimer.elapsed>=adjusttime)
+if(musicvolume!=-100 and adjusttimer.elapsed>=adjusttime)
 {
 if(spokenvolume==1)
 {
@@ -46,44 +46,26 @@ adjusttimer.restart();
 }
 void volume_step_down()
 {
-if(musicvolume!=-50)
-{
-if(spokenvolume==1)
-{
-if(volsound==1) switchslot=feedbackpool.play_stationary("sounds/main/misc/audio/volume.ogg",false);
-speak(musicvolume-5 + " decibels");
-musicvolume-=5;
-feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
-musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
-}
-else if(spokenvolume==0)
+double target = clamp(musicvolume-5, -100.0, 0.0);
+if(target!=musicvolume)
 {
 if(volsound==1) switchslot=feedbackpool.play_stationary("sounds/main/misc/audio/volume.ogg",false);
-musicvolume-=5;
+musicvolume=target;
+if(spokenvolume==1) speak(musicvolume + " decibels");
 feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
-}
 }
 }
 void volume_step_up()
 {
-if(musicvolume!=0)
-{
-if(spokenvolume==1)
-{
-if(volsound==1) switchslot=feedbackpool.play_stationary("sounds/main/misc/audio/volume.ogg",false);
-speak(musicvolume+5 + " decibels");
-musicvolume+=5;
-feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
-musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
-}
-else if(spokenvolume==0)
+double target = clamp(musicvolume+5, -100.0, 0.0);
+if(target!=musicvolume)
 {
 if(volsound==1) switchslot=feedbackpool.play_stationary("sounds/main/misc/audio/volume.ogg",false);
-musicvolume+=5;
+musicvolume=target;
+if(spokenvolume==1) speak(musicvolume + " decibels");
 feedbackpool.update_sound_start_values(switchslot,musicpan,musicvolume,musicpitch);
 musicpool.update_sound_start_values(musicslot,musicpan,musicvolume,musicpitch);
-}
 }
 }
 void pitch_scroll_down()

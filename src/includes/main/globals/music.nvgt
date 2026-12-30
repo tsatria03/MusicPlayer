@@ -276,18 +276,7 @@ pan_step_up();
 }
 if (key_repeating(KEY_V))
 {
-string label = "unknown";
-if (musicvolume == 0)
-label = "very loud";
-else if (musicvolume > -10)
-label = "loud";
-else if (musicvolume > -20)
-label = "moderate";
-else if (musicvolume > -35)
-label = "quiet";
-else
-label = "very quiet";
-speak("Music volume, " + musicvolume + " decibels: " + label);
+speak("Music volume, " + musicvolume + " decibels");
 }
 if (key_repeating(KEY_N))
 {
