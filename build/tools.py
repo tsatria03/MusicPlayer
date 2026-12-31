@@ -27,9 +27,12 @@ VERSION_NVGT = os.path.join(SRC_DIR, "includes", "version.nvgt")  # generated mi
 # the release as-is. lib holds the runtime DLLs and merges with whatever nvgt -c already placed there. data
 # holds the seeded effect presets (data/app/effects/<type>/default.mpf) that the Effects tab expects to find.
 ASSET_FOLDERS = ["docks", "lib", "sounds", "data"]
-# The album folders under sounds/app/music are the user's music library and are NOT shipped in the release
-# (they are gitignored too). When bundling the sounds tree we leave sounds/app/music present but empty.
+# Under sounds/app/music are two container folders the app expects to exist, artists/ and playlists/. Their
+# contents are the user's own library and playlists: gitignored and NOT shipped. When bundling the sounds tree
+# we ship both containers as empty folders (skip_music drops their contents, and the makedirs below guarantees
+# the folders exist even if the source had no library) so the structure is present without any user music.
 MUSIC_DIR = os.path.join(ASSETS_DIR, "sounds", "app", "music")
+MUSIC_CONTAINERS = ["artists", "playlists"]  # shipped empty under sounds/app/music
 # settings.plr (saved preferences) and session.plr (saved session state) under data/main/config are the user's
 # runtime state; they are gitignored and must not ship, so the data copy skips them while still bundling the
 # seeded effect presets.
@@ -57,9 +60,12 @@ SILENT_SKIP = 2
 
 
 def skip_music(folder, names):
-    # copytree ignore callback: when it reaches sounds/app/music, skip every album folder inside it, so the
-    # release bundles an empty sounds/app/music rather than the whole music library.
-    if os.path.normcase(os.path.abspath(folder)) == os.path.normcase(os.path.abspath(MUSIC_DIR)):
+    # copytree ignore callback: when it reaches a music container (sounds/app/music/artists or .../playlists),
+    # skip everything inside it, so the release ships the two containers as empty folders rather than the
+    # user's library and playlists.
+    here = os.path.normcase(os.path.abspath(folder))
+    containers = [os.path.normcase(os.path.abspath(os.path.join(MUSIC_DIR, c))) for c in MUSIC_CONTAINERS]
+    if here in containers:
         return list(names)
     return []
 
@@ -465,6 +471,9 @@ def run_release(skip_compile, skip_package, skip_release, skip_website, skip_emp
             else:
                 ignore = None
             shutil.copytree(asset_src, os.path.join(BUNDLE, folder), dirs_exist_ok=True, ignore=ignore)
+        # Guarantee the empty music containers exist in the bundle, even if the source had no music library.
+        for container in MUSIC_CONTAINERS:
+            os.makedirs(os.path.join(BUNDLE, "sounds", "app", "music", container), exist_ok=True)
         print("Copied docks, lib, sounds and data into the bundle.")
         print("Replacing compiled output in release folder...")
         cst_dest = os.path.join(RELEASE_DIR, NVGT_OUT)
