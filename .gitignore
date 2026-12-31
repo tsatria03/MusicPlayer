@@ -8,10 +8,9 @@ user/
 # Python bytecode cache (from the build tools or a syntax check).
 __pycache__/
 
-# The user's own music and playlists, gitignored and not shipped. The release bundles an empty mpl/sounds/app/music/ for the listener to fill with their own artists, albums and tracks, and later their playlists.
+# The user's own music library under mpl/sounds/app, gitignored and not shipped. The release bundles the empty folder structure for the listener to fill with their own artists, albums and tracks.
 
 mpl/sounds/app/
-mpl/sounds/app/music/artists/
 
 # User state written at runtime (saved preferences and session state), not shipped assets
 
