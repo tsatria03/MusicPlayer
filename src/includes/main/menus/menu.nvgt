@@ -13,6 +13,28 @@ per type (configure_effect_sliders/build_fx in effects.nvgt), and delete/rename/
 preset loads its values into the sliders, and the per-type preset .mpf files are read and written by the helpers
 in savefuncts.nvgt (names entered through vd.input_box). Alt+E is the sole on/off so a type is audible only when
 effects are on, and "none" selects no effect. The Preferences tab comes next. */
+/* Playlists plan (3.1): build (or rebuild) the Playlist tab's "Playlists" tree, playlist > track. Track leaves
+carry "name|index" ids (a playlist name cannot contain a bar, so the split is unambiguous); playlist parents only
+expand. The track label is the stored name, already without extension. clear_tree first makes this reusable: the
+initial build and the live refresh after a management action (playlists_dirty) call the same function. */
+void build_playlist_tree(int tree)
+{
+f.clear_tree(tree);
+string[] playlists = list_playlists();
+sort_naturally(playlists);
+for(uint pl=0; pl<playlists.length(); pl++)
+{
+int pn = f.add_tree_item(tree, -1, playlists[pl]);
+f.set_tree_item_activatable(tree, pn, false);
+string[] entries = playlist_entries(playlists[pl]);
+for(uint pe=0; pe<entries.length(); pe++)
+{
+string[] pparts = string_split(entries[pe], "|"); // track|album|artist, pparts[0] is the extension-less track name
+if(pparts.length() != 3) continue; // skip a malformed pointer line
+f.add_tree_item(tree, pn, pparts[0], playlists[pl]+"|"+pe);
+}
+}
+}
 void show_player()
 {
 readpreffs(); // load saved preferences before the form reflects them
@@ -57,22 +79,9 @@ if(libartists[la]==artisttype and libalbums[lb]==albumtype and tf==tracktype) cu
 }
 f.assign_to_tab(musictree, tabs, 0);
 if(cur_track_node >= 0) f.select_tree_item(musictree, cur_track_node);
-// The "Playlists" tree on the Playlist tab (tab 1), playlist > track. Track leaves carry "name|index" ids (a playlist name cannot contain a bar, so the split is unambiguous); playlist parents only expand. Browse-and-play only; all management lives on the Actions tab (Section 4).
+// The "Playlists" tree on the Playlist tab (tab 1); built by the shared helper so a management action can rebuild it. Browse-and-play only; all management lives on the Actions tab (Section 4).
 int playlisttree = f.create_tree_view("Playlists");
-string[] playlists = list_playlists();
-sort_naturally(playlists);
-for(uint pl=0; pl<playlists.length(); pl++)
-{
-int pn = f.add_tree_item(playlisttree, -1, playlists[pl]);
-f.set_tree_item_activatable(playlisttree, pn, false);
-string[] entries = playlist_entries(playlists[pl]);
-for(uint pe=0; pe<entries.length(); pe++)
-{
-string[] pparts = string_split(entries[pe], "|"); // track|album|artist, pparts[0] is the extension-less track name
-if(pparts.length() != 3) continue; // skip a malformed pointer line
-f.add_tree_item(playlisttree, pn, pparts[0], playlists[pl]+"|"+pe); // show the stored track name as-is (already without extension)
-}
-}
+build_playlist_tree(playlisttree);
 f.assign_to_tab(playlisttree, tabs, 1);
 // The "shortcuts" tree on its own Actions tab (tab 3). Leaf ids drive the dispatch below; parents have no id and only expand.
 int tree = f.create_tree_view("shortcuts");
@@ -96,6 +105,15 @@ f.add_tree_item(tree, n_abloop, "shorten loop", "abloop_shrink");
 f.add_tree_item(tree, n_abloop, "clear AB loop", "abloop_clear");
 f.add_tree_item(tree, -1, "reload session", "reload_session"); // manual session reload then save, top-level leaves after the A B loop node
 f.add_tree_item(tree, -1, "save session", "save_session");
+// Playlists plan (4a): a "playlist" category just before shuffle, holding the management actions. Each leaf id drives the dispatch below; the actions prompt for a target playlist and name as needed. (4b adds "add tracks" and "remove tracks" here.)
+int n_playlist = f.add_tree_item(tree, -1, "playlist");
+f.add_tree_item(tree, n_playlist, "new playlist", "pl_new");
+f.add_tree_item(tree, n_playlist, "add current track", "pl_add_current");
+f.add_tree_item(tree, n_playlist, "add tracks", "pl_add_tracks"); // 4b: checkable library tree
+f.add_tree_item(tree, n_playlist, "remove current track", "pl_remove_current");
+f.add_tree_item(tree, n_playlist, "remove tracks", "pl_remove_tracks"); // 4b: checkable tree of the playlist's own tracks
+f.add_tree_item(tree, n_playlist, "rename playlist", "pl_rename");
+f.add_tree_item(tree, n_playlist, "delete playlist", "pl_delete");
 int n_shuffle = f.add_tree_item(tree, -1, "shuffle");
 f.add_tree_item(tree, n_shuffle, "album", "shuffle_album");
 f.add_tree_item(tree, n_shuffle, "artist", "shuffle_artist");
@@ -331,6 +349,13 @@ else if(id == "abloop_grow") act_abloop_grow();
 else if(id == "abloop_shrink") act_abloop_shrink();
 else if(id == "reload_session") reload_requested = true;
 else if(id == "save_session") act_save_session();
+else if(id == "pl_new") act_playlist_new(); // Playlists (4a): management actions
+else if(id == "pl_add_current") act_playlist_add_current();
+else if(id == "pl_add_tracks") act_playlist_add_tracks(); // 4b
+else if(id == "pl_remove_current") act_playlist_remove_current();
+else if(id == "pl_remove_tracks") act_playlist_remove_tracks(); // 4b
+else if(id == "pl_rename") act_playlist_rename();
+else if(id == "pl_delete") act_playlist_delete();
 }
 int mnode = f.get_tree_activated_item(musictree);
 if(mnode >= 0)
@@ -345,6 +370,7 @@ if(pnode >= 0)
 string[] pparts = string_split(f.get_tree_item_id(playlisttree, pnode), "|");
 if(pparts.length() == 2) play_from_playlist(pparts[0], parse_int(pparts[1]));
 }
+if(playlists_dirty) { playlists_dirty = false; build_playlist_tree(playlisttree); } // Playlists (4a): a management action changed the playlists, so refresh the Playlist tab tree
 /* Manual reload (Control+L or the "reload" leaf set reload_requested): re-read session.plr, replay the saved
 track (graceful fallback if it is gone) at the saved volume/pan/pitch, and re-sync the Effects tab through the
 shared helper. Done here, in the loop, because the Effects-tab control ids and the epos/preset shadows are locals

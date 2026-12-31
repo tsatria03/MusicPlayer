@@ -154,3 +154,269 @@ if(playlisttrackend==0) playlist_advance(); // Repeat the playlist: next in orde
 else if(playlisttrackend==1) playlist_shuffle(); // Shuffle the playlist: a random entry
 else if(!playlist_advance_no_wrap()) speak("playlist finished"); // Stop after the playlist: play through, then stop at the end
 }
+
+/* Playlists plan (3.1), Section 4a: management writers and the Actions-tab actions. The writers change files under
+data/app/playlists with the file and directory functions (directory_create/delete/rename, the file class), the same
+layer the effect presets use, never savedata. Playlist names are folder names, so they go through
+sanitize_preset_name (savefuncts.nvgt) to strip the illegal characters, the vertical bar included. Each action that
+targets an existing playlist first asks which one through pick_playlist, a modal form_menu in the app's menu style
+(like the exit prompt). After any change the action sets playlists_dirty so show_player's loop refreshes the
+Playlist tab tree. */
+void playlist_write_entries(string name, string[] entries)
+{
+string body = "";
+for(uint i=0;i<entries.length();i++) { body += entries[i]; if(i<entries.length()-1) body += "\r\n"; }
+file ff;
+if(ff.open("data/app/playlists/"+name+"/tracks.mpf", "wb")) { ff.write(body); ff.close(); }
+}
+/* These confirm success by checking the folder afterward rather than trusting the directory_* return value, so
+they behave the same whether those engine functions return bool or void. */
+bool playlist_create(string name)
+{
+string dir = "data/app/playlists/"+name;
+if(directory_exists(dir)) return false;
+directory_create(dir);
+if(!directory_exists(dir)) return false;
+file ff;
+if(ff.open(dir+"/tracks.mpf", "wb")) { ff.write(""); ff.close(); } // start empty, like a seeded playlist
+return true;
+}
+bool playlist_delete(string name)
+{
+string dir = "data/app/playlists/"+name;
+if(!directory_exists(dir)) return false;
+if(file_exists(dir+"/tracks.mpf")) file_delete(dir+"/tracks.mpf"); // empty the folder first so the delete cannot fail on a non-empty directory
+directory_delete(dir);
+return !directory_exists(dir);
+}
+bool playlist_rename(string oldname, string newname)
+{
+string from = "data/app/playlists/"+oldname;
+string to = "data/app/playlists/"+newname;
+if(!directory_exists(from) or directory_exists(to)) return false;
+directory_rename(from, to);
+return directory_exists(to);
+}
+/* The current track's pointer in storage form: the track name without its extension, then album, then artist
+(track|album|artist), matching the stored playlist format. "" when nothing is selected. */
+string current_track_pointer()
+{
+if(tracktype == "") return "";
+return strip_extension(tracktype)+"|"+albumtype+"|"+artisttype;
+}
+/* Modal single-choice picker of the existing playlists, in the app's menu style (setupmenu + the shared form_menu
+m, like the exit prompt). Returns the chosen playlist name, or "" on cancel, escape, or when there are no
+playlists. */
+string pick_playlist(string prompt)
+{
+string[] names = list_playlists();
+sort_naturally(names);
+if(names.length()==0) { speak("You have no playlists."); return ""; }
+setupmenu();
+m.intro_text = prompt;
+m.add_items(names);
+m.add_item("cancel");
+m.intro();
+while(true) { wait(5); if(m.monitor()) continue; break; }
+int sel = m.selected_item;
+if(sel < 0 or sel >= int(names.length())) { speak("canceled"); return ""; } // cancel item or escape: announce it here so every caller need not
+return names[sel];
+}
+void act_playlist_new()
+{
+string raw = vd.input_box("New playlist", "Enter a name for the new playlist.", "");
+if(raw == "") { speak("canceled"); return; } // input_box returns empty only on cancel or escape; it reprompts on an empty OK
+string name = sanitize_preset_name(raw);
+if(name == "") { speak("That name has no usable characters."); return; } // the entry was all illegal folder characters
+if(directory_exists("data/app/playlists/"+name)) { speak("A playlist named "+name+" already exists."); return; }
+if(playlist_create(name)) { playlists_dirty = true; speak("Playlist "+name+" created."); }
+else speak("Failed to create the playlist.");
+}
+void act_playlist_add_current()
+{
+if(tracktype == "") { speak("No track is playing."); return; }
+string name = pick_playlist("Add the current track to which playlist?");
+if(name == "") return;
+string pointer = current_track_pointer();
+string[] entries = playlist_entries(name);
+for(uint i=0;i<entries.length();i++) { if(entries[i]==pointer) { speak("That track is already in "+name+"."); return; } } // skip an exact duplicate
+entries.insert_last(pointer);
+playlist_write_entries(name, entries);
+playlists_dirty = true;
+speak("Added to "+name+".");
+}
+void act_playlist_remove_current()
+{
+if(tracktype == "") { speak("No track is playing."); return; }
+string name = pick_playlist("Remove the current track from which playlist?");
+if(name == "") return;
+string pointer = current_track_pointer();
+string[] entries = playlist_entries(name);
+string[] kept;
+bool found = false;
+for(uint i=0;i<entries.length();i++) { if(!found and entries[i]==pointer) { found = true; continue; } kept.insert_last(entries[i]); } // drop the first matching line only
+if(!found) { speak("That track is not in "+name+"."); return; }
+playlist_write_entries(name, kept);
+playlists_dirty = true;
+speak("Removed from "+name+".");
+}
+void act_playlist_rename()
+{
+string name = pick_playlist("Rename which playlist?");
+if(name == "") return; // pick_playlist already said "canceled"
+string raw = vd.input_box("Rename playlist", "Enter a new name for "+name+".", name);
+if(raw == "") { speak("canceled"); return; } // cancel or escape
+string newname = sanitize_preset_name(raw);
+if(newname == "") { speak("That name has no usable characters."); return; }
+if(newname == name) { speak("That is the same name."); return; }
+if(directory_exists("data/app/playlists/"+newname)) { speak("A playlist named "+newname+" already exists."); return; }
+if(playlist_rename(name, newname))
+{
+if(playlistmode==1 and playlistname==name) playlistname = newname; // keep the active source pointing at the renamed folder
+playlists_dirty = true;
+speak("Renamed to "+newname+".");
+}
+else speak("Failed to rename the playlist.");
+}
+void act_playlist_delete()
+{
+string name = pick_playlist("Delete which playlist?");
+if(name == "") return;
+if(vd.question("Delete playlist", "Delete the playlist "+name+"?") != 1) { speak("canceled"); return; }
+if(playlist_delete(name))
+{
+if(playlistmode==1 and playlistname==name) playlistmode = 0; // the active playlist is gone: fall back to library navigation, the current track keeps playing
+playlists_dirty = true;
+speak("Playlist "+name+" deleted.");
+}
+else speak("Failed to delete the playlist.");
+}
+
+/* Playlists plan (3.1), Section 4b: the checkable-tree actions. Each opens a modal tri-state checkable tree on the
+shared pickerform (reset then create_window, which only retitles the one shared window; the main form's window and
+focus survive and its title is restored afterward, so we never call the global destroy_window). Space ticks a leaf
+and cascades a parent; get_tree_checked_items returns the checked leaves. Add tracks shows the whole library and
+appends the chosen tracks as pointers (skipping ones already in the playlist); remove tracks shows only the
+playlist's own entries and deletes the chosen lines. */
+string pointer_from_libid(string libid)
+{
+string[] p = string_split(libid, "|"); // a Library-tree leaf id, artist|album|file
+if(p.length() != 3) return "";
+return strip_extension(p[2])+"|"+p[1]+"|"+p[0]; // reverse to pointer order and drop the extension: trackbase|album|artist
+}
+void act_playlist_add_tracks()
+{
+string name = pick_playlist("Add tracks to which playlist?");
+if(name == "") return;
+pickerform.reset();
+pickerform.create_window("Add tracks to "+name, false); // change_screen_title false: announce the dialog by speech but DO NOT rename the shared window, which must stay "music player, version X"
+int tree = pickerform.create_tree_view("Tracks", true, true); // checkable, tri-state
+string[] artists = find_directories("sounds/app/music/artists/*");
+sort_naturally(artists);
+for(uint a=0; a<artists.length(); a++)
+{
+int an = pickerform.add_tree_item(tree, -1, artists[a]);
+string[] albums = find_directories("sounds/app/music/artists/"+artists[a]+"/albums/*");
+sort_naturally(albums);
+for(uint b=0; b<albums.length(); b++)
+{
+int bn = pickerform.add_tree_item(tree, an, albums[b]);
+string[] tracks = list_tracks(artists[a], albums[b]);
+sort_naturally(tracks);
+for(uint t=0; t<tracks.length(); t++)
+{
+string tf = strip_directory(tracks[t]);
+pickerform.add_tree_item(tree, bn, strip_extension(tf), artists[a]+"|"+albums[b]+"|"+tf); // leaf id matches the Library tree's artist|album|file
+}
+}
+}
+int okbtn = pickerform.create_button("&Add selected", true);
+int cancelbtn = pickerform.create_button("&Cancel", false, true);
+pickerform.focus(tree);
+bool confirmed = false;
+while(true)
+{
+wait(5);
+pickerform.monitor();
+if(pickerform.is_pressed(okbtn)) { confirmed = true; break; }
+if(pickerform.is_pressed(cancelbtn)) break;
+if(key_repeating(KEY_ESCAPE)) break;
+}
+if(!confirmed) { speak("canceled"); return; }
+int[] checked = pickerform.get_tree_checked_items(tree);
+if(checked.length()==0) { speak("No tracks selected."); return; }
+string[] entries = playlist_entries(name);
+int added = 0;
+for(uint i=0;i<checked.length();i++)
+{
+string pointer = pointer_from_libid(pickerform.get_tree_item_id(tree, checked[i]));
+if(pointer == "") continue; // a checked empty artist/album node has no id; skip it
+bool dup = false;
+for(uint j=0;j<entries.length();j++) { if(entries[j]==pointer) { dup = true; break; } }
+if(dup) continue;
+entries.insert_last(pointer);
+added++;
+}
+playlist_write_entries(name, entries);
+playlists_dirty = true;
+speak(added==1 ? "Added 1 track to "+name+"." : "Added "+added+" tracks to "+name+".");
+}
+void act_playlist_remove_tracks()
+{
+string name = pick_playlist("Remove tracks from which playlist?");
+if(name == "") return;
+string[] entries = playlist_entries(name);
+if(entries.length()==0) { speak("That playlist is empty."); return; }
+pickerform.reset();
+pickerform.create_window("Remove tracks from "+name, false); // change_screen_title false: do not rename the shared window
+int tree = pickerform.create_tree_view("Tracks", true, true); // checkable, tri-state
+// Group the playlist's own entries artist > album > track; the leaf id is the entry's index so the exact line is removed. Parallel key arrays map each artist/album to its node (small lists, so a linear find is fine).
+string[] artistkeys; int[] artistnodes;
+string[] albumkeys; int[] albumnodes;
+for(uint i=0;i<entries.length();i++)
+{
+string[] p = string_split(entries[i], "|"); // track|album|artist
+if(p.length()!=3) continue;
+string tr=p[0], al=p[1], ar=p[2];
+int ai = artistkeys.find(ar);
+int an;
+if(ai>=0) an = artistnodes[ai];
+else { an = pickerform.add_tree_item(tree, -1, ar); artistkeys.insert_last(ar); artistnodes.insert_last(an); }
+string akey = ar+"|"+al;
+int bi = albumkeys.find(akey);
+int bn;
+if(bi>=0) bn = albumnodes[bi];
+else { bn = pickerform.add_tree_item(tree, an, al); albumkeys.insert_last(akey); albumnodes.insert_last(bn); }
+pickerform.add_tree_item(tree, bn, tr, ""+i);
+}
+int okbtn = pickerform.create_button("&Remove selected", true);
+int cancelbtn = pickerform.create_button("&Cancel", false, true);
+pickerform.focus(tree);
+bool confirmed = false;
+while(true)
+{
+wait(5);
+pickerform.monitor();
+if(pickerform.is_pressed(okbtn)) { confirmed = true; break; }
+if(pickerform.is_pressed(cancelbtn)) break;
+if(key_repeating(KEY_ESCAPE)) break;
+}
+if(!confirmed) { speak("canceled"); return; }
+int[] checked = pickerform.get_tree_checked_items(tree);
+if(checked.length()==0) { speak("No tracks selected."); return; }
+bool[] drop;
+drop.resize(entries.length()); // default false
+int removed = 0;
+for(uint i=0;i<checked.length();i++)
+{
+string ids = pickerform.get_tree_item_id(tree, checked[i]);
+if(ids == "") continue;
+int idx = parse_int(ids);
+if(idx>=0 and idx<int(entries.length()) and !drop[idx]) { drop[idx] = true; removed++; }
+}
+string[] kept;
+for(uint i=0;i<entries.length();i++) { if(!drop[i]) kept.insert_last(entries[i]); }
+playlist_write_entries(name, kept);
+playlists_dirty = true;
+speak(removed==1 ? "Removed 1 track from "+name+"." : "Removed "+removed+" tracks from "+name+".");
+}
