@@ -1,6 +1,6 @@
 Welcome to music player!
 
-Music player is a simple, fully accessible music player for your own collection, made for screen reader users. Everything is spoken and the whole app runs from the keyboard, so you can use it with your eyes closed; there are no visuals and nothing to point at. When you open it, it picks up where you left off: the track, volume, pan, pitch and effect from your last saved session, playing and looping while you explore. The very first time you run it, before you have saved a session, or if that track is no longer there, it starts on a random one instead.
+Music player is a simple, fully accessible music player for your own collection, made for screen reader users. Everything is spoken and the whole app runs from the keyboard, so you can use it with your eyes closed. There are no visuals and nothing to point at. When you open it, it picks up where you left off: the track, volume, pan, pitch and effect from your last saved session, playing and looping while you explore. The very first time you run it, before you have saved a session, or if that track is no longer there, it starts on a random one instead.
 
 Adding your own music
 
@@ -10,7 +10,7 @@ Moving around the app
 
 The app is laid out as a row of tabs: Library, Player, Actions, Controls, Effects and Preferences. Move between the tabs with the left and right arrow keys. Within a tab, press Tab to step forward through that tab's controls and Shift plus Tab to step back.
 
-Many of those controls also have an alt shortcut, so you can jump straight to one without tabbing to it. On the tab the control is on, hold alt and press the control's letter; each control also speaks its shortcut when you land on it. The shortcuts, by tab:
+Many of those controls also have an alt shortcut, so you can jump straight to one without tabbing to it. On the tab the control is on, hold alt and press the control's letter. Each control also speaks its shortcut when you land on it. The shortcuts, by tab:
 
 Controls tab: Reset volume is alt V, Reset pitch is alt I, Reset pan is alt A.
 Effects tab: the effect type list is alt E, the preset list is alt P, Delete preset is alt D, Rename preset is alt N, Save preset is alt T.
@@ -48,7 +48,7 @@ Controls tab
 The Controls tab has three spin boxes, then three reset buttons:
 
 Volume, in decibels, how loud the music plays, from 0 down to -100.
-Pitch, how high or low it sounds, from 5 to 1000. Lower is deeper and slower; higher is brighter and faster.
+Pitch, how high or low it sounds, from 5 to 1000. Lower is deeper and slower. Higher is brighter and faster.
 Pan, how far the sound sits to the left or right, from -100 to 100, with center balanced in both ears.
 
 Each one is a spin box, so you can use the arrows or type a value and press enter. All three take whole numbers. Volume and pan accept a negative, typed with the minus first, while pitch is always positive. The spin boxes and the keyboard keys stay in step, so whichever you use, the other follows. After them, Reset volume, Reset pitch and Reset pan each snap their value back to its default.
@@ -57,10 +57,10 @@ Effects tab
 
 The Effects tab lets you apply one audio effect to the music and shape it. Its controls, in order:
 
-An effect type list: none, echo, reverb, lowpass, highpass, chorus, distortion, phaser or flanger. Choosing one loads its settings; choosing none selects no effect.
-A preset list for the chosen effect, starting with "custom", then "default", then any presets you have saved. It opens on "custom", which keeps whatever is in the sliders; pick "default" or one of your own to load those settings.
+An effect type list: none, echo, reverb, lowpass, highpass, chorus, distortion, phaser or flanger. Choosing one loads its settings. Choosing none selects no effect.
+A preset list for the chosen effect, starting with "custom", then "default", then any presets you have saved. It opens on "custom", which keeps whatever is in the sliders. Pick "default" or one of your own to load those settings.
 
-A set of spin boxes for the chosen effect, which you can adjust with the arrows or by typing a value and pressing enter; the finer parameters accept decimals, like 2.25, and typed values stay within each effect's range. See the effect reference at the end of this file for what each one does.
+A set of spin boxes for the chosen effect, which you can adjust with the arrows or by typing a value and pressing enter. The finer parameters accept decimals, like 2.25, and typed values stay within each effect's range. See the effect reference at the end of this file for what each one does.
 
 Delete preset, Rename preset and Save preset buttons, for managing your own presets of the current effect.
 
@@ -68,7 +68,7 @@ Effects are turned on and off as a whole by holding shift and pressing E. A chos
 
 Preferences tab
 
-The Preferences tab holds your settings. You first reach a tree of categories called Sections; choose one and press Tab to step into its page of settings. Settings take effect as soon as you change them, so you can try them out, and a Save settings button, reachable from any category, keeps them for next time. If you change settings and do not save, they return to their last saved state the next time you open the app. You can also do that on demand: Shift plus S saves your settings, the same as the Save settings button, and Shift plus L, or the Reload settings button, reloads them, returning everything to the last saved state right away.
+The Preferences tab holds your settings. You first reach a tree of categories called Sections. Choose one and press Tab to step into its page of settings. Settings take effect as soon as you change them, so you can try them out, and a Save settings button, reachable from any category, keeps them for next time. If you change settings and do not save, they return to their last saved state the next time you open the app. You can also do that on demand: Shift plus S saves your settings, the same as the Save settings button, and Shift plus L, or the Reload settings button, reloads them, returning everything to the last saved state right away.
 
 The categories and their settings:
 
@@ -255,8 +255,8 @@ Repeats the sound after a short delay, like a shout bouncing back in a canyon or
 dry mix: the volume of the original, untouched sound. Turning it down pushes the sound off into the distance.
 wet mix: the volume of the echoed repeats layered on top.
 
-feedback: how many times the echo repeats. Low values give a single clean bounce; high values give many repeats that slowly fade.
-delay: how long before the first echo is heard. Short delays feel like a small room; long delays feel like a wide open space.
+feedback: how many times the echo repeats. Low values give a single clean bounce. High values give many repeats that slowly fade.
+delay: how long before the first echo is heard. Short delays feel like a small room. Long delays feel like a wide open space.
 
 Reverb
 
@@ -266,9 +266,9 @@ dry mix: the volume of the original, untouched sound.
 wet mix: the volume of the reverb tail mixed in. This one goes higher than on other effects so the reverb can fully wash over the music.
 
 room size: how big the space feels, from a small closet up to a cathedral.
-damping: how soft the walls are. Low values give a bright, reflective room; high values give a soft, muffled one.
+damping: how soft the walls are. Low values give a bright, reflective room. High values give a soft, muffled one.
 
-width: how far the reverb spreads between your ears. Low keeps it centered; high spreads it wide.
+width: how far the reverb spreads between your ears. Low keeps it centered. High spreads it wide.
 
 Lowpass
 
@@ -276,7 +276,7 @@ Removes the high frequencies and lets the low ones through, for a muffled, dark 
 
 frequency: the cutoff point. Sounds above it are reduced, so lower values muffle more heavily.
 bandwidth: how gradually the cutoff kicks in, from a gentle fade to a sharper edge.
-quality: a slight emphasis right at the cutoff. Low values stay flat and natural; higher ones add a touch of color.
+quality: a slight emphasis right at the cutoff. Low values stay flat and natural. Higher ones add a touch of color.
 
 Highpass
 
@@ -284,7 +284,7 @@ The opposite of lowpass: it removes the low frequencies and lets the high ones t
 
 frequency: the cutoff point. Sounds below it are reduced, so higher values thin the sound out more.
 bandwidth: how gradually the cutoff kicks in, from a gentle fade to a sharper edge.
-quality: a slight emphasis right at the cutoff. Low values stay flat and natural; higher ones add a touch of color.
+quality: a slight emphasis right at the cutoff. Low values stay flat and natural. Higher ones add a touch of color.
 
 Chorus
 
@@ -293,18 +293,18 @@ Layers several slightly detuned copies of the sound together for a thick, shimme
 dry mix: the volume of the original, untouched sound.
 wet mix: the volume of the chorused layers mixed in.
 
-feedback: how strong the effect is. Low values give a subtle shimmer; high values give a denser, swirling sound.
+feedback: how strong the effect is. Low values give a subtle shimmer. High values give a denser, swirling sound.
 
 min sweep: the shortest point of the wobble.
 max sweep: the longest point of the wobble. A bigger gap between min and max gives a wider sweep.
 
-rate: how fast the wobble moves. Lower values undulate gently; higher values wobble faster.
+rate: how fast the wobble moves. Lower values undulate gently. Higher values wobble faster.
 
 Distortion
 
 Roughens and saturates the sound for a gritty, aggressive texture, well suited to anything that should feel harsh or electrical.
 
-drive: how hard the sound is pushed. Low values add mild warmth; high values give heavy, grinding distortion.
+drive: how hard the sound is pushed. Low values add mild warmth. High values give heavy, grinding distortion.
 
 dry mix: the volume of the original, untouched sound.
 wet mix: the volume of the distorted sound mixed in.
@@ -332,10 +332,10 @@ Similar to the phaser but with a more hollow, metallic, jet-engine-like sweep. F
 dry mix: the volume of the original, untouched sound.
 wet mix: the volume of the flanged sound mixed in.
 
-feedback: makes the sweep more hollow and metallic; high values give the most extreme character.
+feedback: makes the sweep more hollow and metallic. High values give the most extreme character.
 
 min delay: the shortest point of the sweep. Keep it low for a true flanger sound.
-max delay: the longest point of the sweep. Keep it low too; a bigger gap between min and max gives a wider sweep.
+max delay: the longest point of the sweep. Keep it low too. A bigger gap between min and max gives a wider sweep.
 
 rate: how fast the sweep moves, from a slow glide to a faster mechanical wobble.
 
