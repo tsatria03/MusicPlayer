@@ -150,9 +150,11 @@ the end; shuffle plays a random entry; stop plays through in order and then stop
 at the end. Called by handle_track_end when playlistmode==1. */
 void handle_playlist_track_end()
 {
+string oa = artisttype, ob = albumtype, ot = tracktype; // Auto-announce (3.1): snapshot before the advance
 if(playlisttrackend==0) playlist_advance(); // Repeat the playlist: next in order, wrapping at the end
 else if(playlisttrackend==1) playlist_shuffle(); // Shuffle the playlist: a random entry
-else if(!playlist_advance_no_wrap()) speak("playlist finished"); // Stop after the playlist: play through, then stop at the end
+else if(!playlist_advance_no_wrap()) { speak("playlist finished"); return; } // Stop after the playlist: play through, then stop at the end (nothing advanced, so no auto-announce)
+announce_auto_change(oa, ob, ot); // speak the changed-and-enabled levels after the advance (helper in musicfuncts.nvgt)
 }
 
 /* Playlists plan (3.1), Section 4a: management writers and the Actions-tab actions. The writers change files under

@@ -203,37 +203,37 @@ void act_prev_artist()
 {
 if(playlistmode==1) { speak("You cannot play artists in a playlist"); return; } // Playlists (2): artist navigation is meaningless while a playlist is the source
 if(skipfeedback==1) feedbackpool.play_stationary("sounds/main/misc/control/choose.ogg",false);
-if(tracktype != "") { change_artist(1); if(spokenartist==1) speak(artisttype); } // Speech Announcements (3.0): speak the new artist when on
+if(tracktype != "") { change_artist(1); if(spokenartist==1 or spokenartist==3) speak(artisttype); } // Speech Announcements (3.0): speak the new artist when on
 }
 void act_next_artist()
 {
 if(playlistmode==1) { speak("You cannot play artists in a playlist"); return; }
 if(skipfeedback==1) feedbackpool.play_stationary("sounds/main/misc/control/choose.ogg",false);
-if(tracktype != "") { change_artist(2); if(spokenartist==1) speak(artisttype); }
+if(tracktype != "") { change_artist(2); if(spokenartist==1 or spokenartist==3) speak(artisttype); }
 }
 void act_prev_album()
 {
 if(playlistmode==1) { speak("You cannot play albums in a playlist"); return; } // Playlists (2): album navigation is meaningless while a playlist is the source
 if(skipfeedback==1) feedbackpool.play_stationary("sounds/main/misc/control/choose.ogg",false);
-if(tracktype != "") { change_album(1); if(spokenalbum==1) speak(albumtype); } // Speech Announcements (3.0): speak the new album when on
+if(tracktype != "") { change_album(1); if(spokenalbum==1 or spokenalbum==3) speak(albumtype); } // Speech Announcements (3.0): speak the new album when on
 }
 void act_next_album()
 {
 if(playlistmode==1) { speak("You cannot play albums in a playlist"); return; }
 if(skipfeedback==1) feedbackpool.play_stationary("sounds/main/misc/control/choose.ogg",false);
-if(tracktype != "") { change_album(2); if(spokenalbum==1) speak(albumtype); }
+if(tracktype != "") { change_album(2); if(spokenalbum==1 or spokenalbum==3) speak(albumtype); }
 }
 void act_prev_track()
 {
 if(skipfeedback==1) feedbackpool.play_stationary("sounds/main/misc/control/previous.ogg",false);
-if(playlistmode==1) { playlist_prev(); if(spokentrack==1) speak(strip_extension(tracktype)); } // Playlists (1b): step through the playlist's order, not the album the track lives in
-else if(tracktype != "") { shuffle_current(1); if(spokentrack==1) speak(strip_extension(tracktype)); } // Speech Announcements (3.0): speak the new track when on
+if(playlistmode==1) { playlist_prev(); if(spokentrack==1 or spokentrack==3) speak(strip_extension(tracktype)); } // Playlists (1b): step through the playlist's order, not the album the track lives in
+else if(tracktype != "") { shuffle_current(1); if(spokentrack==1 or spokentrack==3) speak(strip_extension(tracktype)); } // Speech Announcements (3.0): speak the new track when on
 }
 void act_next_track()
 {
 if(skipfeedback==1) feedbackpool.play_stationary("sounds/main/misc/control/next.ogg",false);
-if(playlistmode==1) { playlist_advance(); if(spokentrack==1) speak(strip_extension(tracktype)); } // Playlists (1b): step through the playlist's order
-else if(tracktype != "") { shuffle_current(2); if(spokentrack==1) speak(strip_extension(tracktype)); }
+if(playlistmode==1) { playlist_advance(); if(spokentrack==1 or spokentrack==3) speak(strip_extension(tracktype)); } // Playlists (1b): step through the playlist's order
+else if(tracktype != "") { shuffle_current(2); if(spokentrack==1 or spokentrack==3) speak(strip_extension(tracktype)); }
 }
 /* Shuffle keys, realigned by the track-end plan (2c) to match the Shuffle modes: each plays a random track from its
 scope. G is a random track in the album (unchanged behaviour), R a random track anywhere in the artist, O a random
@@ -432,12 +432,26 @@ musicslot = musicpool.play_stationary_extended("sounds/app/music/artists/" + art
 musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch);
 if(waspaused) musicpool.pause_sound(musicslot);
 }
+/* Auto-announce plan (3.1): after an automatic track change (a track-end transition or a playlist advancing),
+speak the levels that both changed and have the automatic bit set in their mode (2 or 3). One labeled utterance,
+track then album then artist, only the changed-and-enabled levels, spoken once so the parts do not interrupt each
+other. The manual arrow-ladder helpers above handle the keys case (modes 1/3); this is the automatic case, shared
+by handle_track_end and handle_playlist_track_end. */
+void announce_auto_change(string oldartist, string oldalbum, string oldtrack)
+{
+string parts = "";
+if((spokentrack==2 or spokentrack==3) and tracktype != oldtrack) parts = "track " + strip_extension(tracktype);
+if((spokenalbum==2 or spokenalbum==3) and albumtype != oldalbum) { if(parts != "") parts += ", "; parts += "album " + albumtype; }
+if((spokenartist==2 or spokenartist==3) and artisttype != oldartist) { if(parts != "") parts += ", "; parts += "artist " + artisttype; }
+if(parts != "") speak(parts);
+}
 /* Track-end plan: the form loop calls this when a non-looping track has finished (not Repeat-the-track and no A-B
 loop). Dispatches by trackend. 2a fills the Repeat family (1 album, 2 artist, 3 library): advance in order within the
 scope, wrapping to the scope start at the boundary, then play. The Stop family (7-10, added 2b) advances in order too but stops and announces at the scope boundary. Shuffle (4-6) comes in 2c. */
 void handle_track_end()
 {
 if(playlistmode==1) { handle_playlist_track_end(); return; } // Playlists (3): a finished playlist track dispatches on playlisttrackend, not the library trackend
+string oa = artisttype, ob = albumtype, ot = tracktype; // Auto-announce (3.1): snapshot the selection before the advance, to compare after
 if(trackend>=1 and trackend<=3) // Repeat the album/artist/library
 {
 int scope = trackend;
@@ -456,6 +470,7 @@ else if(scope==1) speak("album finished"); // reached the scope boundary: stop a
 else if(scope==2) speak("artist finished");
 else speak("library finished");
 }
+announce_auto_change(oa, ob, ot); // Auto-announce (3.1): speak the changed-and-enabled levels after an advance; says nothing on a Stop boundary (nothing changed)
 }
 
 
