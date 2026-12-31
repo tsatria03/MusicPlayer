@@ -10,7 +10,14 @@ Nothing is waiting here right now. New bugs, planned changes and anything still 
 **Finished: Add a setting for what happens when a track ends: repeat, shuffle, or stop, at the track, album, artist, or library level.
 **Finished: Add a setting to start on a random track, instead of your last played one, when you launch the app.
 **Finished: Add settings to speak the value aloud as you change the volume, pan or pitch with the keys, in the Speech category under Announcements.
+**Finished: Add alt shortcuts that jump straight to a control on its tab, instead of tabbing to it.
+**Finished: Add the ability to type a value into the volume, pitch, pan and effect sliders, as well as using the arrows.
+**Finished: Add manual saving and reloading of your settings, with shift plus S and shift plus L and a Reload settings button.
+**Finished: Add a setting to choose which tab the app opens on when you launch it.
 **Finished: Add the ability to remember, between sessions, the artist, album and track you were playing, your volume, pan and pitch, and the effect you were using and its settings.
+**Finished: Add an enter key that announces the current track, album and artist at once.
+**Finished: Add manual saving and reloading of your session, with control plus S and control plus L, instead of saving automatically.
+**Finished: Add a setting to pause the music while the exit menu is open.
 **Finished: Add a setting to choose how the music fades when you quit, either a volume fade or a pitch wind down.
 **Finished: Add a setting to choose the adjustment timer speed to quickly change volume, pan and pitch when you hold the adjust keys.
 **Finished: Add a Playback settings category with a setting for choosing the seek amount.
@@ -29,5 +36,6 @@ Nothing is waiting here right now. New bugs, planned changes and anything still 
 **Finished: Add a setting to mute speech while the window is not focused.
 **Finished: Add a setting to pause the music while the window is not focused.
 **Finished: Add artist support so you can play albums and tracks by artist.
+**Finished: Add keys to announce the current artist, album or track on demand.
 **Finished: Make locking keys exclude the escape key.
 **Finished: Remove the pre-configured shuffling keys, tab, enter, backspace.
