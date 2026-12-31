@@ -1,6 +1,6 @@
 ---
 name: project_playlists_plan
-description: PLANNED (not built) 3.1 feature — user playlists that reference library tracks (no copies); storage data/app/playlists/<name>/tracks.mpf (pointer lines artist|album|file); a Playlist tab to browse and play, a playlist category on the Actions tab to manage, a playback-source concept, in-playlist key rules, and a context-swapping track-end setting (dev design settled 2026-12-31)
+description: IN PROGRESS 3.1 feature — user playlists that reference library tracks (no copies); storage data/app/playlists/<name>/tracks.mpf (pointer lines track|album|artist, track extension-less); a Playlist tab to browse and play, a playlist category on the Actions tab to manage, a playback-source concept, in-playlist key rules, and two track-end lists (library and playlist) under Playback, Transitions. Sections 1-3 PASSED; 4-6 remain (dev, 2026-12-31)
 metadata:
   type: project
 ---
@@ -16,7 +16,7 @@ The one remaining unfinished todo ([[feedback_todo_list]], [[project_roadmap]]).
 - Tree names: the Library tab's tree is renamed from "Music" to "Artists" (artists stay at the top level, no wrapper node, each collapsed and expandable to albums then tracks). The Playlist tab's tree is called "Playlists".
 - Playback source: the app tracks whether playback comes from the library or from a playlist. Starting a playlist (from the Playlist tab) sets the source to that playlist; playing any library track (from the Library tab) returns the source to the library.
 - Keys while playing from a playlist: artist arrows say "You cannot play artists in a playlist", album arrows say "You cannot play albums in a playlist"; the track-level previous/next move through the playlist's order; G shuffles a random track within the playlist; R says "You cannot shuffle by artist in a playlist" and O says "You cannot shuffle by library in a playlist".
-- Track-end setting swaps by context: during library playback the Playback "when a track ends" list shows its eleven library modes; while a playlist plays it shows three, Repeat the playlist, Shuffle the playlist, Stop after the playlist. Two separate stored values, each persisted, each restored when its context returns ([[project_track_end_plan]]).
+- Track-end setting, two always-visible lists (dev, 2026-12-31, revised from the earlier context-swapping single list): the Playback category becomes a parent node with two children, General and Transitions, mirroring the Speech category's shape. General holds the seek amount list and the two playback checkboxes (Enable playback sounds, Play a random track on startup). Transitions holds two lists, both shown no matter the current source: "When a track ends in the library" (the eleven library modes, bound to trackend) and "When a track ends in a playlist" (three modes, Repeat/Shuffle/Stop the playlist, bound to playlisttrackend). Two separate stored values, each persisted. No context-swap or repopulation; each list mirrors its own value one-way, the library list keeping the 2d live loop re-apply ([[project_track_end_plan]]).
 
 ## Section 1 — Foundation and the Playlist tab (play a playlist)
 
@@ -43,12 +43,16 @@ Split into 1a (the tab and foundation) and 1b (moving and leaving), each indepen
 - While playlistmode==1: the artist arrows speak "You cannot play artists in a playlist" and do nothing; the album arrows speak "You cannot play albums in a playlist"; the track-level previous/next call playlist_prev/playlist_advance; G calls a shuffle-within-playlist (a random entry); R speaks "You cannot shuffle by artist in a playlist"; O speaks "You cannot shuffle by library in a playlist". All still sit under the applock gate, so no Y-lock wiring is needed ([[project_controls]]).
 - Test: while a playlist plays, each arrow level and each shuffle key behaves as above; the track keys and G work, the others speak their lines; none of it fires during ordinary library playback.
 
-## Section 3 — Track-end modes: context-swap the Playback setting
+## Section 3 — Track-end modes: two track-end lists under Playback, Transitions (PASSED, dev 2026-12-31)
 
-- The "when a track ends" list in the Preferences Playback category shows the eleven library modes when playlistmode==0 and the three playlist modes (Repeat the playlist, Shuffle the playlist, Stop after the playlist) when playlistmode==1; it repopulates when the source changes while the tab is open. trackend (0-10) and playlisttrackend (0-2) are stored and edited separately.
+Design revised with the dev 2026-12-31: instead of one list that swaps its contents by source, the Playback category is sub-categorized (like Speech) into General and Transitions, and Transitions holds two always-visible lists.
+
+- Preferences layout: Playback becomes a parent node with children General and Transitions. General holds the seek amount list and the two playback checkboxes (Enable playback sounds, Play a random track on startup), moved off the old flat Playback node. Transitions holds the two track-end lists, library first then playlist (lists together, reading order).
+- The two lists, both shown regardless of the current source: "When a track ends in the library" (eleven library modes, trackend 0-10) and "When a track ends in a playlist" (three modes, playlisttrackend 0-2). Each is a one-way mirror into its own stored value. The library list keeps the 2d live loop re-apply on change (only visibly affects library playback, since loop_current_track ignores trackend while a playlist plays); the playlist list only stores, nothing re-applies.
+- loop_current_track returns false whenever a playlist is the source, so a playlist track never loops as a single track; the loop's end-detector tests !loop_current_track() (not trackend != 0) so it fires for every playlist mode too.
 - handle_track_end branches on the source: library playback keeps its existing dispatch; a finished playlist track dispatches on playlisttrackend, repeat (advance, wrap at the end), shuffle (random entry), or stop (play through, then stop and say "playlist finished").
-- Persist playlisttrackend in savefuncts.nvgt beside trackend ([[project_remember_state_plan]], [[project_settings_save_reload_plan]]).
-- Test: a library mode still behaves as before; while a playlist plays the list shows the three modes and each works (repeat loops the playlist, shuffle keeps picking random entries, stop ends with "playlist finished"); switching back to the library restores the previous eleven-mode choice; both survive a save and reload.
+- Persist playlisttrackend in savefuncts.nvgt (settings.plr) beside trackend ([[project_remember_state_plan]], [[project_settings_save_reload_plan]]).
+- Test: a library mode still behaves as before; while a playlist plays, the playlist list's three modes each work (repeat loops the playlist, shuffle keeps picking random entries, stop ends with "playlist finished"); both lists keep their own value independently; both survive Save settings then Reload settings.
 
 ## Section 4 — Playlist management on the Actions tab
 
@@ -68,8 +72,8 @@ A playlist category node on the Actions shortcuts tree, just before shuffle, exp
 
 ## Section 6 — Docks and memory (last)
 
-- changelog.txt: four 3.1 entries (dev-agreed count 2026-12-31; exact wording settled here in the docks section): (1) playlists and the Playlist tab, with the in-playlist key behaviour folded in; (2) building and managing playlists from the Actions tab; (3) the when-a-track-ends setting's playlist modes; (4) the Library tree renamed to Artists. 3.1 already held four entries before this feature and the minor cap is ten, so eight total, within the cap.
-- readme.txt: a Playlists section (what a playlist is, the Playlist tab, playing from one, the in-playlist key messages), the Actions-tab playlist management, the three playlist track-end modes, and update the line that calls the Library tree "Music" to "Artists".
+- changelog.txt: five 3.1 entries (exact wording settled here in the docks section): (1) playlists and the Playlist tab, with the in-playlist key behaviour folded in; (2) building and managing playlists from the Actions tab; (3) the when-a-track-ends setting's playlist modes; (4) the Library tree renamed to Artists; (5) the Preferences Playback restructure (dev, 2026-12-31): now a category with General and Transitions sub-sections, with the library and playlist track-end choices as two separate lists under Transitions. 3.1 already holds five entries before this feature (empty-folder fix, flexible filenames, U key, albums/tracks reorg, ships without music), so ten total, at the minor cap of ten; if a sixth is wanted, fold (5) into (3) to stay within the cap.
+- readme.txt: a Playlists section (what a playlist is, the Playlist tab, playing from one, the in-playlist key messages), the Actions-tab playlist management, the three playlist track-end modes, the Playback category's new General and Transitions sub-sections with the two separate track-end lists (library and playlist), and update the line that calls the Library tree "Music" to "Artists".
 - todo list.txt: move the playlists item from unfinished to the finished section ([[feedback_todo_list]]); the unfinished section returns to its placeholder.
 - memory: project_sound_layout (playlists now data/app/playlists, pointer format, resolution), project_controls (the in-playlist key rules, G/R/O in a playlist), project_globals_flags (the new source and mode globals), project_code_map (new playlistfuncts.nvgt, the Playlist tab), project_feature_map (playlists), project_build_pipeline (MUSIC_CONTAINERS, shipped seeds), project_roadmap (todo done, no unfinished left), and refresh project_version_history only when the 3.1 block closes, not here.
 

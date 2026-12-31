@@ -331,6 +331,7 @@ musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch
 plays non-looping so it reaches its end and handle_track_end can act. Used by all five play points. */
 bool loop_current_track()
 {
+if(playlistmode==1) return false; // Playlists (3): all three playlist modes advance, shuffle or stop at track end, so a playlist track is never looped as a single track; handle_playlist_track_end then fires
 return trackend==0;
 }
 /* Track-end plan (2a): move the selection to the next track in playback order within the scope (1 album, 2 artist,
@@ -436,6 +437,7 @@ loop). Dispatches by trackend. 2a fills the Repeat family (1 album, 2 artist, 3 
 scope, wrapping to the scope start at the boundary, then play. The Stop family (7-10, added 2b) advances in order too but stops and announces at the scope boundary. Shuffle (4-6) comes in 2c. */
 void handle_track_end()
 {
+if(playlistmode==1) { handle_playlist_track_end(); return; } // Playlists (3): a finished playlist track dispatches on playlisttrackend, not the library trackend
 if(trackend>=1 and trackend<=3) // Repeat the album/artist/library
 {
 int scope = trackend;

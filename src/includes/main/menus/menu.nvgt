@@ -196,17 +196,25 @@ prefs.assign_to_tree_node(effectcheck, sectree, audionode);
 // Quit fade style (2.9), the StrideRush "global volume fading" port: checked = fade the music by volume on quit, unchecked = wind the pitch down (flag fademode, default 1). Checkbox after the slider per the control order.
 int fadecheck = prefs.create_checkbox("Enable global volume fading", fademode==1);
 prefs.assign_to_tree_node(fadecheck, sectree, audionode);
-// Playback category (2.9): the seek amount, as a list of the nine Shift+1-9 jump sizes, two-way synced with those keys and persisted. Placed after Audio (the Feedback category was removed in the 3.0 reorg). It also holds "Enable playback sounds" (below). More Playback settings (start track, track-end) are planned.
+// Playback category: a parent node with two children, General and Transitions, mirroring the Speech category's shape (Playlists plan 3). General holds the seek amount and the playback checkboxes; Transitions holds the two "when a track ends" lists. Placed after Audio (the Feedback category was removed in the 3.0 reorg), order General, Audio, Playback, Speech, Window.
 int[] seekvals = {1000,5000,10000,15000,20000,30000,45000,60000,90000}; // ms; must match the Shift+number values in handle_player_keys (globals/music.nvgt)
 int playbacknode = prefs.add_tree_item(sectree, -1, "Playback");
+int playbackgennode = prefs.add_tree_item(sectree, playbacknode, "General");
+int playbacktransnode = prefs.add_tree_item(sectree, playbacknode, "Transitions");
+// Playback, General: the seek amount, as a list of the nine Shift+1-9 jump sizes, two-way synced with those keys and persisted.
 int seeklist = prefs.create_list("See&k amount");
 for(uint sv=0; sv<seekvals.length(); sv++) { int secs = seekvals[sv]/1000; prefs.add_list_item(seeklist, secs==1 ? "1 second" : ""+secs+" seconds"); }
 int seekidx = 1; // default 5 seconds; corrected to the current SEEK_AMOUNT (readpreffs ran first, so this honors a saved value)
 for(uint sv=0; sv<seekvals.length(); sv++) { if(seekvals[sv]==int(SEEK_AMOUNT)) { seekidx = sv; break; } }
 prefs.set_list_position(seeklist, seekidx, false);
-prefs.assign_to_tree_node(seeklist, sectree, playbacknode);
-// Playback (track-end plan): the "When a track ends" list chooses what plays when a track finishes (trackend 0-10 in list order, default 0 Repeat the track). A list, so it follows the Seek amount list and precedes the checkboxes; Alt+H. One-way mirror into trackend (no key sets it), reload resync, persisted. Section 1 adds only the control; the playback mechanism is Section 2.
-int trackendlist = prefs.create_list("W&hen a track ends");
+prefs.assign_to_tree_node(seeklist, sectree, playbackgennode);
+// Enable playback sounds (3.0 feedback reorg): the playback-sound toggle, after the seek list (checkboxes after lists). Governs the whole playback group, pause/resume/seek/skip plus the now-merged shuffle sound, two-way synced with the X key (representative pausefeedback). Persisted via the existing flags.
+int playbackcheck = prefs.create_checkbox("Enable playback sounds", pausefeedback==1);
+prefs.assign_to_tree_node(playbackcheck, sectree, playbackgennode);
+int startrandomcheck = prefs.create_checkbox("Play a random track on startup", startrandom==1);
+prefs.assign_to_tree_node(startrandomcheck, sectree, playbackgennode);
+// Playback, Transitions (Playlists plan 3): two always-visible lists for what plays when a track ends. The library list has the eleven library modes (trackend 0-10, default 0 Repeat the track), the playlist list the three playlist modes (playlisttrackend 0-2). Both show no matter the current source; each mirrors its own value, one-way (no key sets either), reload-resynced and persisted. The library list keeps the 2d live loop re-apply; the playlist list only stores.
+int trackendlist = prefs.create_list("W&hen a track ends in the library");
 prefs.add_list_item(trackendlist, "Repeat the track");
 prefs.add_list_item(trackendlist, "Repeat the album");
 prefs.add_list_item(trackendlist, "Repeat the artist");
@@ -219,12 +227,13 @@ prefs.add_list_item(trackendlist, "Stop after the album");
 prefs.add_list_item(trackendlist, "Stop after the artist");
 prefs.add_list_item(trackendlist, "Stop after the library");
 prefs.set_list_position(trackendlist, trackend, false);
-prefs.assign_to_tree_node(trackendlist, sectree, playbacknode);
-// Enable playback sounds (3.0 feedback reorg): the playback-sound toggle moved out of the old Feedback category into Playback, after the seek list (checkboxes after lists). Governs the whole playback group, pause/resume/seek/skip plus the now-merged shuffle sound, two-way synced with the X key (representative pausefeedback). Persisted via the existing flags.
-int playbackcheck = prefs.create_checkbox("Enable playback sounds", pausefeedback==1);
-prefs.assign_to_tree_node(playbackcheck, sectree, playbacknode);
-int startrandomcheck = prefs.create_checkbox("Play a random track on startup", startrandom==1);
-prefs.assign_to_tree_node(startrandomcheck, sectree, playbacknode);
+prefs.assign_to_tree_node(trackendlist, sectree, playbacktransnode);
+int pltrackendlist = prefs.create_list("When a track ends in a &playlist");
+prefs.add_list_item(pltrackendlist, "Repeat the playlist");
+prefs.add_list_item(pltrackendlist, "Shuffle the playlist");
+prefs.add_list_item(pltrackendlist, "Stop after the playlist");
+prefs.set_list_position(pltrackendlist, playlisttrackend, false);
+prefs.assign_to_tree_node(pltrackendlist, sectree, playbacktransnode);
 // Speech category (3.0): a parent node with two children, General (the voice buttons) and Announcements (speak the value while adjusting volume/pan/pitch, spokenvolume/spokenpan/spokenpitch). Placed before Window for the order General, Audio, Playback, Speech, Window.
 int speechnode = prefs.add_tree_item(sectree, -1, "Speech");
 int speechgennode = prefs.add_tree_item(sectree, speechnode, "General");
@@ -284,7 +293,7 @@ int last_seekpos = seekidx; float last_seek = SEEK_AMOUNT;
 int last_speedpos = speedidx; int last_speed = adjusttime;
 bool announced_start = false; // announce the starting control once, on the first loop pass, when the window is live
 bool track_was_playing = false; // track-end plan (2a): latch for the play->end transition, so handle_track_end fires once when a non-looping track finishes, not before it starts or while paused
-int last_trackend = trackend; // track-end plan (2d): detect a mode change to re-apply it to the current track
+int last_trackend = trackend; // track-end plan (2d): detect a mode change to re-apply it to the current track (library list only; the playlist list needs no re-apply, so no shadow)
 while(true)
 {
 wait(5);
@@ -297,7 +306,7 @@ enforce_abloop(); // keep the A-to-B loop running every frame, on any tab
 // Track-end plan (2a): when a non-looping track finishes, act on the "When a track ends" mode. Skipped in Repeat-the-track (trackend 0, loops in the engine) and while an A-B loop is active; the latch fires it only on the play->end transition, and items.paused tells a finished track from a paused one.
 bool np = musicpool.sound_is_playing(musicslot);
 if(np) track_was_playing = true;
-else if(track_was_playing and !musicpool.items[musicslot].paused and trackend != 0 and abloopactive == 0) { track_was_playing = false; handle_track_end(); }
+else if(track_was_playing and !musicpool.items[musicslot].paused and !loop_current_track() and abloopactive == 0) { track_was_playing = false; handle_track_end(); } // fires for any non-looping track; !loop_current_track() covers both the library non-repeat modes (trackend != 0) and every playlist mode (never looped)
 int node = f.get_tree_activated_item(tree);
 if(node >= 0)
 {
@@ -379,7 +388,8 @@ prefs.set_checkbox_mark(pausecheck, pausemusicunfocused==1);
 for(uint pv=0; pv<speedvals.length(); pv++) { if(speedvals[pv]==adjusttime) { prefs.set_list_position(speedlist, pv, false); last_speedpos = pv; break; } } last_speed = adjusttime;
 for(uint sv=0; sv<seekvals.length(); sv++) { if(seekvals[sv]==int(SEEK_AMOUNT)) { prefs.set_list_position(seeklist, sv, false); last_seekpos = sv; break; } } last_seek = SEEK_AMOUNT;
 int stidx = tabnames.find(startuptab); if(stidx >= 0) prefs.set_list_position(startuptablist, stidx, false);
-prefs.set_list_position(trackendlist, trackend, false);
+prefs.set_list_position(trackendlist, trackend, false); last_trackend = trackend; // Playlists (3): both track-end lists revert to their reloaded values
+prefs.set_list_position(pltrackendlist, playlisttrackend, false);
 // Output device: readpreffs only re-points it when the saved name is non-empty, so a saved "default" (empty name) would leave a live device in place. Recompute here from the saved name, falling back to the first device (1) when it is empty or missing, and set both the engine and the list so a reload can revert off a live device.
 int devidx = 1;
 if(outputdevice != "") { int found = devices.find(outputdevice); if(found > 0) devidx = found; }
@@ -559,10 +569,16 @@ else if(adjusttime != last_speed) { last_speed = adjusttime; for(uint pv=0; pv<s
 // Startup tab list, one-way mirror into startuptab (no key sets it); only read at the next launch. Stored by name.
 int stpos = prefs.get_list_position(startuptablist);
 if(stpos >= 0 and stpos < int(tabnames.length())) startuptab = tabnames[stpos];
-// Playback "When a track ends" list, one-way mirror into trackend (the list index); Section 1 stores/syncs only, Section 2 acts on it.
+/* Playback Transitions, the two "when a track ends" lists (Playlists 3). Both always show. The library list is a
+one-way mirror into trackend, keeping the 2d live re-apply of the loop flag when it changes (which only has a
+visible effect during library playback, since loop_current_track() ignores trackend while a playlist plays). The
+playlist list is a one-way mirror into playlisttrackend; nothing re-applies on change, as a playlist track never
+loops and the mode is read fresh at the next track end. */
 int tepos = prefs.get_list_position(trackendlist);
 if(tepos >= 0) trackend = tepos;
-if(trackend != last_trackend) { last_trackend = trackend; reapply_loop_for_mode(); } // 2d: a mid-track mode change takes effect on the current track at once
+if(trackend != last_trackend) { last_trackend = trackend; reapply_loop_for_mode(); } // 2d: a mid-track mode change takes effect on the current library track at once
+int plpos = prefs.get_list_position(pltrackendlist);
+if(plpos >= 0) playlisttrackend = plpos;
 // Audio: switch the output device when the list selection changes; follow the master volume slider (but don't fight an active unfocus-mute).
 int dp = prefs.get_list_position(devlist);
 if(dp >= 0 and (dp+1) != sound_output_device)

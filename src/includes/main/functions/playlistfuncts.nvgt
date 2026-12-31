@@ -126,3 +126,31 @@ int pick = playable[random(0, playable.length()-1)];
 if(playable.length()>1) { while(pick==playlistindex) pick = playable[random(0, playable.length()-1)]; } // avoid repeating the current track when another is available
 play_from_playlist(playlistname, pick);
 }
+/* Playlists plan (3.1), Section 3: step forward to the next resolvable entry WITHOUT wrapping (for Stop after the
+playlist). Returns true if it advanced and played, false at the end of the playlist with the current track left
+alone. The wrapping advance for Repeat the playlist is playlist_advance. */
+bool playlist_advance_no_wrap()
+{
+string[] entries = playlist_entries(playlistname);
+int count = entries.length();
+for(int idx=playlistindex+1; idx<count; idx++)
+{
+string[] parts = string_split(entries[idx], "|"); // track|album|artist
+if(parts.length()==3 and resolve_track_file(parts[2], parts[1], parts[0]) != "")
+{
+play_from_playlist(playlistname, idx);
+return true;
+}
+}
+return false;
+}
+/* Playlists plan (3.1), Section 3: what happens when a playlist track finishes, dispatched on playlisttrackend
+(0 repeat the playlist, 1 shuffle the playlist, 2 stop after the playlist). Repeat advances in order and wraps at
+the end; shuffle plays a random entry; stop plays through in order and then stops, announcing "playlist finished"
+at the end. Called by handle_track_end when playlistmode==1. */
+void handle_playlist_track_end()
+{
+if(playlisttrackend==0) playlist_advance(); // Repeat the playlist: next in order, wrapping at the end
+else if(playlisttrackend==1) playlist_shuffle(); // Shuffle the playlist: a random entry
+else if(!playlist_advance_no_wrap()) speak("playlist finished"); // Stop after the playlist: play through, then stop at the end
+}
