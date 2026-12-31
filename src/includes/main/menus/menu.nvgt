@@ -2,7 +2,7 @@
 tab panel. The Player tab holds the keyboard area, which carries all the live keys. A separate Actions tab (before Controls)
 holds a "shortcuts" tree of frequently-used actions (previous, next, shuffle, each expandable to artist/album/track,
 plus play/pause whose label follows the state, rewind, restart, fast forward, the A-to-B loop, and reload/save session),
-whose leaves call the same act_* helpers the keys use, so a leaf and its key behave identically and sound the same. The Library tab holds the full "Music" tree
+whose leaves call the same act_* helpers the keys use, so a leaf and its key behave identically and sound the same. The Library tab holds the full "Artists" tree
 (Section 2) of artist/album/track, where Enter or Space on a track leaf plays it via play_track() and the tree
 opens selected on the current track. The loop drives the form with monitor(); while the keyboard area is
 focused, handle_player_keys() (globals/music.nvgt) reads today's keys. No cancel button is created, so the
@@ -52,8 +52,8 @@ f.add_list_item(tabs, "Effects");
 f.add_list_item(tabs, "Preferences");
 int kbarea = f.create_keyboard_area("main");
 f.assign_to_tab(kbarea, tabs, 2);
-// The "Music" tree on the Library tab (artist > album > track). Track leaves carry "artist|album|file" ids; parents only expand.
-int musictree = f.create_tree_view("Music");
+// The "Artists" tree on the Library tab (artist > album > track; renamed from "Music" in 3.1 since it now holds only artists). Track leaves carry "artist|album|file" ids; parents only expand.
+int musictree = f.create_tree_view("Artists");
 int cur_track_node = -1;
 string[] libartists = find_directories("sounds/app/music/artists/*");
 sort_naturally(libartists);

@@ -191,6 +191,15 @@ effectsenabled=1;
 apply_music_fx();
 }
 }
+/* Playlists plan (3.1), Section 5: five Shift+letter quick actions for the single-shot playlist actions (the two bulk checkable-tree actions stay Actions-tab only). One-shot (key_pressed), guarded on Shift and off Control and Alt; the Shift guard is read before key_pressed so each key is read once, and each letter's plain use above carries a !shift guard. New (N), Rename (R), Delete (D), Add current track (A), remove current track (X, which already reads as "off" on the plain X). Below the applock gate, so the Y lock covers them. */
+if(shift_is_down() and !control_is_down() and !alt_is_down())
+{
+if(key_pressed(KEY_N)) act_playlist_new();
+if(key_pressed(KEY_R)) act_playlist_rename();
+if(key_pressed(KEY_D)) act_playlist_delete();
+if(key_pressed(KEY_A)) act_playlist_add_current();
+if(key_pressed(KEY_X)) act_playlist_remove_current();
+}
 if(control_is_down() and !shift_is_down() and !alt_is_down())
 {
 if(key_repeating(KEY_LEFT))
@@ -258,11 +267,11 @@ if(key_pressed(KEY_J))
 {
 pitch_step_up();
 }
-if (key_down(KEY_A))
+if (key_down(KEY_A) and !shift_is_down()) // !shift so Shift+A is free for "add current track to a playlist" (Playlists 5)
 {
 pan_scroll_down();
 }
-if (key_down(KEY_D))
+if (key_down(KEY_D) and !shift_is_down()) // !shift so Shift+D is free for "delete playlist" (Playlists 5)
 {
 pan_scroll_up();
 }
@@ -278,7 +287,7 @@ if (key_repeating(KEY_V))
 {
 speak("Music volume, " + musicvolume + " decibels");
 }
-if (key_repeating(KEY_N))
+if (key_repeating(KEY_N) and !shift_is_down()) // !shift so Shift+N is free for "new playlist" (Playlists 5)
 {
 speak("Music pan, " + musicpan);
 }
@@ -329,7 +338,7 @@ if(key_repeating(KEY_G))
 {
 act_shuffle_album();
 }
-if(key_repeating(KEY_R) and !alt_is_down())
+if(key_repeating(KEY_R) and !alt_is_down() and !shift_is_down()) // !shift so Shift+R is free for "rename playlist" (Playlists 5); !alt leaves Alt+R as restart
 {
 act_shuffle_artist();
 }
@@ -341,7 +350,7 @@ if(key_repeating(KEY_SPACE))
 {
 act_play_pause();
 }
-if(key_repeating(KEY_X))
+if(key_repeating(KEY_X) and !shift_is_down()) // !shift so Shift+X is free for "remove current track from a playlist" (Playlists 5)
 {
 if(pausefeedback==1 and resumefeedback==1 and seekfeedback==1 and skipfeedback==1 and shufflefeedback==1)
 {

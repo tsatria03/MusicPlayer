@@ -27,12 +27,13 @@ VERSION_NVGT = os.path.join(SRC_DIR, "includes", "version.nvgt")  # generated mi
 # the release as-is. lib holds the runtime DLLs and merges with whatever nvgt -c already placed there. data
 # holds the seeded effect presets (data/app/effects/<type>/default.mpf) that the Effects tab expects to find.
 ASSET_FOLDERS = ["docks", "lib", "sounds", "data"]
-# Under sounds/app/music are two container folders the app expects to exist, artists/ and playlists/. Their
-# contents are the user's own library and playlists: gitignored and NOT shipped. When bundling the sounds tree
-# we ship both containers as empty folders (skip_music drops their contents, and the makedirs below guarantees
-# the folders exist even if the source had no library) so the structure is present without any user music.
+# Under sounds/app/music the app expects one container folder to exist, artists/. Its contents are the user's
+# own library: gitignored and NOT shipped. When bundling the sounds tree we ship the container as an empty folder
+# (skip_music drops its contents, and the makedirs below guarantees it exists even if the source had no library)
+# so the structure is present without any user music. Playlists are NOT here: they live under data/app/playlists
+# as shipped data (the seeded default and favorite) and ride along with the data copy, not this sounds copy.
 MUSIC_DIR = os.path.join(ASSETS_DIR, "sounds", "app", "music")
-MUSIC_CONTAINERS = ["artists", "playlists"]  # shipped empty under sounds/app/music
+MUSIC_CONTAINERS = ["artists"]  # the one container shipped empty under sounds/app/music (playlists moved to data/app in 3.1)
 # settings.plr (saved preferences) and session.plr (saved session state) under data/main/config are the user's
 # runtime state; they are gitignored and must not ship, so the data copy skips them while still bundling the
 # seeded effect presets.
@@ -60,9 +61,9 @@ SILENT_SKIP = 2
 
 
 def skip_music(folder, names):
-    # copytree ignore callback: when it reaches a music container (sounds/app/music/artists or .../playlists),
-    # skip everything inside it, so the release ships the two containers as empty folders rather than the
-    # user's library and playlists.
+    # copytree ignore callback: when it reaches the music container (sounds/app/music/artists),
+    # skip everything inside it, so the release ships the container as an empty folder rather than the
+    # user's library.
     here = os.path.normcase(os.path.abspath(folder))
     containers = [os.path.normcase(os.path.abspath(os.path.join(MUSIC_DIR, c))) for c in MUSIC_CONTAINERS]
     if here in containers:

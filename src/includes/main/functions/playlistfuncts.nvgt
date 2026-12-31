@@ -213,10 +213,11 @@ string[] names = list_playlists();
 sort_naturally(names);
 if(names.length()==0) { speak("You have no playlists."); return ""; }
 setupmenu();
-m.intro_text = prompt;
+m.automatic_intro = false; // play the open sound and speak the prompt ourselves, like the exit prompt; otherwise monitor()'s auto-intro would fire intro() a second time and double the open sound
 m.add_items(names);
 m.add_item("cancel");
-m.intro();
+spool.play_stationary("sounds/main/ui/menu/open.ogg", false); // the menu-open sound, same as the exit prompt
+speak(prompt);
 while(true) { wait(5); if(m.monitor()) continue; break; }
 int sel = m.selected_item;
 if(sel < 0 or sel >= int(names.length())) { speak("canceled"); return ""; } // cancel item or escape: announce it here so every caller need not
