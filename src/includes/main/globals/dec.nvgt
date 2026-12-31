@@ -17,9 +17,9 @@ int fademode=1; // Audio preference (StrideRush "global volume fading"): 1 = fad
 int startrandom=0; // Playback preference (3.0): 1 = start on a random artist/album/track each launch, 0 = resume the last played track (default); checked only at launch, not on a Control+L session reload
 int trackend=0; // Playback preference (track-end plan): what happens when a track ends, 0-10 in the "When a track ends" list order (0 Repeat the track = default and today's gapless loop; 1-3 Repeat album/artist/library; 4-6 Shuffle album/artist/library; 7-10 Stop after track/album/artist/library)
 string outputdevice=""; // Audio tab: the chosen output device's name, matched back to an index at launch
-string artisttype="default";
-string albumtype="3dyw";
-string tracktype="music1";
+string artisttype=""; // empty is the "nothing chosen yet" sentinel: start_playback fails its find/file_exists guards on "" and falls back to a random artist, album and track, so these never name a folder that might not exist (the "play a random track on startup" path clears them to "" for the same reason)
+string albumtype="";
+string tracktype="";
 /* Playlists plan (3.1): the playback source. playlistmode is 0 while playing from the library and 1 while playing
 from a playlist; playing any library track returns it to 0 (Section 1b). playlistname and playlistindex track which
 playlist and which position is playing. playlisttrackend is the playlist's own "when a track ends" choice (0 repeat
