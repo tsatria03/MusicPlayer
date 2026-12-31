@@ -8,7 +8,7 @@ The app comes without any music, so you fill it with your own. Put your files un
 
 Moving around the app
 
-The app is laid out as a row of tabs: Library, Player, Actions, Controls, Effects and Preferences. Move between the tabs with the left and right arrow keys. Within a tab, press Tab to step forward through that tab's controls and Shift plus Tab to step back.
+The app is laid out as a row of tabs: Library, Playlist, Player, Actions, Controls, Effects and Preferences. Move between the tabs with the left and right arrow keys. Within a tab, press Tab to step forward through that tab's controls and Shift plus Tab to step back.
 
 Many of those controls also have an alt shortcut, so you can jump straight to one without tabbing to it. On the tab the control is on, hold alt and press the control's letter. Each control also speaks its shortcut when you land on it. The shortcuts, by tab:
 
@@ -21,7 +21,13 @@ The Player tab is special. It is a keyboard area that captures all of the live p
 
 Library tab
 
-The Library tab comes first and holds a tree called "Music" containing your whole collection, arranged by artist, then album, then track. Expand an artist to see its albums, expand an album to see its tracks, and press enter or space on a track to play it. The tree opens with the track you are currently playing already selected, so you always know where you are. The app still opens focused on the Player tab, one step to the right.
+The Library tab comes first and holds a tree called "Artists" containing your whole collection, arranged by artist, then album, then track. Expand an artist to see its albums, expand an album to see its tracks, and press enter or space on a track to play it. The tree opens with the track you are currently playing already selected, so you always know where you are. The app still opens focused on the Player tab.
+
+Playlist tab
+
+The Playlist tab comes right after Library and holds a tree called "Playlists". A playlist is your own list of tracks gathered from the library, in the order you choose. Expand a playlist to see its tracks, and press enter or space on a track to play it. Playing from here makes that playlist your current source, and the previous and next track keys then move through the playlist's order rather than through the album a track happens to live in.
+
+While a playlist is playing, some keys change. The previous and next track keys step through the playlist, and G shuffles to a random track within it. The artist and album keys, and the by-artist and by-library shuffle keys, do not apply to a playlist, so each one tells you so instead. Playing any track from the Library tab returns you to the library, where all the keys work as usual. You create and manage playlists from the Actions tab, and five quick keys are listed under "Playlists" in the keyboard commands below.
 
 Player tab
 
@@ -41,6 +47,7 @@ fast forward, to seek forward in the track.
 
 an A B loop section, with set A loop, set B loop, lengthen loop, shorten loop and clear AB loop, for the loop feature covered under "A-to-B loop" in the keyboard commands below.
 reload session and save session, to return to or store your saved session, covered under "Saving your session" in the keyboard commands below.
+playlist, which opens into the playlist actions: new playlist, add current track, add tracks, remove current track, remove tracks, rename playlist and delete playlist. New playlist, rename playlist and delete playlist act on a playlist you pick from a menu. Add current track and remove current track put the track you are playing into or out of a playlist you pick. Add tracks and remove tracks open a checkable list where you tick several at once, adding from your whole library or removing from the playlist's own contents.
 shuffle, which opens into album, artist and library, to play a random track from that scope.
 
 Controls tab
@@ -92,13 +99,21 @@ Enable global volume fading. When this is on, the music fades out by lowering it
 
 Playback
 
+This category expands into two sub-sections, General and Transitions.
+
+General:
+
 Seek amount: how far the Alt plus left and right arrows, and the rewind and fast forward items, jump. The choices are 1, 5, 10, 15, 20, 30, 45, 60 and 90 seconds. This is the same setting as Shift plus the number keys, and it starts at 5 seconds.
 
 Enable playback sounds. Turns the blips for pausing, resuming, seeking, skipping and shuffling on or off, the same as the X key.
 
 Play a random track on startup. This decides only which track the app opens on when you launch it, not what happens while you are playing or when a track finishes. When off, it opens on the last track you played, as it always has. When on, it instead opens on a random one: a random artist, then a random album, then a random track from it, while your saved volume, pan, pitch and effect still come back. Reloading your session with Control plus L still returns to your saved track. Off by default.
 
-When a track ends. Chooses what happens when the current track finishes, eleven choices in three families. Repeat: Repeat the track loops the current track, while Repeat the album, Repeat the artist and Repeat the library play in order through that scope and then wrap back to its start. Shuffle: Shuffle the album, Shuffle the artist and Shuffle the library play a random track from that scope each time, without end. Stop: Stop after the track, Stop after the album, Stop after the artist and Stop after the library play in order through that scope and then stop, saying track, album, artist or library finished. The default is Repeat the track, the way the app has always played. After it has stopped, press Space to replay that track, or an arrow or a shuffle key to move to another one. While paused, an arrow or a shuffle key changes the track but leaves it paused until you press Space.
+Transitions:
+
+When a track ends in the library. Chooses what happens when the current track finishes while you are playing from the library, eleven choices in three families. Repeat: Repeat the track loops the current track, while Repeat the album, Repeat the artist and Repeat the library play in order through that scope and then wrap back to its start. Shuffle: Shuffle the album, Shuffle the artist and Shuffle the library play a random track from that scope each time, without end. Stop: Stop after the track, Stop after the album, Stop after the artist and Stop after the library play in order through that scope and then stop, saying track, album, artist or library finished. The default is Repeat the track, the way the app has always played. After it has stopped, press Space to replay that track, or an arrow or a shuffle key to move to another one. While paused, an arrow or a shuffle key changes the track but leaves it paused until you press Space.
+
+When a track ends in a playlist. Chooses what happens when the current track finishes while you are playing from a playlist, three choices. Repeat the playlist plays through the playlist in order and wraps back to the start. Shuffle the playlist plays a random track from the playlist each time, without end. Stop after the playlist plays through in order and then stops, saying playlist finished. This list keeps its own choice, separate from the library one above, and each applies only to its own kind of playback.
 
 Speech
 
@@ -181,6 +196,17 @@ Shuffle:
 O: play a random track from anywhere in your whole library.
 R: play a random track from anywhere in the current artist.
 G: shuffle to a random track in the current album.
+
+Playlists:
+
+Shift plus N: create a new playlist, asking you for a name.
+Shift plus A: add the track you are playing to a playlist you pick.
+Shift plus X: remove the track you are playing from a playlist you pick.
+
+Shift plus R: rename a playlist you pick.
+Shift plus D: delete a playlist you pick, after a yes or no confirmation.
+
+Adding or removing several tracks at once is done from the playlist actions on the Actions tab. When you are playing from a playlist, the previous and next track keys step through the playlist, G shuffles within it, and the artist and album arrows and the R and O shuffle keys do not apply, so each one says why. Playing any track from the Library tab returns you to the library.
 
 Playback and seeking:
 
