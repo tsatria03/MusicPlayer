@@ -4,6 +4,7 @@ Nothing is waiting here right now. New bugs, planned changes and anything still 
 
 ##These are the things that are already finished from earlier versions of the app.
 
+**Finished: Add a way to announce artist, album and track changes when a track changes on its own, alongside announcing them while you browse with the keys.
 **Finished: Add the ability to create playlists of your tracks and play from them.
 **Finished: Add the ability to name your music files anything, instead of requiring each track to be named starting with the word music.
 **Finished: Add a setting for what happens when a track ends: repeat, shuffle, or stop, at the track, album, artist, or library level.

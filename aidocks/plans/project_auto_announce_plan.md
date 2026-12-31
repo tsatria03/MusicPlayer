@@ -1,6 +1,6 @@
 ---
 name: project_auto_announce_plan
-description: PLANNED (not built) 3.1 feature — turn the three Speech Announcements checkboxes (announce artist/album/track changes) into three four-option lists (Off / While browsing with the keys / When a track changes on its own / Both), so changes that happen automatically (a track-end transition or a playlist advancing) can be spoken, not only the ones you make with the arrow keys (dev settled 2026-12-31)
+description: COMPLETE (shipped in 3.1, all three sections passed 2026-12-31) — turn the three Speech Announcements checkboxes (announce artist/album/track changes) into three four-option lists (Off / While browsing with the keys / When a track changes on its own / Both), so changes that happen automatically (a track-end transition or a playlist advancing) can be spoken, not only the ones you make with the arrow keys (dev settled 2026-12-31)
 metadata:
   type: project
 ---
@@ -33,9 +33,9 @@ A small 3.1 follow-up to the playlists work. Today the Speech category's Announc
 - Automatic: in handle_track_end (musicfuncts.nvgt) and handle_playlist_track_end (playlistfuncts.nvgt), snapshot artisttype/albumtype/tracktype BEFORE the advance, and after it, announce the levels that both changed and have the automatic bit (mode 2 or 3), as one labeled utterance (label plus name, track then album then artist, only the changed-and-enabled levels). The shuffle keys (G/R/O) stay silent on manual press as today; only the auto-advance paths announce, and they do not route through the arrow-ladder helpers, so there is no double-announce.
 - Test: with a level set to Automatic or Both, letting a track end under each Transitions mode (library and playlist) speaks the changed levels; with keys-only it stays silent on auto-advance but still speaks on arrow nav; Off stays silent; crossing into a new artist with all three enabled speaks once, not three clobbering announcements.
 
-## Section 3 — docks and memory (last)
+## Section 3 — docks and memory (last) (DONE, dev 2026-12-31: changelog entry added at the top of 3.1 (the tenth, at the cap), readme Announcements rewritten as the three lists, memory refreshed across globals_flags, feature_map, controls and code_map)
 
 - changelog.txt: one 3.1 entry, a change to existing settings, opening "Made it so" (the announce artist/album/track settings are now lists with four choices, off, while browsing with the keys, when a track changes on its own, or both, so the app can also speak changes it makes on its own). This would be the tenth entry in the 3.1 block, landing exactly on the minor cap of ten, so no room for more without merging ([[feedback_changelog_rules]]).
 - readme.txt: rewrite the three announce lines in the Speech Announcements section as the four-option lists, explaining the automatic case.
-- todo list.txt: no change (this was not a standing todo item; it is a new idea shipped in 3.1).
+- todo list.txt: added to the top of the finished section at the dev's request (2026-12-31), even though it was not a standing unfinished item: "Add a way to announce artist, album and track changes when a track changes on its own, alongside announcing them while you browse with the keys."
 - memory: project_globals_flags (the spoken* trio now 0-3 modes, not 0/1), project_feature_map (the three lists and the automatic announcements), project_controls (announcements now cover automatic changes too), project_code_map (the handle_*_track_end announce step) ([[project_feature_map]], [[project_controls]]).

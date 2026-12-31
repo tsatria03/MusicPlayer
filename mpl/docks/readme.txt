@@ -126,15 +126,13 @@ Preview voice: speaks a short line so you can hear the current voice.
 
 Announcements:
 
+Announce artist changes, Announce album changes and Announce track changes are each a list with four choices: Off, While browsing with the keys, When a track changes on its own, and Both. Off stays silent. While browsing with the keys speaks the new name as you move with the arrow ladder, artist on the left and right arrows, album on shift and the arrows, track on control and the arrows. When a track changes on its own speaks it when the app moves to a new track by itself, from a track-end transition or a playlist advancing. Both does each. The track list speaks on every automatic change, while the album and artist lists speak only when that level actually changes, so crossing into a new album or artist can add those. If more than one of them changes at once, they are spoken together as one phrase, each with its label, like track, then album, then artist. All three start on Off.
+
 Announce volume changes: when on, the app speaks the new volume as you change it with the keys. Off by default.
 Announce pitch changes: the same for pitch.
 Announce pan changes: the same for pan.
 
-Announce artist changes: when on, speaks the new artist as you move between artists with the left and right arrows. Off by default.
-Announce album changes: the same for albums, which you move between with shift and the arrows.
-Announce track changes: the same for tracks, which you move between with control and the arrows.
-
-The first three are separate from the V, N and H keys, which read the current volume, pan and pitch on demand and always work regardless of these settings.
+These last three are separate from the V, N and H keys, which read the current volume, pan and pitch on demand and always work regardless of these settings.
 
 Window
 
