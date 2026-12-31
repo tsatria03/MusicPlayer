@@ -1,6 +1,6 @@
 /* The main player form (Sections 1 and 2 of the forms rebuild). Builds the audio_form window and a Category
 tab panel. The Player tab holds the keyboard area, which carries all the live keys. A separate Actions tab (before Controls)
-holds a "shortcuts" tree of frequently-used actions (previous, next, shuffle, each expandable to artist/album/track,
+holds a "shortcuts" tree of frequently-used actions (previous, next, shuffle, previous and next expandable to track/album/artist and shuffle to album/artist/library,
 plus play/pause whose label follows the state, rewind, restart, fast forward, the A-to-B loop, and reload/save session),
 whose leaves call the same act_* helpers the keys use, so a leaf and its key behave identically and sound the same. The Library tab holds the full "Artists" tree
 (Section 2) of artist/album/track, where Enter or Space on a track leaf plays it via play_track() and the tree
@@ -86,14 +86,14 @@ f.assign_to_tab(playlisttree, tabs, 1);
 // The "shortcuts" tree on its own Actions tab (tab 3). Leaf ids drive the dispatch below; parents have no id and only expand.
 int tree = f.create_tree_view("shortcuts");
 int n_prev = f.add_tree_item(tree, -1, "previous");
-f.add_tree_item(tree, n_prev, "artist", "prev_artist");
+f.add_tree_item(tree, n_prev, "track", "prev_track"); // finest-first order (track, album, artist) to match the shuffle node (3.1)
 f.add_tree_item(tree, n_prev, "album", "prev_album");
-f.add_tree_item(tree, n_prev, "track", "prev_track");
+f.add_tree_item(tree, n_prev, "artist", "prev_artist");
 int n_playpause = f.add_tree_item(tree, -1, "pause", "play_pause");
 int n_next = f.add_tree_item(tree, -1, "next");
-f.add_tree_item(tree, n_next, "artist", "next_artist");
+f.add_tree_item(tree, n_next, "track", "next_track"); // finest-first order, matching previous and shuffle (3.1)
 f.add_tree_item(tree, n_next, "album", "next_album");
-f.add_tree_item(tree, n_next, "track", "next_track");
+f.add_tree_item(tree, n_next, "artist", "next_artist");
 f.add_tree_item(tree, -1, "rewind", "seek_back");
 f.add_tree_item(tree, -1, "restart", "restart");
 f.add_tree_item(tree, -1, "fast forward", "seek_forward");

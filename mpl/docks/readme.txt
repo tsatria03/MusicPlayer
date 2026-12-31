@@ -37,9 +37,9 @@ Actions tab
 
 The Actions tab holds a list called "shortcuts," a set of the most common actions you can arrow through and run with enter instead of remembering a key:
 
-previous, which opens into artist, album and track, to step back by that amount.
+previous, which opens into track, album and artist, to step back by that amount.
 play or pause, whose label follows what the music is doing.
-next, which also opens into artist, album and track.
+next, which also opens into track, album and artist.
 
 rewind, to seek backward in the track.
 restart, to start the current track over.
