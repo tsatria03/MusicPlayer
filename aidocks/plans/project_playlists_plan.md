@@ -38,7 +38,7 @@ Split into 1a (the tab and foundation) and 1b (moving and leaving), each indepen
 - Returning to the library: play_track (and the other library play points) set playlistmode back to 0, so playing any track from the Library tab leaves the playlist automatically.
 - Test: while playing from a playlist, previous and next step through the playlist's order, not the album the song lives in; playing a track from the Library tab's Artists tree returns to library playback and the arrows navigate the library again.
 
-## Section 2 — In-playlist key behaviour
+## Section 2 — In-playlist key behaviour (PASSED, dev 2026-12-31)
 
 - While playlistmode==1: the artist arrows speak "You cannot play artists in a playlist" and do nothing; the album arrows speak "You cannot play albums in a playlist"; the track-level previous/next call playlist_prev/playlist_advance; G calls a shuffle-within-playlist (a random entry); R speaks "You cannot shuffle by artist in a playlist"; O speaks "You cannot shuffle by library in a playlist". All still sit under the applock gate, so no Y-lock wiring is needed ([[project_controls]]).
 - Test: while a playlist plays, each arrow level and each shuffle key behaves as above; the track keys and G work, the others speak their lines; none of it fires during ordinary library playback.

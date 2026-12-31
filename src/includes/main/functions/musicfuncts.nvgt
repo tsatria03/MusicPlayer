@@ -201,21 +201,25 @@ track-end plan (2d) they act whenever a track is selected (tracktype set), in an
 stopped); the change helpers keep the new track paused if you were paused. */
 void act_prev_artist()
 {
+if(playlistmode==1) { speak("You cannot play artists in a playlist"); return; } // Playlists (2): artist navigation is meaningless while a playlist is the source
 if(skipfeedback==1) feedbackpool.play_stationary("sounds/main/misc/control/choose.ogg",false);
 if(tracktype != "") { change_artist(1); if(spokenartist==1) speak(artisttype); } // Speech Announcements (3.0): speak the new artist when on
 }
 void act_next_artist()
 {
+if(playlistmode==1) { speak("You cannot play artists in a playlist"); return; }
 if(skipfeedback==1) feedbackpool.play_stationary("sounds/main/misc/control/choose.ogg",false);
 if(tracktype != "") { change_artist(2); if(spokenartist==1) speak(artisttype); }
 }
 void act_prev_album()
 {
+if(playlistmode==1) { speak("You cannot play albums in a playlist"); return; } // Playlists (2): album navigation is meaningless while a playlist is the source
 if(skipfeedback==1) feedbackpool.play_stationary("sounds/main/misc/control/choose.ogg",false);
 if(tracktype != "") { change_album(1); if(spokenalbum==1) speak(albumtype); } // Speech Announcements (3.0): speak the new album when on
 }
 void act_next_album()
 {
+if(playlistmode==1) { speak("You cannot play albums in a playlist"); return; }
 if(skipfeedback==1) feedbackpool.play_stationary("sounds/main/misc/control/choose.ogg",false);
 if(tracktype != "") { change_album(2); if(spokenalbum==1) speak(albumtype); }
 }
@@ -238,15 +242,18 @@ Guarded on a playing track like before; 2d relaxes that so they also work from a
 void act_shuffle_album()
 {
 if(shufflefeedback==1) feedbackpool.play_stationary("sounds/main/misc/control/shake"+random(1,2)+".ogg",false);
+if(playlistmode==1) { playlist_shuffle(); return; } // Playlists (2): G shuffles within the playlist instead of within the album
 if(tracktype != "") shuffle_current(3);
 }
 void act_shuffle_artist()
 {
+if(playlistmode==1) { speak("You cannot shuffle by artist in a playlist"); return; } // Playlists (2): no artist scope while a playlist is the source
 if(shufflefeedback==1) feedbackpool.play_stationary("sounds/main/misc/control/shake"+random(1,2)+".ogg",false);
 if(tracktype != "") play_random_in_artist();
 }
 void act_shuffle_library()
 {
+if(playlistmode==1) { speak("You cannot shuffle by library in a playlist"); return; } // Playlists (2): no library scope while a playlist is the source
 if(shufflefeedback==1) feedbackpool.play_stationary("sounds/main/misc/control/shake"+random(1,2)+".ogg",false);
 if(tracktype != "") play_random_in_library();
 }

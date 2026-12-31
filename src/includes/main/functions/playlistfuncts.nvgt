@@ -106,3 +106,23 @@ return;
 }
 void playlist_prev() { playlist_step(1); }
 void playlist_advance() { playlist_step(2); }
+/* Playlists plan (3.1), Section 2: play a random entry from the current playlist (the G key while a playlist is
+the source). Gathers the resolvable entries, skipping stale pointers, then picks one at random, avoiding the entry
+already playing when another is available, the way the library's random track shuffle does. Does nothing if no
+entry resolves. */
+void playlist_shuffle()
+{
+string[] entries = playlist_entries(playlistname);
+int count = entries.length();
+if(count == 0) return;
+int[] playable;
+for(int i=0; i<count; i++)
+{
+string[] parts = string_split(entries[i], "|"); // track|album|artist
+if(parts.length()==3 and resolve_track_file(parts[2], parts[1], parts[0]) != "") playable.insert_last(i);
+}
+if(playable.length()==0) return;
+int pick = playable[random(0, playable.length()-1)];
+if(playable.length()>1) { while(pick==playlistindex) pick = playable[random(0, playable.length()-1)]; } // avoid repeating the current track when another is available
+play_from_playlist(playlistname, pick);
+}
