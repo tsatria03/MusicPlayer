@@ -22,6 +22,7 @@ return true;
 }
 return false;
 }
+
 double clamp(double value, double min, double max)
 {
 value=value<min? min:value;
@@ -36,6 +37,7 @@ double max(double a, double b)
 {
 return (a > b) ? a : b;
 }
+
 string format_time(float milliseconds)
 {
     int totalSeconds = int(milliseconds / 1000.0);
@@ -61,10 +63,16 @@ string strip_directory(string path)
         return path.substr(lastSlash + 1);
     return path;
 }
+
 /* Split text into lines, tolerating CRLF, CR or LF endings. Used by the effect-preset reader (savefuncts.nvgt). */
 string[] split_lines(string content)
 {
 string normalized = string_replace(content, "\r\n", "\n", true);
 normalized = string_replace(normalized, "\r", "\n", true);
 return string_split(normalized, "\n", true);
+}
+
+void sort_naturally(array<string>& inout arr)
+{
+if(arr.length() > 1) arr.sort(natural_number_sort); // guard: the engine sort crashes on an empty list
 }

@@ -33,19 +33,19 @@ f.assign_to_tab(kbarea, tabs, 1);
 int musictree = f.create_tree_view("Music");
 int cur_track_node = -1;
 string[] libartists = find_directories("sounds/app/music/artists/*");
-libartists.sort(natural_number_sort);
+sort_naturally(libartists);
 for(uint la=0; la<libartists.length(); la++)
 {
 int an = f.add_tree_item(musictree, -1, libartists[la]);
 f.set_tree_item_activatable(musictree, an, false);
 string[] libalbums = find_directories("sounds/app/music/artists/" + libartists[la] + "/albums/*");
-libalbums.sort(natural_number_sort);
+sort_naturally(libalbums);
 for(uint lb=0; lb<libalbums.length(); lb++)
 {
 int bn = f.add_tree_item(musictree, an, libalbums[lb]);
 f.set_tree_item_activatable(musictree, bn, false);
 string[] libtracks = list_tracks(libartists[la], libalbums[lb]);
-libtracks.sort(natural_number_sort);
+sort_naturally(libtracks);
 for(uint lt=0; lt<libtracks.length(); lt++)
 {
 string tf = strip_directory(libtracks[lt]);

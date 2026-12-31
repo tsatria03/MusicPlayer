@@ -1,4 +1,5 @@
 New in 3.1.
+Fixed a bug where the app could crash on launch if one of your artists had no albums, or an album had no tracks. It now silently skips empty folders.
 Added the ability to name your music files anything. As long as they are ogg, mp3 or wav files, they no longer have to start with the word music.
 Made it so the U key now turns the adjustment sounds on or off, instead of the B key.
 Made it so your music is now organised with two extra folders: an albums folder inside each artist, and a tracks folder inside each album that holds the files. If you add your own music, use this layout, which the adding your own music section of the readme explains.

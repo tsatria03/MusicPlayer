@@ -13,7 +13,7 @@ if(albums.length()==0) return;
 if(albums.find(albumtype) < 0) albumtype = albums[random(0, albums.length() - 1)]; // saved album gone under this artist: random
 string[] tracks = list_tracks(artisttype, albumtype);
 if(tracks.length()==0) return;
-tracks.sort(natural_number_sort);
+sort_naturally(tracks);
 if(!file_exists("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/" + tracktype)) tracktype = strip_directory(tracks[random(0, tracks.length() - 1)]); // saved track gone: random
 musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/" + tracktype, loop_current_track());
 musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch);
