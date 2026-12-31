@@ -1,6 +1,6 @@
 ---
 name: project_playlists_plan
-description: IN PROGRESS 3.1 feature — user playlists that reference library tracks (no copies); storage data/app/playlists/<name>/tracks.mpf (pointer lines track|album|artist, track extension-less); a Playlist tab to browse and play, a playlist category on the Actions tab to manage, a playback-source concept, in-playlist key rules, and two track-end lists (library and playlist) under Playback, Transitions. Sections 1-3 PASSED; 4-6 remain (dev, 2026-12-31)
+description: COMPLETE (shipped in 3.1, all six sections passed 2026-12-31) — user playlists that reference library tracks (no copies); storage data/app/playlists/<name>/tracks.mpf (pointer lines track|album|artist, track extension-less); a Playlist tab to browse and play, a playlist category on the Actions tab to manage, a playback-source concept, in-playlist key rules, and two track-end lists (library and playlist) under Playback, Transitions. Sections 1-3 PASSED; 4-6 remain (dev, 2026-12-31)
 metadata:
   type: project
 ---
@@ -71,7 +71,7 @@ A playlist category node on the Actions shortcuts tree, just before shuffle, exp
 - The new playlist keys need no Y-lock-block wiring: they sit below the central applock gate like every other player key, so the Y lock disables them automatically.
 - Test: the five Shift keys fire their actions from the Player keyboard area and their plain counterparts still work unshifted (A/D pan, N pan readout, R shuffle artist, X playback sounds); the Library tab's tree announces as "Artists"; a build includes data/app/playlists/default and favorite; the app still runs with the renamed tree.
 
-## Section 6 — Docks and memory (last)
+## Section 6 — Docks and memory (last) (DONE, dev 2026-12-31: readme, todo list and the four changelog entries in; memory refreshed across sound layout, controls, globals, feature map, build pipeline, roadmap, code map, overview and the index. version_history deferred until the 3.1 block closes.)
 
 - changelog.txt: five 3.1 entries (exact wording settled here in the docks section): (1) playlists and the Playlist tab, with the in-playlist key behaviour folded in; (2) building and managing playlists from the Actions tab, with the five Shift keys folded into this entry (so no new changelog entry and the cap holds); (3) the when-a-track-ends setting's playlist modes; (4) the Library tree renamed to Artists; (5) the Preferences Playback restructure (dev, 2026-12-31): now a category with General and Transitions sub-sections, with the library and playlist track-end choices as two separate lists under Transitions. 3.1 already holds five entries before this feature (empty-folder fix, flexible filenames, U key, albums/tracks reorg, ships without music), so ten total, at the minor cap of ten; if a sixth is wanted, fold (5) into (3) to stay within the cap.
 - readme.txt: a Playlists section (what a playlist is, the Playlist tab, playing from one, the in-playlist key messages), the Actions-tab playlist management, the five Shift keys (Shift+N/R/D new/rename/delete, Shift+A/X add/remove the current track), the three playlist track-end modes, the Playback category's new General and Transitions sub-sections with the two separate track-end lists (library and playlist), and update the line that calls the Library tree "Music" to "Artists".
