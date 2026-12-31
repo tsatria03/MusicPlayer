@@ -260,19 +260,26 @@ int configurebtn = prefs.create_button("&Configure voice");
 int previewbtn = prefs.create_button("Previe&w voice");
 prefs.assign_to_tree_node(configurebtn, sectree, speechgennode);
 prefs.assign_to_tree_node(previewbtn, sectree, speechgennode);
-// Announcements: six independent toggles, default off, one-way mirrors (below). Three speak the value while adjusting volume/pitch/pan (V/N/H readout keys do not depend on these); three speak the new name when changing artist (Left/Right), album (Shift+arrows) or track (Control+arrows).
+/* Announcements. Lists before checkboxes (control order): three four-option lists for artist/album/track changes (Off / While browsing with the keys / When a track changes on its own / Both, 3.1), then three value-adjust checkboxes that speak the value while adjusting volume/pitch/pan (V/N/H readout keys do not depend on these). The three spoken* name globals are now 0-3 modes; all six are one-way mirrors below (no key sets them). */
+string[] announceopts = {"Off", "While browsing with the keys", "When a track changes on its own", "Both"};
+int spokenartistlist = prefs.create_list("Announce artist changes");
+for(uint ao=0; ao<announceopts.length(); ao++) prefs.add_list_item(spokenartistlist, announceopts[ao]);
+prefs.set_list_position(spokenartistlist, spokenartist, false);
+int spokenalbumlist = prefs.create_list("Announce album changes");
+for(uint ao=0; ao<announceopts.length(); ao++) prefs.add_list_item(spokenalbumlist, announceopts[ao]);
+prefs.set_list_position(spokenalbumlist, spokenalbum, false);
+int spokentracklist = prefs.create_list("Announce track changes");
+for(uint ao=0; ao<announceopts.length(); ao++) prefs.add_list_item(spokentracklist, announceopts[ao]);
+prefs.set_list_position(spokentracklist, spokentrack, false);
 int spokenvolcheck = prefs.create_checkbox("Announce volume changes", spokenvolume==1);
 int spokenpitchcheck = prefs.create_checkbox("Announce pitch changes", spokenpitch==1);
 int spokenpancheck = prefs.create_checkbox("Announce pan changes", spokenpan==1);
-int spokenartistcheck = prefs.create_checkbox("Announce artist changes", spokenartist==1);
-int spokenalbumcheck = prefs.create_checkbox("Announce album changes", spokenalbum==1);
-int spokentrackcheck = prefs.create_checkbox("Announce track changes", spokentrack==1);
+prefs.assign_to_tree_node(spokenartistlist, sectree, speechannnode);
+prefs.assign_to_tree_node(spokenalbumlist, sectree, speechannnode);
+prefs.assign_to_tree_node(spokentracklist, sectree, speechannnode);
 prefs.assign_to_tree_node(spokenvolcheck, sectree, speechannnode);
 prefs.assign_to_tree_node(spokenpitchcheck, sectree, speechannnode);
 prefs.assign_to_tree_node(spokenpancheck, sectree, speechannnode);
-prefs.assign_to_tree_node(spokenartistcheck, sectree, speechannnode);
-prefs.assign_to_tree_node(spokenalbumcheck, sectree, speechannnode);
-prefs.assign_to_tree_node(spokentrackcheck, sectree, speechannnode);
 // Window category: three checkboxes that mute or pause when another window has the focus (globals/focus.nvgt). All default off.
 int winnode = prefs.add_tree_item(sectree, -1, "Window");
 int muteaudiocheck = prefs.create_checkbox("Mute the audio when the window is not focused", muteaudiounfocused==1);
@@ -405,9 +412,9 @@ prefs.set_checkbox_mark(startrandomcheck, startrandom==1);
 prefs.set_checkbox_mark(spokenvolcheck, spokenvolume==1);
 prefs.set_checkbox_mark(spokenpitchcheck, spokenpitch==1);
 prefs.set_checkbox_mark(spokenpancheck, spokenpan==1);
-prefs.set_checkbox_mark(spokenartistcheck, spokenartist==1);
-prefs.set_checkbox_mark(spokenalbumcheck, spokenalbum==1);
-prefs.set_checkbox_mark(spokentrackcheck, spokentrack==1);
+prefs.set_list_position(spokenartistlist, spokenartist, false); // 3.1: the announce-change lists revert to their reloaded 0-3 modes
+prefs.set_list_position(spokenalbumlist, spokenalbum, false);
+prefs.set_list_position(spokentracklist, spokentrack, false);
 prefs.set_checkbox_mark(muteaudiocheck, muteaudiounfocused==1);
 prefs.set_checkbox_mark(mutespeechcheck, mutespeechunfocused==1);
 prefs.set_checkbox_mark(pausecheck, pausemusicunfocused==1);
@@ -565,9 +572,9 @@ fademode = prefs.is_checked(fadecheck) ? 1 : 0; // Audio quit-fade style; no key
 spokenvolume = prefs.is_checked(spokenvolcheck) ? 1 : 0; // Speech Announcements (3.0): plain one-way mirrors, since no key toggles these
 spokenpitch = prefs.is_checked(spokenpitchcheck) ? 1 : 0;
 spokenpan = prefs.is_checked(spokenpancheck) ? 1 : 0;
-spokenartist = prefs.is_checked(spokenartistcheck) ? 1 : 0;
-spokenalbum = prefs.is_checked(spokenalbumcheck) ? 1 : 0;
-spokentrack = prefs.is_checked(spokentrackcheck) ? 1 : 0;
+int sar = prefs.get_list_position(spokenartistlist); if(sar >= 0) spokenartist = sar; // 3.1: the three name-announce lists mirror one-way into their 0-3 mode
+int sal = prefs.get_list_position(spokenalbumlist); if(sal >= 0) spokenalbum = sal;
+int str = prefs.get_list_position(spokentracklist); if(str >= 0) spokentrack = str;
 // Audio "enable global audio effects": two-way synced with the Alt+E toggle (effectsenabled), like the sound-toggle checkboxes. Toggling either applies the change to the mixers.
 int eff_cb = prefs.is_checked(effectcheck) ? 1 : 0;
 if(eff_cb != last_effectchk) { effectsenabled = eff_cb; last_effectchk = eff_cb; apply_music_fx(); }

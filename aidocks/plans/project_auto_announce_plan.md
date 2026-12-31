@@ -20,7 +20,7 @@ A small 3.1 follow-up to the playlists work. Today the Speech category's Announc
 - Automatic spoken format: when an auto-advance changes more than one enabled level at once, speak ONE utterance (so speech does not interrupt itself), built from only the levels that both changed and are enabled, each as a short label plus the name, in track, album, artist order: "track Nila", or "track Nila, album kids tamil rhymes", or "track Nila, album kids tamil rhymes, artist indian". The automatic side is labeled (the manual side keeps its bare name per level), since an automatic change could be any level and needs disambiguating. Track leads because the new track is what is now playing.
 - Control order: follow [[feedback_form_control_order]] (lists before checkboxes), so the three lists move ABOVE the three value-adjust checkboxes in the Announcements node. New node order: Announce artist / album / track changes (the three lists), then Announce volume / pitch / pan changes (the three checkboxes).
 
-## Section 1 — the three lists, storage and persistence
+## Section 1 — the three lists, storage and persistence (PASSED, dev 2026-12-31)
 
 - dec.nvgt: redocument spokenartist/spokenalbum/spokentrack as mode indices 0-3 (0 Off, 1 keys, 2 automatic, 3 both), default 0. No new globals.
 - menu.nvgt, Speech > Announcements: replace the three create_checkbox calls with three create_list calls, each adding the four items in order, and set each list's position from its global. Place the three lists before the three value-adjust checkboxes (control order). Keep the Alt accelerators off these (the node's controls carry none today).
