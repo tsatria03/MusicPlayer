@@ -11,7 +11,7 @@ if(artists.find(artisttype) < 0) artisttype = artists[random(0, artists.length()
 string[] albums = find_directories("sounds/app/music/artists/" + artisttype + "/albums/*");
 if(albums.length()==0) return;
 if(albums.find(albumtype) < 0) albumtype = albums[random(0, albums.length() - 1)]; // saved album gone under this artist: random
-string[] tracks = find_files("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/music*");
+string[] tracks = list_tracks(artisttype, albumtype);
 if(tracks.length()==0) return;
 tracks.sort(natural_number_sort);
 if(!file_exists("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/" + tracktype)) tracktype = strip_directory(tracks[random(0, tracks.length() - 1)]); // saved track gone: random

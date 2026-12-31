@@ -1,6 +1,6 @@
 ---
 name: project_flexible_filenames_plan
-description: PLANNED (not built) 3.1 feature — let music track files be named anything, removing the "music*" glob requirement; match by audio extension, strictly ogg, mp3 and wav (dev, 2026-12-30); one code section plus a docks-and-memory section
+description: 3.1 feature, Section 1 (code) DONE and PASSED 2026-12-30, Section 2 (docks and memory) pending — let music track files be named anything, removing the "music*" glob requirement; match by audio extension, strictly ogg, mp3 and wav (dev, 2026-12-30); one code section plus a docks-and-memory section
 metadata:
   type: project
 ---
@@ -11,13 +11,14 @@ Decided (dev, 2026-12-30): the audio allowlist is strictly ogg, mp3 and wav. No 
 
 Mechanism: the "music" prefix is forced only by the track-file glob; nothing downstream assumes it, since each track is stored and matched by its full filename (tracktype). So the whole change lives in the file-listing step. BASS detects format by file content, not extension, so the extension filter only decides which files the app will attempt to list and play.
 
-## Section 1 — core (code only)
+## Section 1 — core (code only) — DONE and PASSED 2026-12-30
 
 - Add a helper in functions/musicfuncts.nvgt: `string[] list_tracks(string artist, string album)`. It builds the base path "sounds/app/music/artists/" + artist + "/albums/" + album + "/tracks/", globs find_files(base + "*"), keeps only files whose lowercased extension is ogg, mp3 or wav (so cover art and other non-audio files are skipped), sorts the result with natural_number_sort, and returns the full paths (matching current find_files behaviour, so callers still strip_directory for the filename).
 - Route every track-listing spot through the helper, dropping the inline find_files(".../tracks/music*") and its separate sort. The spots (about eleven): in musicfuncts.nvgt — get_new_track, change_album, change_artist, advance_in_order (its album and artist branches), wrap_to_scope_start, play_random_in_artist, play_random_in_library; in globals/music.nvgt — the start_playback resume; in menus/menu.nvgt — the Library tree build (uses libartists[la] and libalbums[lb]).
 - Leave the artist and album directory globs (artists/* and artists/<artist>/albums/*) unchanged; only the track-file glob changes.
 - Result: any filename works; track order is by filename under the natural-number sort (so music1..music10 still order correctly, and arbitrary names sort sensibly).
 - Test: the existing library still plays (its names are music*, which still match); drop a differently-named ogg, mp3 or wav into an album's tracks folder and confirm it appears in the Library tree and plays; put a non-audio file (for example a .txt or an image) in a tracks folder and confirm it is ignored.
+- DONE and PASSED (2026-12-30): all three checks passed on the dev's machine. The existing music* library was unchanged; a freely-named album (artist habica, album "tamil rhymes", twenty arbitrarily-named .mp3 tracks, with a space in the album name) appeared and played; a New File.txt dropped in a tracks folder was ignored. Two NVGT traps were hit and fixed during the build: the local array could not be named `out` (reserved word), and the append method is insert_last, not insertLast ([[project_nvgt_gotchas]], both recorded there).
 
 ## Section 2 — docks and memory (last, [[feedback_docks_section_last]])
 

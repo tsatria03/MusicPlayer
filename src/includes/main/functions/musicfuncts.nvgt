@@ -80,9 +80,28 @@ albumindex=newindex;
 }
 return albumlist[albumindex];
 }
+/* Flexible filenames plan (3.1): list the audio track files in an album's tracks folder, replacing the old
+find_files(".../tracks/music*") glob so track files no longer have to start with the word "music". Keeps only
+ogg, mp3 and wav (case-insensitive by the last four characters), so cover art and other non-audio files in the
+folder are ignored. Returns full paths like find_files did, so every caller still strip_directorys for the name
+and sorts the result with natural_number_sort as before. */
+string[] list_tracks(string artist, string album)
+{
+string base = "sounds/app/music/artists/" + artist + "/albums/" + album + "/tracks/";
+string[] found = find_files(base + "*");
+string[] result;
+for(uint i=0; i<found.length(); i++)
+{
+string low = found[i].lower();
+if(low.length() < 4) continue;
+string ext = low.substr(low.length() - 4);
+if(ext == ".ogg" or ext == ".mp3" or ext == ".wav") result.insert_last(found[i]);
+}
+return result;
+}
 string get_new_track(string track, int direction)
 {
-    string[] tracklist = find_files("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/music*");    
+    string[] tracklist = list_tracks(artisttype, albumtype);    
 tracklist.sort(natural_number_sort);
     if (tracklist.length() == 0)
         return track;
@@ -143,7 +162,7 @@ void change_album(int direction)
 bool waspaused = (musicslot >= 0 and musicpool.items[musicslot].paused);
 clear_abloop_silent();
 albumtype = get_new_album(albumtype, direction);
-string[] tracks = find_files("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/music*");
+string[] tracks = list_tracks(artisttype, albumtype);
 tracks.sort(natural_number_sort);
 if (tracks.length() > 0)
 {
@@ -164,7 +183,7 @@ albums.sort(natural_number_sort);
 if (albums.length() > 0)
 {
 albumtype = albums[0];
-string[] tracks = find_files("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/music*");
+string[] tracks = list_tracks(artisttype, albumtype);
 tracks.sort(natural_number_sort);
 if (tracks.length() > 0)
 tracktype = strip_directory(tracks[0]);
@@ -310,7 +329,7 @@ artist's first album and first track. Returns true if it advanced, false at the 
 unchanged. Shared by the Repeat family (wrap at the boundary) and later the Stop family. */
 bool advance_in_order(int scope)
 {
-string[] tracks = find_files("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/music*");
+string[] tracks = list_tracks(artisttype, albumtype);
 tracks.sort(natural_number_sort);
 int tidx = -1;
 for(uint i=0; i<tracks.length(); i++) { if(strip_directory(tracks[i])==tracktype) { tidx=i; break; } }
@@ -322,7 +341,7 @@ int aidx = albums.find(albumtype);
 if(aidx >= 0 and aidx < int(albums.length())-1)
 {
 albumtype = albums[aidx+1];
-string[] at = find_files("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/music*");
+string[] at = list_tracks(artisttype, albumtype);
 at.sort(natural_number_sort);
 if(at.length() > 0) tracktype = strip_directory(at[0]);
 return true;
@@ -336,7 +355,7 @@ if(ridx >= 0 and ridx < int(artists.length())-1)
 artisttype = artists[ridx+1];
 string[] ra = find_directories("sounds/app/music/artists/" + artisttype + "/albums/*");
 ra.sort(natural_number_sort);
-if(ra.length() > 0) { albumtype = ra[0]; string[] rt = find_files("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/music*"); rt.sort(natural_number_sort); if(rt.length() > 0) tracktype = strip_directory(rt[0]); }
+if(ra.length() > 0) { albumtype = ra[0]; string[] rt = list_tracks(artisttype, albumtype); rt.sort(natural_number_sort); if(rt.length() > 0) tracktype = strip_directory(rt[0]); }
 return true;
 }
 return false;
@@ -357,7 +376,7 @@ string[] albums = find_directories("sounds/app/music/artists/" + artisttype + "/
 albums.sort(natural_number_sort);
 if(albums.length() > 0) albumtype = albums[0];
 }
-string[] tracks = find_files("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/music*");
+string[] tracks = list_tracks(artisttype, albumtype);
 tracks.sort(natural_number_sort);
 if(tracks.length() > 0) tracktype = strip_directory(tracks[0]);
 }
@@ -368,7 +387,7 @@ void play_random_in_artist()
 {
 bool waspaused = (musicslot >= 0 and musicpool.items[musicslot].paused);
 albumtype = get_new_album(albumtype, 3);
-string[] tracks = find_files("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/music*");
+string[] tracks = list_tracks(artisttype, albumtype);
 tracks.sort(natural_number_sort);
 if(tracks.length() > 0) tracktype = strip_directory(tracks[random(0, tracks.length()-1)]);
 play_track(artisttype, albumtype, tracktype);
@@ -381,7 +400,7 @@ artisttype = get_new_artist(artisttype, 3);
 string[] albums = find_directories("sounds/app/music/artists/" + artisttype + "/albums/*");
 albums.sort(natural_number_sort);
 if(albums.length() > 0) albumtype = albums[random(0, albums.length()-1)];
-string[] tracks = find_files("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/music*");
+string[] tracks = list_tracks(artisttype, albumtype);
 tracks.sort(natural_number_sort);
 if(tracks.length() > 0) tracktype = strip_directory(tracks[random(0, tracks.length()-1)]);
 play_track(artisttype, albumtype, tracktype);

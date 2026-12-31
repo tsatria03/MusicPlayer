@@ -8,7 +8,8 @@ metadata:
 MusicPlayer is written in NVGT (an AngelScript engine). These engine traps apply here as in the dev's other NVGT projects; the complete, battle-tested set lives in [[reference_striderush]]'s aidocks. The ones most likely to matter in this code:
 
 - Braceless if holds exactly one statement. A braceless branch followed by a second statement orphans the else and breaks the compile. Much of music.nvgt uses braceless `if(...) feedbackpool.play_stationary(...)` one-liners, so be careful adding a second line to one.
-- Reserved words: never name a variable out, in, inout, shared, final, from, or the same as a type (sound, any, joystick). This bites when adding globals to dec.nvgt.
+- Reserved words: never name a variable out, in, inout, shared, final, from, or the same as a type (sound, any, joystick). This bites when adding globals to dec.nvgt, and it bit the 3.1 list_tracks helper in musicfuncts.nvgt, whose local result array was first named `out` and failed to compile ("reserved keyword 'out'"); renamed to result.
+- NVGT's mutating array methods are snake_case, not AngelScript's camelCase: append with `array.insert_last(x)`, not insertLast (insertLast fails to compile). Assume snake_case for the others too (insert_at, remove_at, remove_last) and verify. The read-only calls used elsewhere in this code keep their plain names: `.length()`, `.find()`, `.sort()`. This bit the 3.1 list_tracks helper right after the `out` rename.
 - A non-void function that only returns inside a `while(true)` still needs a trailing return, or it fails to compile.
 - Inside a `/* */` block comment, an asterisk immediately followed by a slash closes the comment early.
 - Read a key once per frame and branch inside, rather than calling key_pressed twice for the same key in one frame. The loop already polls at a 5 ms wait.

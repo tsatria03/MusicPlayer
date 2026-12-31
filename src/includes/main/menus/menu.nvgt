@@ -44,7 +44,7 @@ for(uint lb=0; lb<libalbums.length(); lb++)
 {
 int bn = f.add_tree_item(musictree, an, libalbums[lb]);
 f.set_tree_item_activatable(musictree, bn, false);
-string[] libtracks = find_files("sounds/app/music/artists/" + libartists[la] + "/albums/" + libalbums[lb] + "/tracks/music*");
+string[] libtracks = list_tracks(libartists[la], libalbums[lb]);
 libtracks.sort(natural_number_sort);
 for(uint lt=0; lt<libtracks.length(); lt++)
 {
