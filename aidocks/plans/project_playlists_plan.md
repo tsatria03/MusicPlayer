@@ -20,12 +20,23 @@ The one remaining unfinished todo ([[feedback_todo_list]], [[project_roadmap]]).
 
 ## Section 1 — Foundation and the Playlist tab (play a playlist)
 
-- New file functions/playlistfuncts.nvgt (the includes glob picks up files directly in main/functions, [[project_code_map]]). Helpers: list_playlists() (find_directories under data/app/playlists), playlist_entries(name) (read tracks.mpf into a string[] of pointer lines, tolerate a missing or empty file), split_pointer(line) into artist/album/file, pointer_to_path(line) building the sounds/app/music/.../tracks/<file> path, and a writer for later sections.
-- Globals in dec.nvgt ([[project_globals_flags]]): the playback source, e.g. `int playlistmode=0;` (0 library, 1 playlist), `string playlistname="";`, and a position index into the playlist. Plus the playlist track-end mode `int playlisttrackend=0;` (0 repeat, 1 shuffle, 2 stop), used in Section 3.
-- play_from_playlist(name, index): set the source globals, resolve the entry to a path, play it (reusing the existing play path, loop state from the track-end rules). playlist_advance/playlist_prev move the index within the entries and play, skipping stale pointers.
-- Returning to the library: play_track and the other library play points set playlistmode back to 0, so choosing any library track leaves the playlist automatically.
-- The Playlist tab: add a tab after Library, holding a tree called "Playlists" built as playlist then track (two levels; read each playlist's entries and show each track by name, stripped of extension, carrying its pointer as the node id). Enter or space on a track calls play_from_playlist for that playlist starting at that track; enter on a playlist node starts it from the top.
-- Test: the Playlist tab appears after Library and lists default and favorite (seed one with a few pointer lines by hand for testing); entering a track there plays it and the source becomes the playlist; previous/next move within the playlist, not the album; playing a track from the Library tab returns to library playback.
+Split into 1a (the tab and foundation) and 1b (moving and leaving), each independently testable. The split exists mainly because inserting the Playlist tab after Library renumbers every later tab: in menu.nvgt the keyboard area is tab 1, Actions 2, Controls 3, Effects 4 (also effects_tab_pos), Preferences 5, plus the tabnames name list and the start-control mapping. Keeping that renumber in its own small step (1a) separates it from the navigation behaviour (1b).
+
+### Section 1a — the Playlist tab
+
+- New file functions/playlistfuncts.nvgt (the includes glob picks up files directly in main/functions, [[project_code_map]]). Helpers: list_playlists() (find_directories under data/app/playlists, names only), playlist_entries(name) (read data/app/playlists/<name>/tracks.mpf with the file class into a string[] of pointer lines, tolerating a missing or empty file, like the effect-preset readers in savefuncts.nvgt), a pointer split via string_split(line, "|") into artist/album/file, and pointer_to_path building sounds/app/music/artists/<artist>/albums/<album>/tracks/<file>.
+- Globals in dec.nvgt ([[project_globals_flags]]): the playback source, int playlistmode (0 library, 1 playlist), string playlistname, int playlistindex (position in the playlist). Plus int playlisttrackend (0 repeat, 1 shuffle, 2 stop), declared now, used in Section 3.
+- play_from_playlist(name, index): set the source globals (playlistmode=1, playlistname, playlistindex), resolve the entry to a path, and play it through the existing play path (destroy current, play_stationary with loop_current_track(), update start values). Skip a stale pointer.
+- Insert a "Playlist" tab (singular) right after Library, which renumbers the keyboard area to 2, Actions 3, Controls 4, Effects 5 (and effects_tab_pos), Preferences 6; add "Playlist" to the tabnames list after "Library" and fix the start-control mapping and the default-Player index (now 2). Build a tree called "Playlists" on it: playlist then track (two levels), each track shown by name (strip_extension of the file), its node id the playlist name and index joined by a bar (name|index; a playlist name cannot contain a bar). Playlist parent nodes are non-activatable.
+- Activation: in the loop, get_tree_activated_item(playlisttree); on a track leaf, split the id on the bar and call play_from_playlist(name, index). Mirrors the Library tree's musictree activation that calls play_track.
+- Test: the Playlist tab appears right after Library; it lists your playlists (seed default or favorite with a few artist|album|file lines by hand for testing) and their tracks; pressing enter on a track there plays it; every other tab (Player, Actions, Controls, Effects, Preferences) still works, confirming the renumber is correct.
+
+### Section 1b — moving within a playlist and leaving it
+
+- playlist_advance() and playlist_prev() in playlistfuncts.nvgt: step playlistindex through the entries (wrapping at the ends like the library track nav), resolve and play, skipping stale pointers.
+- While the source is a playlist (playlistmode==1), the track-level previous and next (act_prev_track/act_next_track, the Control+arrow keys and the Actions previous/next track leaves) call playlist_prev/playlist_advance instead of the library shuffle_current. The artist and album arrows and the G/R/O shuffle keys are Section 2.
+- Returning to the library: play_track (and the other library play points) set playlistmode back to 0, so playing any track from the Library tab leaves the playlist automatically.
+- Test: while playing from a playlist, previous and next step through the playlist's order, not the album the song lives in; playing a track from the Library tab's Artists tree returns to library playback and the arrows navigate the library again.
 
 ## Section 2 — In-playlist key behaviour
 
