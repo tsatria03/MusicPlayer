@@ -38,13 +38,13 @@ for(uint la=0; la<libartists.length(); la++)
 {
 int an = f.add_tree_item(musictree, -1, libartists[la]);
 f.set_tree_item_activatable(musictree, an, false);
-string[] libalbums = find_directories("sounds/app/music/artists/" + libartists[la] + "/*");
+string[] libalbums = find_directories("sounds/app/music/artists/" + libartists[la] + "/albums/*");
 libalbums.sort(natural_number_sort);
 for(uint lb=0; lb<libalbums.length(); lb++)
 {
 int bn = f.add_tree_item(musictree, an, libalbums[lb]);
 f.set_tree_item_activatable(musictree, bn, false);
-string[] libtracks = find_files("sounds/app/music/artists/" + libartists[la] + "/" + libalbums[lb] + "/music*");
+string[] libtracks = find_files("sounds/app/music/artists/" + libartists[la] + "/albums/" + libalbums[lb] + "/tracks/music*");
 libtracks.sort(natural_number_sort);
 for(uint lt=0; lt<libtracks.length(); lt++)
 {

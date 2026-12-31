@@ -8,14 +8,14 @@ void start_playback()
 string[] artists = find_directories("sounds/app/music/artists/*");
 if(artists.length()==0) return;
 if(artists.find(artisttype) < 0) artisttype = artists[random(0, artists.length() - 1)]; // saved artist gone (or none): random
-string[] albums = find_directories("sounds/app/music/artists/" + artisttype + "/*");
+string[] albums = find_directories("sounds/app/music/artists/" + artisttype + "/albums/*");
 if(albums.length()==0) return;
 if(albums.find(albumtype) < 0) albumtype = albums[random(0, albums.length() - 1)]; // saved album gone under this artist: random
-string[] tracks = find_files("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/music*");
+string[] tracks = find_files("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/music*");
 if(tracks.length()==0) return;
 tracks.sort(natural_number_sort);
-if(!file_exists("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/" + tracktype)) tracktype = strip_directory(tracks[random(0, tracks.length() - 1)]); // saved track gone: random
-musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/" + tracktype, loop_current_track());
+if(!file_exists("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/" + tracktype)) tracktype = strip_directory(tracks[random(0, tracks.length() - 1)]); // saved track gone: random
+musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/" + tracktype, loop_current_track());
 musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch);
 }
 /* The exit prompt, hoisted out of handle_player_keys so escape works on any tab, not only the keyboard

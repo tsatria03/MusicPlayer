@@ -1,4 +1,5 @@
 New in 3.1.
+Made it so your music is now organised with two extra folders: an albums folder inside each artist, and a tracks folder inside each album that holds the files. If you add your own music, use this layout, which the adding your own music section of the readme explains.
 Made it so the app now comes without any music included, so you can fill it with your own collection, arranged by artist, then album, then track.
 New in 3.0.
 Made it so the R and O keys now shuffle by playing a random track, to match the new shuffle modes. R plays a random track from anywhere in the current artist, and O a random track from anywhere in your whole library, instead of jumping to the start of a random album or a random artist. G is unchanged, still a random track in the current album, and the shuffle list on the Actions tab now reads album, artist and library.

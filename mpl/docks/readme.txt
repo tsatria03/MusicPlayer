@@ -4,7 +4,7 @@ Music player is a simple, fully accessible music player for your own collection,
 
 Adding your own music
 
-The app comes without any music, so you fill it with your own. Put your files under the folder sounds, then app, then music, then artists. Inside artists, make a folder for each artist; inside an artist, a folder for each album; and inside an album, the track files themselves. Name the track files starting with the word music, such as music1, music2, and so on, in a supported format like ogg, wav or mp3. The artist and album folders can be named whatever you like, and the app plays the tracks in natural number order.
+The app comes without any music, so you fill it with your own. Put your files under the folder sounds, then app, then music, then artists. Inside artists, make a folder for each artist. Inside an artist, make a folder named albums, and inside that a folder for each album. Inside an album, make a folder named tracks, and put the track files in there. Name the track files starting with the word music, such as music1, music2, and so on, in a supported format like ogg, wav or mp3. Your artist and album folders can be named whatever you like, but the albums and tracks folders must have exactly those names. The app plays the tracks in natural number order.
 
 Moving around the app
 

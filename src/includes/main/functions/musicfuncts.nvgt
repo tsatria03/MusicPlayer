@@ -41,7 +41,7 @@ return artistlist[artistindex];
 }
 string get_new_album(string album,int direction)
 {
-string[] albumlist=find_directories("sounds/app/music/artists/" + artisttype + "/*");
+string[] albumlist=find_directories("sounds/app/music/artists/" + artisttype + "/albums/*");
 albumlist.sort(natural_number_sort);
 int albumindex=-1;
 for (uint i=0; i<albumlist.length(); i++)
@@ -82,7 +82,7 @@ return albumlist[albumindex];
 }
 string get_new_track(string track, int direction)
 {
-    string[] tracklist = find_files("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/music*");    
+    string[] tracklist = find_files("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/music*");    
 tracklist.sort(natural_number_sort);
     if (tracklist.length() == 0)
         return track;
@@ -134,7 +134,7 @@ bool waspaused = (musicslot >= 0 and musicpool.items[musicslot].paused);
 clear_abloop_silent();
 musicpool.destroy_sound(musicslot);
 tracktype = get_new_track(tracktype, direction);
-musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/" + tracktype, loop_current_track());
+musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/" + tracktype, loop_current_track());
 musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch);
 if(waspaused) musicpool.pause_sound(musicslot); // 2d: a change made while paused stays paused
 }
@@ -143,14 +143,14 @@ void change_album(int direction)
 bool waspaused = (musicslot >= 0 and musicpool.items[musicslot].paused);
 clear_abloop_silent();
 albumtype = get_new_album(albumtype, direction);
-string[] tracks = find_files("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/music*");
+string[] tracks = find_files("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/music*");
 tracks.sort(natural_number_sort);
 if (tracks.length() > 0)
 {
 tracktype = strip_directory(tracks[0]);
 }
 musicpool.destroy_sound(musicslot);
-musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/" + tracktype, loop_current_track());
+musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/" + tracktype, loop_current_track());
 musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch);
 if(waspaused) musicpool.pause_sound(musicslot); // 2d: a change made while paused stays paused
 }
@@ -159,18 +159,18 @@ void change_artist(int direction)
 bool waspaused = (musicslot >= 0 and musicpool.items[musicslot].paused);
 clear_abloop_silent();
 artisttype = get_new_artist(artisttype, direction);
-string[] albums = find_directories("sounds/app/music/artists/" + artisttype + "/*");
+string[] albums = find_directories("sounds/app/music/artists/" + artisttype + "/albums/*");
 albums.sort(natural_number_sort);
 if (albums.length() > 0)
 {
 albumtype = albums[0];
-string[] tracks = find_files("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/music*");
+string[] tracks = find_files("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/music*");
 tracks.sort(natural_number_sort);
 if (tracks.length() > 0)
 tracktype = strip_directory(tracks[0]);
 }
 musicpool.destroy_sound(musicslot);
-musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/" + tracktype, loop_current_track());
+musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/" + tracktype, loop_current_track());
 musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch);
 if(waspaused) musicpool.pause_sound(musicslot); // 2d: a change made while paused stays paused
 }
@@ -294,7 +294,7 @@ artisttype = artist;
 albumtype = album;
 tracktype = track;
 musicpool.destroy_sound(musicslot);
-musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/" + tracktype, loop_current_track());
+musicslot = musicpool.play_stationary("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/" + tracktype, loop_current_track());
 musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch);
 }
 
@@ -310,19 +310,19 @@ artist's first album and first track. Returns true if it advanced, false at the 
 unchanged. Shared by the Repeat family (wrap at the boundary) and later the Stop family. */
 bool advance_in_order(int scope)
 {
-string[] tracks = find_files("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/music*");
+string[] tracks = find_files("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/music*");
 tracks.sort(natural_number_sort);
 int tidx = -1;
 for(uint i=0; i<tracks.length(); i++) { if(strip_directory(tracks[i])==tracktype) { tidx=i; break; } }
 if(tidx >= 0 and tidx < int(tracks.length())-1) { tracktype = strip_directory(tracks[tidx+1]); return true; }
 if(scope==1) return false;
-string[] albums = find_directories("sounds/app/music/artists/" + artisttype + "/*");
+string[] albums = find_directories("sounds/app/music/artists/" + artisttype + "/albums/*");
 albums.sort(natural_number_sort);
 int aidx = albums.find(albumtype);
 if(aidx >= 0 and aidx < int(albums.length())-1)
 {
 albumtype = albums[aidx+1];
-string[] at = find_files("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/music*");
+string[] at = find_files("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/music*");
 at.sort(natural_number_sort);
 if(at.length() > 0) tracktype = strip_directory(at[0]);
 return true;
@@ -334,9 +334,9 @@ int ridx = artists.find(artisttype);
 if(ridx >= 0 and ridx < int(artists.length())-1)
 {
 artisttype = artists[ridx+1];
-string[] ra = find_directories("sounds/app/music/artists/" + artisttype + "/*");
+string[] ra = find_directories("sounds/app/music/artists/" + artisttype + "/albums/*");
 ra.sort(natural_number_sort);
-if(ra.length() > 0) { albumtype = ra[0]; string[] rt = find_files("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/music*"); rt.sort(natural_number_sort); if(rt.length() > 0) tracktype = strip_directory(rt[0]); }
+if(ra.length() > 0) { albumtype = ra[0]; string[] rt = find_files("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/music*"); rt.sort(natural_number_sort); if(rt.length() > 0) tracktype = strip_directory(rt[0]); }
 return true;
 }
 return false;
@@ -353,11 +353,11 @@ if(artists.length() > 0) artisttype = artists[0];
 }
 if(scope>=2)
 {
-string[] albums = find_directories("sounds/app/music/artists/" + artisttype + "/*");
+string[] albums = find_directories("sounds/app/music/artists/" + artisttype + "/albums/*");
 albums.sort(natural_number_sort);
 if(albums.length() > 0) albumtype = albums[0];
 }
-string[] tracks = find_files("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/music*");
+string[] tracks = find_files("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/music*");
 tracks.sort(natural_number_sort);
 if(tracks.length() > 0) tracktype = strip_directory(tracks[0]);
 }
@@ -368,7 +368,7 @@ void play_random_in_artist()
 {
 bool waspaused = (musicslot >= 0 and musicpool.items[musicslot].paused);
 albumtype = get_new_album(albumtype, 3);
-string[] tracks = find_files("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/music*");
+string[] tracks = find_files("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/music*");
 tracks.sort(natural_number_sort);
 if(tracks.length() > 0) tracktype = strip_directory(tracks[random(0, tracks.length()-1)]);
 play_track(artisttype, albumtype, tracktype);
@@ -378,10 +378,10 @@ void play_random_in_library()
 {
 bool waspaused = (musicslot >= 0 and musicpool.items[musicslot].paused);
 artisttype = get_new_artist(artisttype, 3);
-string[] albums = find_directories("sounds/app/music/artists/" + artisttype + "/*");
+string[] albums = find_directories("sounds/app/music/artists/" + artisttype + "/albums/*");
 albums.sort(natural_number_sort);
 if(albums.length() > 0) albumtype = albums[random(0, albums.length()-1)];
-string[] tracks = find_files("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/music*");
+string[] tracks = find_files("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/music*");
 tracks.sort(natural_number_sort);
 if(tracks.length() > 0) tracktype = strip_directory(tracks[random(0, tracks.length()-1)]);
 play_track(artisttype, albumtype, tracktype);
@@ -398,7 +398,7 @@ if(loop_current_track() == musicpool.items[musicslot].looping) return; // loop s
 bool waspaused = musicpool.items[musicslot].paused;
 double pos = musicpool.items[musicslot].handle.position;
 musicpool.destroy_sound(musicslot);
-musicslot = musicpool.play_stationary_extended("sounds/app/music/artists/" + artisttype + "/" + albumtype + "/" + tracktype, loop_current_track(), pos, musicpan, musicvolume, musicpitch);
+musicslot = musicpool.play_stationary_extended("sounds/app/music/artists/" + artisttype + "/albums/" + albumtype + "/tracks/" + tracktype, loop_current_track(), pos, musicpan, musicvolume, musicpitch);
 musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch);
 if(waspaused) musicpool.pause_sound(musicslot);
 }
