@@ -1,6 +1,6 @@
 ---
 name: project_flexible_filenames_plan
-description: 3.1 feature, Section 1 (code) DONE and PASSED 2026-12-30, Section 2 (docks and memory) pending — let music track files be named anything, removing the "music*" glob requirement; match by audio extension, strictly ogg, mp3 and wav (dev, 2026-12-30); one code section plus a docks-and-memory section
+description: 3.1 feature, COMPLETE 2026-12-30 (Section 1 code DONE and PASSED, Section 2 docks and memory done) — let music track files be named anything, removing the "music*" glob requirement; match by audio extension, strictly ogg, mp3 and wav (dev, 2026-12-30); one code section plus a docks-and-memory section
 metadata:
   type: project
 ---
@@ -20,7 +20,7 @@ Mechanism: the "music" prefix is forced only by the track-file glob; nothing dow
 - Test: the existing library still plays (its names are music*, which still match); drop a differently-named ogg, mp3 or wav into an album's tracks folder and confirm it appears in the Library tree and plays; put a non-audio file (for example a .txt or an image) in a tracks folder and confirm it is ignored.
 - DONE and PASSED (2026-12-30): all three checks passed on the dev's machine. The existing music* library was unchanged; a freely-named album (artist habica, album "tamil rhymes", twenty arbitrarily-named .mp3 tracks, with a space in the album name) appeared and played; a New File.txt dropped in a tracks folder was ignored. Two NVGT traps were hit and fixed during the build: the local array could not be named `out` (reserved word), and the append method is insert_last, not insertLast ([[project_nvgt_gotchas]], both recorded there).
 
-## Section 2 — docks and memory (last, [[feedback_docks_section_last]])
+## Section 2 — docks and memory (last, [[feedback_docks_section_last]]) — DONE 2026-12-30
 
 - changelog.txt: a 3.1 entry, for example "Made it so your track files can now be named anything, as long as they are ogg, mp3 or wav files; they no longer have to start with the word music."
 - readme.txt: rewrite the "Adding your own music" section to drop the "name them starting with the word music" rule, say the track files can be named whatever you like as long as they are ogg, mp3 or wav, and keep the albums and tracks folder structure and the natural-number order note.
