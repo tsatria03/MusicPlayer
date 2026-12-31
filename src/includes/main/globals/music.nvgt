@@ -364,7 +364,7 @@ skipfeedback=1;
 shufflefeedback=1;
 }
 }
-if(key_repeating(KEY_B))
+if(key_repeating(KEY_U))
 {
 if(volsound==1 and pansound==1 and pitchsound==1)
 {
