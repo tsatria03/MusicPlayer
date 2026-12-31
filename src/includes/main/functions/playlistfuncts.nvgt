@@ -1,0 +1,108 @@
+/* Playlists plan (3.1), Section 1a. A playlist is a curated, ordered list of tracks that already live in the
+library; entries are pointers, not copies, so nothing is duplicated and one track can sit in many playlists.
+Storage: data/app/playlists/<name>/tracks.mpf, one pointer per line in play order, each "track|album|artist"
+(the vertical bar is illegal in Windows names, so it is a safe separator; this is the reverse of the Library
+tree's artist|album|file node id, so the track name, the most identifying part, reads first in the file). The
+track part is stored WITHOUT its file extension (dev, 2026-12-31), so a pointer survives a track being re-encoded
+to another allowed extension; resolve_track_file matches it back to the real ogg/mp3/wav file by base name. These
+helpers read playlists with the file class, like the effect-preset readers in
+savefuncts.nvgt, tolerating a missing or empty file. Playback mirrors play_track: destroy the current sound,
+play_stationary with loop_current_track(), update the start values. A stale pointer (track moved or deleted) is
+skipped, not fatal, consistent with the tolerate-missing-folders rule ([[project_sound_layout]]). */
+string[] list_playlists()
+{
+string[] names = find_directories("data/app/playlists/*");
+return names;
+}
+/* Read a playlist's pointer lines into a string[], in file (play) order. Strips a trailing carriage return and
+drops blank lines, so an empty or missing tracks.mpf yields an empty list rather than a crash. */
+string[] playlist_entries(string name)
+{
+string[] lines;
+file ff;
+if(!ff.open("data/app/playlists/" + name + "/tracks.mpf", "rb")) return lines;
+string content = ff.read();
+ff.close();
+string[] raw = split_lines(content);
+for(uint i=0; i<raw.length(); i++)
+{
+string line = string_replace(raw[i], "\r", "", true);
+if(line != "") lines.insert_last(line);
+}
+return lines;
+}
+/* Match an extension-less pointer track name to the real file in its tracks folder, comparing base names (the
+name with any extension stripped), case-insensitively, against the ogg/mp3/wav files list_tracks returns. Returns
+the real file name with its extension, or "" if no such track exists (a stale pointer). Stripping the extension
+off both sides also tolerates an older pointer that still carries one. If two files share a base name with
+different extensions, the first list_tracks returns wins. */
+string resolve_track_file(string artist, string album, string trackname)
+{
+string want = strip_extension(trackname).lower();
+string[] files = list_tracks(artist, album);
+for(uint i=0; i<files.length(); i++)
+{
+string fn = strip_directory(files[i]);
+if(strip_extension(fn).lower() == want) return fn;
+}
+return "";
+}
+/* Resolve a pointer line to its real file under the music library. Returns "" for a malformed pointer (not the
+three bar-separated parts) or a track that no longer exists, which the caller treats as stale and skips. */
+string pointer_to_path(string pointer)
+{
+string[] parts = string_split(pointer, "|"); // track|album|artist, track is extension-less
+if(parts.length() != 3) return "";
+string fn = resolve_track_file(parts[2], parts[1], parts[0]);
+if(fn == "") return "";
+return "sounds/app/music/artists/" + parts[2] + "/albums/" + parts[1] + "/tracks/" + fn;
+}
+/* Play the entry at index within the named playlist: set the playback-source globals (playlistmode 1, name and
+index), resolve the pointer to a path, and play it through the existing play path. A stale or malformed pointer is
+skipped (nothing plays), leaving the previous track alone. Also mirrors the selection into artisttype/albumtype/
+tracktype so the enter-key readout and the rest of the app see the current track. */
+void play_from_playlist(string name, int index)
+{
+string[] entries = playlist_entries(name);
+if(index < 0 or index >= int(entries.length())) return;
+string[] parts = string_split(entries[index], "|"); // track|album|artist, track is extension-less
+if(parts.length() != 3) return;
+string fn = resolve_track_file(parts[2], parts[1], parts[0]);
+if(fn == "") return; // stale or malformed pointer: nothing plays, the previous track stays
+string path = "sounds/app/music/artists/" + parts[2] + "/albums/" + parts[1] + "/tracks/" + fn;
+clear_abloop_silent();
+playlistmode = 1;
+playlistname = name;
+playlistindex = index;
+artisttype = parts[2];
+albumtype = parts[1];
+tracktype = fn; // the real file name WITH extension, so the rest of the app builds a valid path from it
+musicpool.destroy_sound(musicslot);
+musicslot = musicpool.play_stationary(path, loop_current_track());
+musicpool.update_sound_start_values(musicslot, musicpan, musicvolume, musicpitch);
+}
+/* Playlists plan (3.1), Section 1b: step through the current playlist's order (direction 1 previous, 2 next),
+wrapping at the ends like the library track navigation. Starts from playlistindex and tries each following entry
+in turn, skipping stale pointers (a track that no longer resolves), and plays the first that resolves. Does
+nothing if the playlist is empty or every remaining entry is stale, leaving the current track alone. The track
+previous/next keys and the Actions previous/next-track leaves call these while playing from a playlist. */
+void playlist_step(int direction)
+{
+string[] entries = playlist_entries(playlistname);
+int count = entries.length();
+if(count == 0) return;
+int idx = playlistindex;
+for(int tries=0; tries<count; tries++)
+{
+if(direction==1) { idx--; if(idx<0) idx = count-1; }
+else { idx++; if(idx>=count) idx = 0; }
+string[] parts = string_split(entries[idx], "|"); // track|album|artist
+if(parts.length()==3 and resolve_track_file(parts[2], parts[1], parts[0]) != "")
+{
+play_from_playlist(playlistname, idx);
+return;
+}
+}
+}
+void playlist_prev() { playlist_step(1); }
+void playlist_advance() { playlist_step(2); }

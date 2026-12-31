@@ -222,12 +222,14 @@ if(tracktype != "") { change_album(2); if(spokenalbum==1) speak(albumtype); }
 void act_prev_track()
 {
 if(skipfeedback==1) feedbackpool.play_stationary("sounds/main/misc/control/previous.ogg",false);
-if(tracktype != "") { shuffle_current(1); if(spokentrack==1) speak(strip_extension(tracktype)); } // Speech Announcements (3.0): speak the new track when on
+if(playlistmode==1) { playlist_prev(); if(spokentrack==1) speak(strip_extension(tracktype)); } // Playlists (1b): step through the playlist's order, not the album the track lives in
+else if(tracktype != "") { shuffle_current(1); if(spokentrack==1) speak(strip_extension(tracktype)); } // Speech Announcements (3.0): speak the new track when on
 }
 void act_next_track()
 {
 if(skipfeedback==1) feedbackpool.play_stationary("sounds/main/misc/control/next.ogg",false);
-if(tracktype != "") { shuffle_current(2); if(spokentrack==1) speak(strip_extension(tracktype)); }
+if(playlistmode==1) { playlist_advance(); if(spokentrack==1) speak(strip_extension(tracktype)); } // Playlists (1b): step through the playlist's order
+else if(tracktype != "") { shuffle_current(2); if(spokentrack==1) speak(strip_extension(tracktype)); }
 }
 /* Shuffle keys, realigned by the track-end plan (2c) to match the Shuffle modes: each plays a random track from its
 scope. G is a random track in the album (unchanged behaviour), R a random track anywhere in the artist, O a random
@@ -309,6 +311,7 @@ artist/album/track selection to it and start it looping. */
 void play_track(string artist, string album, string track)
 {
 clear_abloop_silent();
+playlistmode = 0; // Playlists (1b): playing any library track returns the playback source to the library, leaving any playlist
 artisttype = artist;
 albumtype = album;
 tracktype = track;

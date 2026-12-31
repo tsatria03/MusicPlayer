@@ -22,13 +22,14 @@ start_playback();
 f.create_window("music player, version "+version);
 int tabs = f.create_tab_panel("Category");
 f.add_list_item(tabs, "Library");
+f.add_list_item(tabs, "Playlist"); // Playlists plan (3.1): a browse-and-play tab right after Library; inserting it here shifts every later tab up one (Player 2, Actions 3, Controls 4, Effects 5, Preferences 6)
 f.add_list_item(tabs, "Player");
 f.add_list_item(tabs, "Actions");
 f.add_list_item(tabs, "Controls");
 f.add_list_item(tabs, "Effects");
 f.add_list_item(tabs, "Preferences");
 int kbarea = f.create_keyboard_area("main");
-f.assign_to_tab(kbarea, tabs, 1);
+f.assign_to_tab(kbarea, tabs, 2);
 // The "Music" tree on the Library tab (artist > album > track). Track leaves carry "artist|album|file" ids; parents only expand.
 int musictree = f.create_tree_view("Music");
 int cur_track_node = -1;
@@ -56,7 +57,24 @@ if(libartists[la]==artisttype and libalbums[lb]==albumtype and tf==tracktype) cu
 }
 f.assign_to_tab(musictree, tabs, 0);
 if(cur_track_node >= 0) f.select_tree_item(musictree, cur_track_node);
-// The "shortcuts" tree on its own Actions tab (tab 2). Leaf ids drive the dispatch below; parents have no id and only expand.
+// The "Playlists" tree on the Playlist tab (tab 1), playlist > track. Track leaves carry "name|index" ids (a playlist name cannot contain a bar, so the split is unambiguous); playlist parents only expand. Browse-and-play only; all management lives on the Actions tab (Section 4).
+int playlisttree = f.create_tree_view("Playlists");
+string[] playlists = list_playlists();
+sort_naturally(playlists);
+for(uint pl=0; pl<playlists.length(); pl++)
+{
+int pn = f.add_tree_item(playlisttree, -1, playlists[pl]);
+f.set_tree_item_activatable(playlisttree, pn, false);
+string[] entries = playlist_entries(playlists[pl]);
+for(uint pe=0; pe<entries.length(); pe++)
+{
+string[] pparts = string_split(entries[pe], "|"); // track|album|artist, pparts[0] is the extension-less track name
+if(pparts.length() != 3) continue; // skip a malformed pointer line
+f.add_tree_item(playlisttree, pn, pparts[0], playlists[pl]+"|"+pe); // show the stored track name as-is (already without extension)
+}
+}
+f.assign_to_tab(playlisttree, tabs, 1);
+// The "shortcuts" tree on its own Actions tab (tab 3). Leaf ids drive the dispatch below; parents have no id and only expand.
 int tree = f.create_tree_view("shortcuts");
 int n_prev = f.add_tree_item(tree, -1, "previous");
 f.add_tree_item(tree, n_prev, "artist", "prev_artist");
@@ -82,20 +100,20 @@ int n_shuffle = f.add_tree_item(tree, -1, "shuffle");
 f.add_tree_item(tree, n_shuffle, "album", "shuffle_album");
 f.add_tree_item(tree, n_shuffle, "artist", "shuffle_artist");
 f.add_tree_item(tree, n_shuffle, "library", "shuffle_library");
-f.assign_to_tab(tree, tabs, 2);
+f.assign_to_tab(tree, tabs, 3);
 // Controls tab: volume, pitch (in percent) and pan sliders, two-way bound to the live values in the loop, then reset buttons.
 int volslider = f.create_slider("Volume", musicvolume, -100, 0, "decibels", 1, true); // typable spin box (3.0): type a value and Enter, whole decibels
 int pitchslider = f.create_slider("Pitch", musicpitch, 5, 1000, "", 1, true); // typable percent spin box (3.0 range change): whole numbers 5-1000, matching the I/K +/-1 and F/J +/-5 keys
 int panslider = f.create_slider("Pan", musicpan, -100, 100, "", 1, true); // typable, whole pan units
-f.assign_to_tab(volslider, tabs, 3);
-f.assign_to_tab(pitchslider, tabs, 3);
-f.assign_to_tab(panslider, tabs, 3);
+f.assign_to_tab(volslider, tabs, 4);
+f.assign_to_tab(pitchslider, tabs, 4);
+f.assign_to_tab(panslider, tabs, 4);
 int btn_reset_vol = f.create_button("Reset &volume");
 int btn_reset_pitch = f.create_button("Reset p&itch");
 int btn_reset_pan = f.create_button("Reset p&an");
-f.assign_to_tab(btn_reset_vol, tabs, 3);
-f.assign_to_tab(btn_reset_pitch, tabs, 3);
-f.assign_to_tab(btn_reset_pan, tabs, 3);
+f.assign_to_tab(btn_reset_vol, tabs, 4);
+f.assign_to_tab(btn_reset_pitch, tabs, 4);
+f.assign_to_tab(btn_reset_pan, tabs, 4);
 // Effects tab: the effect-type list leads (it reconfigures the sliders), then six parameter sliders reused across types. configure_effect_sliders (effects.nvgt) shows the ones each type needs and hides the rest.
 int efflist = f.create_list("&effect type");
 f.add_list_item(efflist, "none");
@@ -108,31 +126,31 @@ f.add_list_item(efflist, "distortion");
 f.add_list_item(efflist, "phaser");
 f.add_list_item(efflist, "flanger");
 f.set_list_position(efflist, 2); // start on reverb, matching the 4a default effect
-f.assign_to_tab(efflist, tabs, 4);
+f.assign_to_tab(efflist, tabs, 5);
 // The preset list sits between the effect-type list and the sliders (lists before sliders). It is refilled per type in the loop and hidden for "none".
 int presetlist = f.create_list("&preset");
-f.assign_to_tab(presetlist, tabs, 4);
+f.assign_to_tab(presetlist, tabs, 5);
 int es1 = f.create_slider("param 1", 0, 0, 1, "", 1, true); // typable spin boxes (3.0): type a value and Enter; configure_effect_sliders sets each one's range/step per effect, and the typable flag persists across type switches
 int es2 = f.create_slider("param 2", 0, 0, 1, "", 1, true);
 int es3 = f.create_slider("param 3", 0, 0, 1, "", 1, true);
 int es4 = f.create_slider("param 4", 0, 0, 1, "", 1, true);
 int es5 = f.create_slider("param 5", 0, 0, 1, "", 1, true);
 int es6 = f.create_slider("param 6", 0, 0, 1, "", 1, true);
-f.assign_to_tab(es1, tabs, 4);
-f.assign_to_tab(es2, tabs, 4);
-f.assign_to_tab(es3, tabs, 4);
-f.assign_to_tab(es4, tabs, 4);
-f.assign_to_tab(es5, tabs, 4);
-f.assign_to_tab(es6, tabs, 4);
+f.assign_to_tab(es1, tabs, 5);
+f.assign_to_tab(es2, tabs, 5);
+f.assign_to_tab(es3, tabs, 5);
+f.assign_to_tab(es4, tabs, 5);
+f.assign_to_tab(es5, tabs, 5);
+f.assign_to_tab(es6, tabs, 5);
 // The preset buttons come last on the tab (buttons after lists and sliders), in delete, rename, save order to match the sibling's effect builder.
 int btn_del = f.create_button("&Delete preset");
 int btn_ren = f.create_button("Re&name preset");
 int btn_save = f.create_button("Save prese&t");
-f.assign_to_tab(btn_del, tabs, 4);
-f.assign_to_tab(btn_ren, tabs, 4);
-f.assign_to_tab(btn_save, tabs, 4);
+f.assign_to_tab(btn_del, tabs, 5);
+f.assign_to_tab(btn_ren, tabs, 5);
+f.assign_to_tab(btn_save, tabs, 5);
 effects_panel = tabs; // tell effects.nvgt where the Effects tab lives, for show/hide via tab assignment
-effects_tab_pos = 4;
+effects_tab_pos = 5;
 // Restore the saved active effect (Section 3) from session.plr via the shared helper, so the Control+L reload lands in the same state as launch. These three locals are the loop's effect shadows; the helper fills them.
 string[] cur_presets; int last_epos = 2; int last_preset_pos = 0;
 restore_effect_ui(efflist, presetlist, es1, es2, es3, es4, es5, es6, btn_del, btn_ren, btn_save, tabs, last_epos, last_preset_pos, cur_presets);
@@ -149,11 +167,11 @@ for(uint pv=0; pv<speedvals.length(); pv++) { if(speedvals[pv]==adjusttime) { sp
 prefs.set_list_position(speedlist, speedidx, false);
 prefs.assign_to_tree_node(speedlist, sectree, gennode);
 // Startup tab (3.0): which tab the app opens on, every tab in tab order, default Player. After the Adjustment timer speed list (lists before checkboxes). Stored by name (startuptab), so a future tab reorder cannot select the wrong one.
-string[] tabnames = {"Library", "Player", "Actions", "Controls", "Effects", "Preferences"};
+string[] tabnames = {"Library", "Playlist", "Player", "Actions", "Controls", "Effects", "Preferences"};
 int startuptablist = prefs.create_list("Start&up tab");
 for(uint ti=0; ti<tabnames.length(); ti++) prefs.add_list_item(startuptablist, tabnames[ti]);
 int startupidx = tabnames.find(startuptab); // the saved name's position (readpreffs ran first)
-if(startupidx < 0) startupidx = 1; // default Player if the saved name is unknown
+if(startupidx < 0) startupidx = 2; // default Player if the saved name is unknown (Player is tab 2 after the Playlist insert)
 prefs.set_list_position(startuptablist, startupidx, false);
 prefs.assign_to_tree_node(startuptablist, sectree, gennode);
 // Enable adjustment sounds (3.0 feedback reorg): the adjustment-sound toggle moved out of the old Feedback category into General, after the Startup tab list (checkboxes after lists). Two-way synced with the B key (representative volsound) in the loop. Persisted via the existing flags.
@@ -241,18 +259,19 @@ int reloadbtn = prefs.create_button("Re&load settings");
 int savebtn = prefs.create_button("&Save settings");
 prefs.select_tree_item(sectree, gennode); // open on General so its page is visible
 int prefsub = f.create_subform("Preferences", prefs);
-f.assign_to_tab(prefsub, tabs, 5);
+f.assign_to_tab(prefsub, tabs, 6);
 // Open on the Startup tab preference (default Player). Set the panel, refresh visibility (focus() refuses an invisible control), then focus that tab's main control so you land ready to use it.
 int startidx = tabnames.find(startuptab);
-if(startidx < 0) startidx = 1; // default Player if the saved name is unknown
+if(startidx < 0) startidx = 2; // default Player if the saved name is unknown (Player is tab 2 after the Playlist insert)
 f.set_list_position(tabs, startidx);
 f.update_tab_visibility();
-int startctrl = kbarea; // Player (tab 1) lands on the keyboard area so the live keys work at once
+int startctrl = kbarea; // Player (tab 2) lands on the keyboard area so the live keys work at once
 if(startidx==0) startctrl = musictree;
-else if(startidx==2) startctrl = tree;
-else if(startidx==3) startctrl = volslider;
-else if(startidx==4) startctrl = efflist;
-else if(startidx==5) startctrl = prefsub;
+else if(startidx==1) startctrl = playlisttree;
+else if(startidx==3) startctrl = tree;
+else if(startidx==4) startctrl = volslider;
+else if(startidx==5) startctrl = efflist;
+else if(startidx==6) startctrl = prefsub;
 f.focus_silently(startctrl); // set the focus and the visible tab silently; the spoken announcement fires on the first loop pass below, so the screen reader does not lose it to the window-open sequence at launch
 bool last_playing = musicpool.sound_is_playing(musicslot); // the play/pause leaf's label follows the playing state
 // Sound-toggle checkbox shadows: last-seen state for the General "Enable adjustment sounds" and Playback "Enable playback sounds" checkboxes, driving their two-way sync with the B and X keys (below).
@@ -309,6 +328,13 @@ if(mnode >= 0)
 {
 string[] parts = string_split(f.get_tree_item_id(musictree, mnode), "|");
 if(parts.length() == 3) play_track(parts[0], parts[1], parts[2]);
+}
+// Playlists plan (3.1): activating a track leaf on the Playlist tab plays it from that playlist. The leaf id is "name|index"; the name cannot contain a bar, so the split is exactly two parts. Mirrors the musictree activation above.
+int pnode = f.get_tree_activated_item(playlisttree);
+if(pnode >= 0)
+{
+string[] pparts = string_split(f.get_tree_item_id(playlisttree, pnode), "|");
+if(pparts.length() == 2) play_from_playlist(pparts[0], parse_int(pparts[1]));
 }
 /* Manual reload (Control+L or the "reload" leaf set reload_requested): re-read session.plr, replay the saved
 track (graceful fallback if it is gone) at the saved volume/pan/pitch, and re-sync the Effects tab through the

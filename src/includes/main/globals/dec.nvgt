@@ -20,6 +20,14 @@ string outputdevice=""; // Audio tab: the chosen output device's name, matched b
 string artisttype="default";
 string albumtype="3dyw";
 string tracktype="music1";
+/* Playlists plan (3.1): the playback source. playlistmode is 0 while playing from the library and 1 while playing
+from a playlist; playing any library track returns it to 0 (Section 1b). playlistname and playlistindex track which
+playlist and which position is playing. playlisttrackend is the playlist's own "when a track ends" choice (0 repeat
+the playlist, 1 shuffle, 2 stop), declared now and used in Section 3, stored separately from the library's trackend. */
+int playlistmode=0;
+string playlistname="";
+int playlistindex=0;
+int playlisttrackend=0;
 string savedir="data/main/config";
 instance appstence("mpl");
 sound_pool feedbackpool, musicpool, spool;
