@@ -260,8 +260,8 @@ int configurebtn = prefs.create_button("&Configure voice");
 int previewbtn = prefs.create_button("Previe&w voice");
 prefs.assign_to_tree_node(configurebtn, sectree, speechgennode);
 prefs.assign_to_tree_node(previewbtn, sectree, speechgennode);
-/* Announcements. Lists before checkboxes (control order): three four-option lists for artist/album/track changes (Off / While browsing with the keys / When a track changes on its own / Both, 3.1), then three value-adjust checkboxes that speak the value while adjusting volume/pitch/pan (V/N/H readout keys do not depend on these). The three spoken* name globals are now 0-3 modes; all six are one-way mirrors below (no key sets them). */
-string[] announceopts = {"Off", "While browsing with the keys", "When a track changes on its own", "Both"};
+/* Announcements. Lists before checkboxes (control order): three four-option lists for artist/album/track changes (Never / While browsing with the keys / When a track changes on its own / Both, 3.1; "Never" is the mode-0 label), then three value-adjust checkboxes that speak the value while adjusting volume/pitch/pan (V/N/H readout keys do not depend on these). The three spoken* name globals are now 0-3 modes; all six are one-way mirrors below (no key sets them). */
+string[] announceopts = {"Never", "While browsing with the keys", "When a track changes on its own", "Both"};
 int spokenartistlist = prefs.create_list("Announce artist changes");
 for(uint ao=0; ao<announceopts.length(); ao++) prefs.add_list_item(spokenartistlist, announceopts[ao]);
 prefs.set_list_position(spokenartistlist, spokenartist, false);
