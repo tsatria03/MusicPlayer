@@ -1,5 +1,6 @@
 ####These are the things that need to be finished for future versions of the app.
 
+****Unfinished: Add the ability to toggle individual playback sounds in the preference tab.
 ****Unfinished: Add a way to jump to a time you type in the current track, such as 1:30, instead of only nudging with the seek keys.
 ****Unfinished: Add a way to remember how far into each track you had got and pick up there next time you play it, with a way to start from the beginning instead.
 ****Unfinished: Add a way to hear where you are in the current album, artist or playlist, such as track 3 of 12.
@@ -7,6 +8,7 @@
 ****Unfinished: Add a way to reorder the tracks in a playlist, moving a track up or down to set the play order.
 ****Unfinished: Add a way to search your library by typing part of an artist, album or track name and jump straight to a match, instead of cycling with the arrows.
 ****Unfinished: Add a sleep timer that counts down a chosen number of minutes, then fades the music out and stops.
+****Unfinished: Add the ability to rebind keyboard area controls.
 
 ##These are the things that are already finished from earlier versions of the app.
 
