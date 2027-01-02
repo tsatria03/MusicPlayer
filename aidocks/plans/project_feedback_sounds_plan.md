@@ -35,7 +35,7 @@ This grew out of the todo item "Add the ability to toggle individual adjustment 
 - savefuncts.nvgt: read and write browsefeedback in readpreffs/writepreffs.
 - Test: the shuffle and browse sounds play again; browse still fires on artist/album moves, previous/next on track moves.
 
-### Section 2: remove the bulk keys (music.nvgt)
+### Section 2: remove the bulk keys (music.nvgt) - DONE (passed 2027-01-01)
 - Delete the plain-X playback-sounds block and the U adjustment-sounds block. Leave Shift+X (playlist remove-current) alone.
 - Test: X and U no longer toggle the sounds; Shift+X still removes the current track from a playlist.
 

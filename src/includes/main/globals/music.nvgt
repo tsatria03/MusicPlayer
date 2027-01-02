@@ -350,46 +350,4 @@ if(key_repeating(KEY_SPACE))
 {
 act_play_pause();
 }
-if(key_repeating(KEY_X) and !shift_is_down()) // !shift so Shift+X is free for "remove current track from a playlist" (Playlists 5)
-{
-if(pausefeedback==1 and resumefeedback==1 and seekfeedback==1 and skipfeedback==1 and shufflefeedback==1)
-{
-feedbackpool.play_stationary_extended("sounds/main/misc/global/switchoff.ogg",false,0,0,-5,100,false);
-speak("playback sounds off");
-pausefeedback=0;
-resumefeedback=0;
-seekfeedback=0;
-skipfeedback=0;
-shufflefeedback=0; // shuffle sound now part of the playback group (3.0 feedback reorg); its own backslash toggle is removed in section 2
-}
-else
-{
-feedbackpool.play_stationary_extended("sounds/main/misc/global/switchon.ogg",false,0,0,-5,100,false);
-speak("playback sounds on");
-pausefeedback=1;
-resumefeedback=1;
-seekfeedback=1;
-skipfeedback=1;
-shufflefeedback=1;
-}
-}
-if(key_repeating(KEY_U))
-{
-if(volsound==1 and pansound==1 and pitchsound==1)
-{
-feedbackpool.play_stationary_extended("sounds/main/misc/global/switchoff.ogg",false,0,0,-5,100,false);
-speak("adjustment sounds off");
-volsound=0;
-pansound=0;
-pitchsound=0;
-}
-else
-{
-feedbackpool.play_stationary_extended("sounds/main/misc/global/switchon.ogg",false,0,0,-5,100,false);
-speak("adjustment sounds on");
-volsound=1;
-pansound=1;
-pitchsound=1;
-}
-}
 }
