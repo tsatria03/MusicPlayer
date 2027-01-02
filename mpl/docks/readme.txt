@@ -15,7 +15,7 @@ Many of those controls also have an alt shortcut, so you can jump straight to on
 Controls tab: Reset volume is alt V, Reset pitch is alt I, Reset pan is alt A.
 Effects tab: the effect type list is alt E, the preset list is alt P, Delete preset is alt D, Rename preset is alt N, Save preset is alt T.
 
-Preferences tab: Output device is alt O, Startup tab is alt U, Adjustment timer speed is alt J, Seek amount is alt K, When a track ends is alt H, Master volume is alt M, Configure voice is alt C, Preview voice is alt W, Reload settings is alt L, Save settings is alt S.
+Preferences tab: Output device is alt O, Startup tab is alt U, Adjustment timer speed is alt J, Seek amount is alt K, When a track ends is alt H, Adjustment sounds is alt A, Track sounds is alt T, Master volume is alt M, Configure voice is alt C, Preview voice is alt W, Reload settings is alt L, Save settings is alt S.
 
 The Player tab is special. It is a keyboard area that captures all of the live playback keys listed later in this file, so while you are on that tab the arrow keys and letters control the music rather than the form, exactly like the older versions of the app. To reach the other tabs, use the left and right arrows.
 
@@ -84,8 +84,6 @@ General
 Adjustment timer speed. How fast holding the volume, pan or pitch keys changes the value, from 50 to 500 milliseconds in steps of 50. These are the same values the up and down arrows set, and the default is 250.
 Startup tab. Which tab the app opens on when you launch it. The choices are every tab, Library, Player, Actions, Controls, Effects and Preferences, and it starts on Player. Whatever you pick, the app opens there focused on that tab's main part, so Player lands on the keyboard area, Effects on the effect type list, and so on.
 
-Enable adjustment sounds. Turns the blips you hear when changing volume, pan or pitch on or off, the same as the U key.
-
 Ask to quit the app when pressing escape. When this is on, escape opens a menu asking whether to exit. When it is off, escape exits straight away.
 Pause the music when pressing escape. When this is on, the music pauses while the exit menu is open and resumes when you close it. When it is off, the music keeps playing. This only matters while "ask to quit" is on, since that is when the menu appears.
 
@@ -97,6 +95,14 @@ Master volume: the overall output level of the whole app, in decibels, separate 
 Enable global audio effects. Turns the audio effects on or off for the whole app, the same as holding shift and pressing E. A chosen effect is only heard while this is on.
 Enable global volume fading. When this is on, the music fades out by lowering its volume as you quit. When it is off, the music winds its pitch down instead.
 
+Feedback
+
+This category holds two checkable lists of the sounds the app plays as you use it. In each list, move with the arrows and press the space bar to turn an item on or off. Everything is on by default.
+
+Adjustment sounds. The blips you hear when you change a value. The items are Pan, Pitch and Volume.
+
+Track sounds. The blips you hear as you move through your music. Browse is the sound when you move between artists or albums. Play/pause is pausing and resuming. Previous/next is moving between tracks. Rewind/skip is seeking backward and forward. Shuffle is the shuffle keys.
+
 Playback
 
 This category expands into two sub-sections, General and Transitions.
@@ -104,8 +110,6 @@ This category expands into two sub-sections, General and Transitions.
 General:
 
 Seek amount: how far the Alt plus left and right arrows, and the rewind and fast forward items, jump. The choices are 1, 5, 10, 15, 20, 30, 45, 60 and 90 seconds. This is the same setting as Shift plus the number keys, and it starts at 5 seconds.
-
-Enable playback sounds. Turns the blips for pausing, resuming, seeking, skipping and shuffling on or off, the same as the X key.
 
 Play a random track on startup. This decides only which track the app opens on when you launch it, not what happens while you are playing or when a track finishes. When off, it opens on the last track you played, as it always has. When on, it instead opens on a random one: a random artist, then a random album, then a random track from it, while your saved volume, pan, pitch and effect still come back. Reloading your session with Control plus L still returns to your saved track. Off by default.
 
@@ -246,11 +250,6 @@ Enter: announce everything at once, spoken as "Now playing:", "Paused:", or "Sto
 Slash: announce the current artist, spoken as "Music artist," then the name.
 Apostrophe: announce the current album, spoken as "Music album," then the name.
 Semicolon: announce the current track, spoken as "Music track," then the name.
-
-Sounds and feedback:
-
-U: turn the adjustment sounds on or off.
-X: turn the playback sounds on or off. This now includes the shuffle sound you hear when you shuffle.
 
 Effects:
 

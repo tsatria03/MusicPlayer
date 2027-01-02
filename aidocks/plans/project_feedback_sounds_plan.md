@@ -1,11 +1,13 @@
 ---
 name: project_feedback_sounds_plan
-description: PLANNED (2027-01-01, for 3.2, not built) revive a Feedback Preferences category after Audio holding two checkable lists (Adjustment sounds and Track sounds) so each feedback sound toggles on its own, split the browse sound into its own flag, remove the X and U bulk keys, and fix the shake and choose filenames the dev renamed
+description: COMPLETE (2027-01-02, for 3.2, all four sections passed) revive a Feedback Preferences category after Audio holding two checkable lists (Adjustment sounds and Track sounds) so each feedback sound toggles on its own, split the browse sound into its own flag, remove the X and U bulk keys, and fix the shake and choose filenames the dev renamed
 metadata:
   type: project
 ---
 
 # Individual feedback sound toggles (revive the Feedback category)
+
+COMPLETE (2027-01-02): all four sections built and passed, for 3.2 (the 3.2 changelog block is open, not yet released). Closed-version memory (version history, change log summaries, roadmap) refreshes when the 3.2 block closes.
 
 Goal: let the listener turn each feedback sound on or off on its own, instead of the two all-or-nothing group toggles (the General "Enable adjustment sounds" checkbox with the U key, and the Playback "Enable playback sounds" checkbox with the X key). For 3.2. The dev drove the design; this plan records it.
 
@@ -47,7 +49,7 @@ This grew out of the todo item "Add the ability to toggle individual adjustment 
 - Set each item's initial checked state from its flag (play/pause from pausefeedback). Apply changes live (read the lists' checked states into the flags by change-detection each frame) and persist on Save, the same lifecycle the checkboxes had, minus the key sync.
 - Test: toggling each item silences or restores exactly that sound; settings persist on Save and revert on Reload.
 
-### Section 4: docks (changelog, readme, todo) - last
+### Section 4: docks (changelog, readme, todo) - last - DONE (2027-01-02)
 - Changelog, two entries in the open 3.2 block (newest build on top, so the feature entry, built last in section 3, sits above the key-removal entry from section 2):
   - Feature entry: the individual sound toggles and the revived Feedback category after Audio with its two lists. Does not mention the keys.
   - Removed entry: the X and U bulk sound-toggle keys, opening with Removed.
