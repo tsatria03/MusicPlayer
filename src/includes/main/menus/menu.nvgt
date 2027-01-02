@@ -192,14 +192,11 @@ int startupidx = tabnames.find(startuptab); // the saved name's position (readpr
 if(startupidx < 0) startupidx = 2; // default Player if the saved name is unknown (Player is tab 2 after the Playlist insert)
 prefs.set_list_position(startuptablist, startupidx, false);
 prefs.assign_to_tree_node(startuptablist, sectree, gennode);
-// Enable adjustment sounds (3.0 feedback reorg): the adjustment-sound toggle moved out of the old Feedback category into General, after the Startup tab list (checkboxes after lists). Two-way synced with the B key (representative volsound) in the loop. Persisted via the existing flags.
-int adjgencheck = prefs.create_checkbox("Enable adjustment sounds", volsound==1);
-prefs.assign_to_tree_node(adjgencheck, sectree, gennode);
 int askcheck = prefs.create_checkbox("Ask to quit the app when pressing escape", askonquit==1);
 prefs.assign_to_tree_node(askcheck, sectree, gennode); // the General page shows only while the General node is selected
 int pauseesccheck = prefs.create_checkbox("Pause the music when pressing escape", pauseonescape==1);
 prefs.assign_to_tree_node(pauseesccheck, sectree, gennode);
-// Audio category: the output device list then the master volume slider (list before slider). Placed after General for the order General, Audio, Speech, Window.
+// Audio category: the output device list then the master volume slider (list before slider). Placed after General for the order General, Audio, Feedback, Playback, Speech, Window.
 int audionode = prefs.add_tree_item(sectree, -1, "Audio");
 string[] devices = get_sound_output_devices(); // index 0 is a pseudo-entry, not a real device; real devices are 1..n, matching sound_output_device
 int devlist = prefs.create_list("&Output device");
@@ -214,7 +211,21 @@ prefs.assign_to_tree_node(effectcheck, sectree, audionode);
 // Quit fade style (2.9), the StrideRush "global volume fading" port: checked = fade the music by volume on quit, unchecked = wind the pitch down (flag fademode, default 1). Checkbox after the slider per the control order.
 int fadecheck = prefs.create_checkbox("Enable global volume fading", fademode==1);
 prefs.assign_to_tree_node(fadecheck, sectree, audionode);
-// Playback category: a parent node with two children, General and Transitions, mirroring the Speech category's shape (Playlists plan 3). General holds the seek amount and the playback checkboxes; Transitions holds the two "when a track ends" lists. Placed after Audio (the Feedback category was removed in the 3.0 reorg), order General, Audio, Playback, Speech, Window.
+// Feedback category (3.2): revived after Audio to hold the per-sound toggles, replacing the two old group checkboxes (the General "Enable adjustment sounds" and Playback "Enable playback sounds", both removed this build) and the X and U keys. Two checkable lists (create_list with multiselect=true, Space toggles an item), items alphabetical. One-way list-to-flag in the loop (nothing else writes these flags now), re-populated from the flags on reload. Track sounds Play/pause drives pausefeedback and resumefeedback together; Browse is the new browsefeedback; Previous/next is skipfeedback; Rewind/skip is seekfeedback; Shuffle is shufflefeedback.
+int feedbacknode = prefs.add_tree_item(sectree, -1, "Feedback");
+int adjsoundlist = prefs.create_list("&Adjustment sounds", 0, true);
+prefs.add_list_item(adjsoundlist, "Pan", -1, pansound==1);
+prefs.add_list_item(adjsoundlist, "Pitch", -1, pitchsound==1);
+prefs.add_list_item(adjsoundlist, "Volume", -1, volsound==1);
+prefs.assign_to_tree_node(adjsoundlist, sectree, feedbacknode);
+int tracksoundlist = prefs.create_list("&Track sounds", 0, true);
+prefs.add_list_item(tracksoundlist, "Browse", -1, browsefeedback==1);
+prefs.add_list_item(tracksoundlist, "Play/pause", -1, pausefeedback==1);
+prefs.add_list_item(tracksoundlist, "Previous/next", -1, skipfeedback==1);
+prefs.add_list_item(tracksoundlist, "Rewind/skip", -1, seekfeedback==1);
+prefs.add_list_item(tracksoundlist, "Shuffle", -1, shufflefeedback==1);
+prefs.assign_to_tree_node(tracksoundlist, sectree, feedbacknode);
+// Playback category: a parent node with two children, General and Transitions, mirroring the Speech category's shape (Playlists plan 3). General holds the seek amount and the random-start checkbox; Transitions holds the two "when a track ends" lists. Placed after the Feedback category, order General, Audio, Feedback, Playback, Speech, Window.
 int[] seekvals = {1000,5000,10000,15000,20000,30000,45000,60000,90000}; // ms; must match the Shift+number values in handle_player_keys (globals/music.nvgt)
 int playbacknode = prefs.add_tree_item(sectree, -1, "Playback");
 int playbackgennode = prefs.add_tree_item(sectree, playbacknode, "General");
@@ -226,9 +237,6 @@ int seekidx = 1; // default 5 seconds; corrected to the current SEEK_AMOUNT (rea
 for(uint sv=0; sv<seekvals.length(); sv++) { if(seekvals[sv]==int(SEEK_AMOUNT)) { seekidx = sv; break; } }
 prefs.set_list_position(seeklist, seekidx, false);
 prefs.assign_to_tree_node(seeklist, sectree, playbackgennode);
-// Enable playback sounds (3.0 feedback reorg): the playback-sound toggle, after the seek list (checkboxes after lists). Governs the whole playback group, pause/resume/seek/skip plus the now-merged shuffle sound, two-way synced with the X key (representative pausefeedback). Persisted via the existing flags.
-int playbackcheck = prefs.create_checkbox("Enable playback sounds", pausefeedback==1);
-prefs.assign_to_tree_node(playbackcheck, sectree, playbackgennode);
 int startrandomcheck = prefs.create_checkbox("Play a random track on startup", startrandom==1);
 prefs.assign_to_tree_node(startrandomcheck, sectree, playbackgennode);
 // Playback, Transitions (Playlists plan 3): two always-visible lists for what plays when a track ends. The library list has the eleven library modes (trackend 0-10, default 0 Repeat the track), the playlist list the three playlist modes (playlisttrackend 0-2). Both show no matter the current source; each mirrors its own value, one-way (no key sets either), reload-resynced and persisted. The library list keeps the 2d live loop re-apply; the playlist list only stores.
@@ -308,9 +316,6 @@ else if(startidx==5) startctrl = efflist;
 else if(startidx==6) startctrl = prefsub;
 f.focus_silently(startctrl); // set the focus and the visible tab silently; the spoken announcement fires on the first loop pass below, so the screen reader does not lose it to the window-open sequence at launch
 bool last_playing = musicpool.sound_is_playing(musicslot); // the play/pause leaf's label follows the playing state
-// Sound-toggle checkbox shadows: last-seen state for the General "Enable adjustment sounds" and Playback "Enable playback sounds" checkboxes, driving their two-way sync with the B and X keys (below).
-int last_adjgen = volsound; // General "Enable adjustment sounds", two-way synced with the B key
-int last_playback = pausefeedback; // Playback "Enable playback sounds", two-way synced with the X key (the five-flag group, shuffle included)
 int last_effectchk = effectsenabled; // Audio "enable global audio effects" checkbox, two-way synced with the Alt+E toggle
 // Seek-amount list shadows: the same change-detection, between the list and SEEK_AMOUNT (which the Shift+number keys also set).
 int last_seekpos = seekidx; float last_seek = SEEK_AMOUNT;
@@ -406,8 +411,17 @@ prefs.set_checkbox_mark(askcheck, askonquit==1);
 prefs.set_checkbox_mark(pauseesccheck, pauseonescape==1);
 prefs.set_checkbox_mark(fadecheck, fademode==1);
 prefs.set_checkbox_mark(effectcheck, effectsenabled==1); last_effectchk = effectsenabled;
-prefs.set_checkbox_mark(adjgencheck, volsound==1); last_adjgen = volsound;
-prefs.set_checkbox_mark(playbackcheck, pausefeedback==1); last_playback = pausefeedback;
+// Feedback lists (3.2): re-populate from the reloaded flags. There is no per-item checked setter, so clear and re-add; Play/pause reads pausefeedback as the representative of the pause and resume pair.
+prefs.clear_list(adjsoundlist);
+prefs.add_list_item(adjsoundlist, "Pan", -1, pansound==1);
+prefs.add_list_item(adjsoundlist, "Pitch", -1, pitchsound==1);
+prefs.add_list_item(adjsoundlist, "Volume", -1, volsound==1);
+prefs.clear_list(tracksoundlist);
+prefs.add_list_item(tracksoundlist, "Browse", -1, browsefeedback==1);
+prefs.add_list_item(tracksoundlist, "Play/pause", -1, pausefeedback==1);
+prefs.add_list_item(tracksoundlist, "Previous/next", -1, skipfeedback==1);
+prefs.add_list_item(tracksoundlist, "Rewind/skip", -1, seekfeedback==1);
+prefs.add_list_item(tracksoundlist, "Shuffle", -1, shufflefeedback==1);
 prefs.set_checkbox_mark(startrandomcheck, startrandom==1);
 prefs.set_checkbox_mark(spokenvolcheck, spokenvolume==1);
 prefs.set_checkbox_mark(spokenpitchcheck, spokenpitch==1);
@@ -582,13 +596,15 @@ else if(effectsenabled != last_effectchk) { last_effectchk = effectsenabled; pre
 muteaudiounfocused = prefs.is_checked(muteaudiocheck) ? 1 : 0;
 mutespeechunfocused = prefs.is_checked(mutespeechcheck) ? 1 : 0;
 pausemusicunfocused = prefs.is_checked(pausecheck) ? 1 : 0;
-/* The sound-toggle checkboxes, two-way synced with the B and X keys (3.0 feedback reorg; the old Feedback category is gone). Each group shares a representative flag: if the checkbox changed, the user toggled it, so write the whole group; otherwise, if a key moved the flag, update the checkbox mark. A group's flags only ever move together, so one representative is enough. */
-int adjgen_cb = prefs.is_checked(adjgencheck) ? 1 : 0; // General "Enable adjustment sounds", against volsound and the B key
-if(adjgen_cb != last_adjgen) { volsound = adjgen_cb; pansound = adjgen_cb; pitchsound = adjgen_cb; last_adjgen = adjgen_cb; }
-else if(volsound != last_adjgen) { last_adjgen = volsound; prefs.set_checkbox_mark(adjgencheck, volsound==1); }
-int playback_cb = prefs.is_checked(playbackcheck) ? 1 : 0; // Playback "Enable playback sounds", against pausefeedback and the X key, carrying the merged shufflefeedback
-if(playback_cb != last_playback) { pausefeedback = playback_cb; resumefeedback = playback_cb; seekfeedback = playback_cb; skipfeedback = playback_cb; shufflefeedback = playback_cb; last_playback = playback_cb; }
-else if(pausefeedback != last_playback) { last_playback = pausefeedback; prefs.set_checkbox_mark(playbackcheck, pausefeedback==1); }
+/* The Feedback lists (3.2): one-way read of each checkable item into its flag, since nothing else writes these now that the X and U keys are gone. Item indices follow the add order (alphabetical). Play/pause drives both pausefeedback and resumefeedback; the rest are one flag each. */
+pansound = prefs.is_list_item_checked(adjsoundlist, 0) ? 1 : 0;
+pitchsound = prefs.is_list_item_checked(adjsoundlist, 1) ? 1 : 0;
+volsound = prefs.is_list_item_checked(adjsoundlist, 2) ? 1 : 0;
+browsefeedback = prefs.is_list_item_checked(tracksoundlist, 0) ? 1 : 0;
+int ppsound = prefs.is_list_item_checked(tracksoundlist, 1) ? 1 : 0; pausefeedback = ppsound; resumefeedback = ppsound;
+skipfeedback = prefs.is_list_item_checked(tracksoundlist, 2) ? 1 : 0;
+seekfeedback = prefs.is_list_item_checked(tracksoundlist, 3) ? 1 : 0;
+shufflefeedback = prefs.is_list_item_checked(tracksoundlist, 4) ? 1 : 0;
 /* Playback seek-amount list, two-way synced with the Shift+number keys. If the list moved, the user picked a
 value; otherwise if SEEK_AMOUNT moved (a key), snap the list to it. */
 int seekpos = prefs.get_list_position(seeklist);

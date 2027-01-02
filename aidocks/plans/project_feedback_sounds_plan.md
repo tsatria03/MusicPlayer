@@ -39,7 +39,7 @@ This grew out of the todo item "Add the ability to toggle individual adjustment 
 - Delete the plain-X playback-sounds block and the U adjustment-sounds block. Leave Shift+X (playlist remove-current) alone.
 - Test: X and U no longer toggle the sounds; Shift+X still removes the current track from a playlist.
 
-### Section 3: the Feedback category (menu.nvgt)
+### Section 3: the Feedback category (menu.nvgt) - DONE (passed 2027-01-02)
 - Remove the General "Enable adjustment sounds" checkbox and the Playback "Enable playback sounds" checkbox, their shadow ints and their two-way sync blocks.
 - Add a Feedback category node after Audio, with two checkable multiselect lists:
   - Adjustment sounds: pan, pitch, volume.
