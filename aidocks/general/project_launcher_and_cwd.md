@@ -11,6 +11,8 @@ The launcher is mpl/mpl.py. It is the same cwd trick the dev's games use (Stride
 
 mpl.py runs `C:\nvgt\nvgt.exe` on src/mpl.nvgt with cwd set to the mpl/ folder. So every cwd-relative path in the code (for example "sounds/app/music/..." and the dock paths) resolves under mpl/, while `#include` paths resolve relative to src/. That is why the source is in src/ but the sounds, docks and lib it reads at runtime live in mpl/.
 
+The one exception, as of 3.2: the two savedata stores (session.plr and settings.plr) no longer resolve under mpl/. They use an absolute path, `DIRECTORY_APPDATA + "tsatria03/MusicPlayer/"` (the `APPDATA_DIR` const in dec.nvgt), with the session in saves/ and the settings in preffs/, matching StrideRush's AppData layout so app updates never touch the user's files ([[project_globals_flags]]). Everything else (sounds, docks, lib, and the playlist and effect-preset data under data/app) is still cwd-relative under mpl/.
+
 ## What the launcher does
 
 - Version sync: before launch it reads build/version.txt (the single source of truth) and, only if the value changed, rewrites src/includes/version.nvgt to `string version = "<value>";` with CRLF. So bumping version.txt and relaunching is all it takes to change the version when running from source, no compile needed ([[feedback_commits_and_version]]).
