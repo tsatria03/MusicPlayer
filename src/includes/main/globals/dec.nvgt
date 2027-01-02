@@ -28,7 +28,7 @@ int playlistmode=0;
 string playlistname="";
 int playlistindex=0;
 int playlisttrackend=0;
-string savedir="data/main/config";
+const string APPDATA_DIR = DIRECTORY_APPDATA + "tsatria03/MusicPlayer/"; // the user's own files live in Roaming AppData, apart from the app folder so updates never touch them, the StrideRush layout: settings in preffs/, the session in saves/ (DIRECTORY_APPDATA already ends with a separator)
 instance appstence("mpl");
 sound_pool feedbackpool, musicpool, spool;
 timer adjusttimer;
@@ -36,8 +36,8 @@ audio_form f;
 audio_form prefs;
 audio_form pickerform; // Playlists (4b): a reusable modal form hosting the checkable add/remove-tracks trees, like virtual_dialogs' private form. reset() then create_window() per use; the shared window is only retitled, never destroyed, so the main form's window and focus survive and its title is restored afterward
 form_menu m;
-savedata sd(savedir+"/"+"session.plr", "WY4CaS1KBoWbqrVrtUDtOQWfAA09Xvyn7kWPWHeYRpu8ZlV6PzTGg6qMBwO50w1Cm6sKsBuc6H4VgsNYutfzxgTTt5sjhpJDyrVN97qZAyL2FmFm0Tsl8KU2DFoDRWJS9rRli6st4Kc3cxGqSHmx9XAPF822kfgs6nBjv872LeFLfmBnxQKg0sI1yZ31u9guLRcRTT1v8rthOAewHeedABHx5PICPGEX5jeL2vUICP7PGtREuKARM14MYpsB1xe1IVEaoM9p22xDTw3Z8Ic8xVRfOM9jKbrGBEKUEsS05P5OATZhSk5jVNKkeVbc1YdsMFYplow5AJn4d7LTlsKvvREl7kSaCmF6XatB84NKYOtt2p28S");
-savedata st(savedir+"/"+"settings.plr", "bXsUhyDf2VC8ADSsfVmSHmBiKJUJEng3vEI9jvVzLkrFei4VOhWFJo7xCFMGSruwan7mYV3mBpK9ph55YeVxSVkezTuXUVn7Y6dxzybaooM9y7LQP9h8xvv7a3WDwFdN4qDOtpWxypCQoDHi4abx8O8WsV6OohE3TaJpaOFNzAzBndT8dH9h2VFll3Fzzd9xFh8EhTP7vYEljSNlngX0M3bpB6sZtpJyBC65bQ9dl2GUpCSmrlx34ztkLjnRNjGOGRT1ri97xAlnx18TVBrSXJ3jcceCUQ1uY7bhgVGrzoEDbVP8IWtSIzpVhvWSaJOvgfQjXV0XnbUplmyhkz4LiQvAUoL2xMr1B7fiRlse");
+savedata sd(APPDATA_DIR + "saves/session.plr", "WY4CaS1KBoWbqrVrtUDtOQWfAA09Xvyn7kWPWHeYRpu8ZlV6PzTGg6qMBwO50w1Cm6sKsBuc6H4VgsNYutfzxgTTt5sjhpJDyrVN97qZAyL2FmFm0Tsl8KU2DFoDRWJS9rRli6st4Kc3cxGqSHmx9XAPF822kfgs6nBjv872LeFLfmBnxQKg0sI1yZ31u9guLRcRTT1v8rthOAewHeedABHx5PICPGEX5jeL2vUICP7PGtREuKARM14MYpsB1xe1IVEaoM9p22xDTw3Z8Ic8xVRfOM9jKbrGBEKUEsS05P5OATZhSk5jVNKkeVbc1YdsMFYplow5AJn4d7LTlsKvvREl7kSaCmF6XatB84NKYOtt2p28S");
+savedata st(APPDATA_DIR + "preffs/settings.plr", "bXsUhyDf2VC8ADSsfVmSHmBiKJUJEng3vEI9jvVzLkrFei4VOhWFJo7xCFMGSruwan7mYV3mBpK9ph55YeVxSVkezTuXUVn7Y6dxzybaooM9y7LQP9h8xvv7a3WDwFdN4qDOtpWxypCQoDHi4abx8O8WsV6OohE3TaJpaOFNzAzBndT8dH9h2VFll3Fzzd9xFh8EhTP7vYEljSNlngX0M3bpB6sZtpJyBC65bQ9dl2GUpCSmrlx34ztkLjnRNjGOGRT1ri97xAlnx18TVBrSXJ3jcceCUQ1uY7bhgVGrzoEDbVP8IWtSIzpVhvWSaJOvgfQjXV0XnbUplmyhkz4LiQvAUoL2xMr1B7fiRlse");
 bool playlists_dirty = false; // Playlists (4a): set by the Actions-tab playlist management actions; show_player's loop rebuilds the Playlist tab tree the frame it sees this set, then clears it, so new/renamed/deleted playlists and added/removed tracks show at once
 bool reload_requested = false; // set by Control+L and the playing-tree "reload" leaf; show_player's loop reloads the saved session the frame it sees this set, then clears it
 bool reloadsettings_requested = false; // set by Shift+L and the Preferences "Reload settings" button; show_player's loop re-reads settings.plr and resyncs the Preferences controls the frame it sees this set, then clears it

@@ -18,6 +18,7 @@ if(sd.d.exists("effectpreset")) current_preset = sd.read_string("effectpreset");
 }
 void writedata()
 {
+if(!directory_exists(APPDATA_DIR + "saves")) directory_create(APPDATA_DIR + "saves"); // savedata.save() opens the file directly and will not make the folder; create it on a fresh install (directory_create makes parents too)
 sd.add("artist", artisttype);
 sd.add("album", albumtype);
 sd.add("track", tracktype);
@@ -77,6 +78,7 @@ if(st.d.exists("playlisttrackend")) playlisttrackend = st.read_int("playlisttrac
 }
 void writepreffs()
 {
+if(!directory_exists(APPDATA_DIR + "preffs")) directory_create(APPDATA_DIR + "preffs"); // as writedata: make the folder on a fresh install, since savedata.save() will not
 st.add("askonquit", askonquit);
 st.add("pauseonescape", pauseonescape);
 st.add("fademode", fademode); // Audio: quit fade style (2.9)

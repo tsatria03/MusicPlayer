@@ -1,3 +1,5 @@
+New in 3.2.
+Made it so your settings and saved session are now stored in your Windows application data folder, under a tsatria03 folder and then a MusicPlayer folder, instead of inside the app's own folder. This keeps them safe when you update the app, since updates no longer touch them.
 New in 3.1.
 Made it so the announce artist, album and track settings are now lists instead of switches, each with four choices: never, while browsing with the keys, when a track changes on its own, or both. The new choice, when a track changes on its own, speaks the track as the app moves to a new one by itself, through a track-end mode or a playlist, not only when you move with the keys.
 Made it so the Library tab's tree is now called Artists instead of Music, since it holds your artists. The previous and next shortcuts on the Actions tab also lists track, then album, then artist as well, instead of the other way around.
