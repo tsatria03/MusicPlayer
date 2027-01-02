@@ -28,7 +28,7 @@ This grew out of the todo item "Add the ability to toggle individual adjustment 
 
 ## Sections (code first, docks last; one commit each)
 
-### Section 1: sounds and flags (musicfuncts.nvgt, dec.nvgt, savefuncts.nvgt)
+### Section 1: sounds and flags (musicfuncts.nvgt, dec.nvgt, savefuncts.nvgt) - DONE (passed 2027-01-01)
 - musicfuncts.nvgt: change the three shuffle actions from shake to shuffle, and the four artist/album navigation actions from choose.ogg to browse.ogg.
 - dec.nvgt: declare browsefeedback=1 beside the other feedback flags.
 - musicfuncts.nvgt: gate the four browse.ogg plays on browsefeedback instead of skipfeedback, leaving the two track prev/next actions on skipfeedback.

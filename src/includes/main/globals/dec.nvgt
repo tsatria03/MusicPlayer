@@ -4,7 +4,7 @@ float abloopstart=-1, abloopend=-1; // A-to-B loop points in milliseconds, -1 wh
 int abloopactive=0; // 1 while the A-to-B loop is running
 double musicvolume=0, musicpan=0, musicpitch=100;
 int musicslot, switchslot;
-int applock=0, pausefeedback=1, resumefeedback=1, seekfeedback=1, shufflefeedback=1, skipfeedback=1, adjusttime=250;
+int applock=0, pausefeedback=1, resumefeedback=1, seekfeedback=1, shufflefeedback=1, skipfeedback=1, browsefeedback=1, adjusttime=250; // browsefeedback (3.2) gates the artist/album navigation sound (browse.ogg), split off from skipfeedback which now gates only the previous/next track sounds
 int volsound=1, pansound=1, pitchsound=1;
 int spokenvolume=0, spokenpan=0, spokenpitch=0; // speak the new value while adjusting that parameter with the keys (Speech category Announcements, 3.0); default off. V/N/H readouts no longer gate on these
 int spokenartist=0, spokenalbum=0, spokentrack=0; // Speech Announcements: speak the new name when the artist/album/track changes. As of 3.1 each is a four-option MODE, not a 0/1 toggle: 0 Never (the list label; the mode is "do not announce"), 1 while browsing with the keys (the 3.0 behavior), 2 when a track changes on its own (a Transitions track-end mode or a playlist advancing), 3 both. Backward compatible, since the old 0/1 still mean Off and keys; default 0

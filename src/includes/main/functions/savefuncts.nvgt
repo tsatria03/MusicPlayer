@@ -63,6 +63,7 @@ if(st.d.exists("pausefeedback")) pausefeedback = st.read_int("pausefeedback");
 if(st.d.exists("resumefeedback")) resumefeedback = st.read_int("resumefeedback");
 if(st.d.exists("seekfeedback")) seekfeedback = st.read_int("seekfeedback");
 if(st.d.exists("skipfeedback")) skipfeedback = st.read_int("skipfeedback");
+if(st.d.exists("browsefeedback")) browsefeedback = st.read_int("browsefeedback"); // Feedback (3.2): artist/album navigation sound, split from skipfeedback
 if(st.d.exists("shufflefeedback")) shufflefeedback = st.read_int("shufflefeedback");
 if(st.d.exists("seekamount")) SEEK_AMOUNT = st.read_int("seekamount"); // Playback category (2.9): the seek step
 if(st.d.exists("spokenvolume")) spokenvolume = st.read_int("spokenvolume"); // Speech category Announcements (3.0): speak the value while adjusting that parameter
@@ -97,6 +98,7 @@ st.add("pausefeedback", pausefeedback);
 st.add("resumefeedback", resumefeedback);
 st.add("seekfeedback", seekfeedback);
 st.add("skipfeedback", skipfeedback);
+st.add("browsefeedback", browsefeedback); // Feedback (3.2)
 st.add("shufflefeedback", shufflefeedback);
 st.add("seekamount", int(SEEK_AMOUNT)); // Playback category (2.9)
 st.add("spokenvolume", spokenvolume); // Speech category Announcements (3.0)
