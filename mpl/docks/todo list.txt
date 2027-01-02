@@ -1,6 +1,6 @@
 ####These are the things that need to be finished for future versions of the app.
 
-****Unfinished: Add the ability to toggle individual playback sounds in the preference tab.
+****Unfinished: Add the ability to toggle individual adjustment and playback sounds in the preferences tab.
 ****Unfinished: Add a way to jump to a time you type in the current track, such as 1:30, instead of only nudging with the seek keys.
 ****Unfinished: Add a way to remember how far into each track you had got and pick up there next time you play it, with a way to start from the beginning instead.
 ****Unfinished: Add a way to hear where you are in the current album, artist or playlist, such as track 3 of 12.
