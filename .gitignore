@@ -11,8 +11,3 @@ __pycache__/
 # The user's own music library under mpl/sounds/app, gitignored and not shipped. The release bundles the empty folder structure for the listener to fill with their own artists, albums and tracks.
 
 mpl/sounds/app/
-
-# User state written at runtime (saved preferences and session state), not shipped assets
-
-mpl/data/main/config/settings.plr
-mpl/data/main/config/session.plr

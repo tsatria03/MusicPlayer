@@ -34,10 +34,9 @@ ASSET_FOLDERS = ["docks", "lib", "sounds", "data"]
 # as shipped data (the seeded default and favorite) and ride along with the data copy, not this sounds copy.
 MUSIC_DIR = os.path.join(ASSETS_DIR, "sounds", "app", "music")
 MUSIC_CONTAINERS = ["artists"]  # the one container shipped empty under sounds/app/music (playlists moved to data/app in 3.1)
-# settings.plr (saved preferences) and session.plr (saved session state) under data/main/config are the user's
-# runtime state; they are gitignored and must not ship, so the data copy skips them while still bundling the
-# seeded effect presets.
-USER_STATE_FILES = ["settings.plr", "session.plr"]
+# As of 3.2 the user's runtime state (settings.plr, session.plr) lives in AppData, outside mpl/, so it is never in
+# the data tree and the data copy ships whole: the seeded effect presets, the seeded playlists, and the shipped
+# keyboard.ini default under data/app/config all ride along untouched.
 
 SITE_HTML    = _cfg["site"]["html"]
 SITE_REPO    = _cfg["site"]["repo"]
@@ -69,11 +68,6 @@ def skip_music(folder, names):
     if here in containers:
         return list(names)
     return []
-
-def skip_user_state(folder, names):
-    # copytree ignore callback for the data tree: ship the seeded effect presets but never the user's saved
-    # preferences (settings.plr) or session state (session.plr). Matched by name so they are dropped wherever they sit.
-    return [n for n in names if n in USER_STATE_FILES]
 
 def ask(prompt, enter_yes=False):
     # With enter_yes, a bare Enter counts as Y, and the prompt says so in words, since a screen reader doesn't voice capitals.
@@ -459,7 +453,8 @@ def run_release(skip_compile, skip_package, skip_release, skip_website, skip_emp
         print("Copying assets into the compiled bundle...")
         # The assets live in mpl/; copy them into the bundle so they sit cwd-relative beside the exe. There are no
         # encrypted packs: each asset folder (docks, lib, sounds, data) is copied whole, exactly as it ships loose,
-        # except sounds skips the music library and data skips the user's settings.plr and session.plr.
+        # except sounds skips the music library. The data tree ships whole, since the user's save files now live in
+        # AppData rather than under it.
         for folder in ASSET_FOLDERS:
             asset_src = os.path.join(ASSETS_DIR, folder)
             if not os.path.isdir(asset_src):
@@ -467,8 +462,6 @@ def run_release(skip_compile, skip_package, skip_release, skip_website, skip_emp
                 return
             if folder == "sounds":
                 ignore = skip_music
-            elif folder == "data":
-                ignore = skip_user_state
             else:
                 ignore = None
             shutil.copytree(asset_src, os.path.join(BUNDLE, folder), dirs_exist_ok=True, ignore=ignore)
